@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>兒童生長曲線評估 | Kidson營養師 - 身高體重 BMI 百分位與飲食建議</title>
+  <meta name="description" content="輸入孩子的身高、體重與年齡，依據 WHO 世界衛生組織兒童生長標準（0–5 歲 2006 / 5–19 歲 2007）計算身高、體重、BMI 百分位與生長曲線落點，並提供對應的飲食建議。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/growth-chart.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="兒童生長曲線評估 | Kidson營養師">
+  <meta property="og:description" content="依 WHO 生長標準計算兒童身高、體重、BMI 百分位，並給予飲食建議。">
+  <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    .gc-form-card { border: none; border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+    .gc-form-card .form-label { font-weight: 500; color: var(--color-primary-dark); }
+    .gc-form-card .form-control, .gc-form-card .form-select { border-radius: var(--radius-sm); }
+    .gc-age-row { display: flex; gap: 10px; }
+    .gc-age-row > div { flex: 1; }
+
+    .gc-summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 575px){ .gc-summary-grid { grid-template-columns: 1fr; } }
+    .gc-stat { background: #fff; border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow-sm); border-left: 5px solid var(--color-primary); }
+    .gc-stat .gc-stat-label { font-size: .82rem; color: var(--color-text-muted); }
+    .gc-stat .gc-stat-value { font-size: 1.5rem; font-weight: 700; color: var(--color-primary-dark); line-height: 1.2; }
+    .gc-stat .gc-stat-sub { font-size: .8rem; }
+    .gc-stat.ok { border-left-color: #2D6A4F; }
+    .gc-stat.warn { border-left-color: #f4a261; }
+    .gc-stat.danger { border-left-color: #dc3545; }
+
+    .gc-chart-card { border: none; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .gc-chart-card .card-header { background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary)); color: #fff; font-weight: 600; }
+    .gc-chart-wrap { cursor: zoom-in; background:#fff; }
+    .gc-chart-wrap svg { width: 100%; height: auto; display: block; }
+    .gc-chart-note { font-size: .8rem; color: var(--color-text-muted); }
+
+    .gc-advice { border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 18px; }
+    .gc-advice .gc-advice-head { padding: 14px 18px; color: #fff; font-weight: 600; }
+    .gc-advice.ok .gc-advice-head { background: #2D6A4F; }
+    .gc-advice.warn .gc-advice-head { background: #e8954a; }
+    .gc-advice-body { padding: 16px 20px; background:#fff; }
+    .gc-advice-body ul { margin-bottom: 0; padding-left: 1.1rem; }
+    .gc-advice-body li { margin-bottom: 6px; }
+
+    .gc-disclaimer { font-size: .82rem; color: var(--color-text-muted); background: var(--color-warm-dark); border-radius: var(--radius-sm); padding: 14px 16px; }
+
+    /* chart svg helpers */
+    .gc-grid { stroke: #ececec; stroke-width: 1; }
+    .gc-axis { stroke: #c9c9c9; stroke-width: 1.2; }
+    .gc-axis-text { fill: #6B7280; font-size: 11px; font-family: 'Noto Sans TC', sans-serif; }
+    .gc-curve { fill: none; stroke-width: 1.6; }
+    .gc-curve.median { stroke-width: 2.4; }
+    .gc-band { fill: rgba(82,183,136,0.08); }
+    .gc-child-dot { stroke: #fff; stroke-width: 2; }
+    .gc-agemark { stroke: #888; stroke-width: 1; stroke-dasharray: 4 3; }
+  </style>
+</head>
+<body>
+  <!-- 導航欄 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Kidson營養師</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+          <li class="nav-item"><a class="nav-link active" href="growth-chart.html" aria-current="page">生長曲線</a></li>
+          <li class="nav-item"><a class="nav-link" href="quiz.html">健康檢測</a></li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁面標頭 -->
+  <header class="quiz-header">
+    <div class="container text-center">
+      <span class="hero-badge"><i class="fas fa-chart-line"></i> 免費線上評估</span>
+      <h1>兒童生長曲線評估</h1>
+      <p class="lead">輸入身高、體重與年齡，看見孩子落在 WHO 生長曲線的哪個位置，並獲得對應飲食建議</p>
+    </div>
+  </header>
+
+  <!-- 主區塊 -->
+  <section class="section">
+    <div class="container">
+      <div class="row g-4">
+        <!-- 輸入表單 -->
+        <div class="col-lg-4">
+          <div class="gc-form-card card sticky-lg-top" style="top:90px;">
+            <div class="card-body p-4">
+              <h5 class="mb-3 text-primary"><i class="fas fa-pen-to-square me-2"></i>輸入資料</h5>
+              <form id="gc-form" novalidate>
+                <div class="mb-3">
+                  <label class="form-label">生理性別</label>
+                  <div class="btn-group w-100" role="group">
+                    <input type="radio" class="btn-check" name="sex" id="sex-m" value="boys" checked>
+                    <label class="btn btn-outline-secondary" for="sex-m">男生</label>
+                    <input type="radio" class="btn-check" name="sex" id="sex-f" value="girls">
+                    <label class="btn btn-outline-secondary" for="sex-f">女生</label>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label">年齡</label>
+                  <div class="gc-age-row">
+                    <div>
+                      <input type="number" class="form-control" id="age-y" min="0" max="19" step="1" value="5" placeholder="歲">
+                      <div class="form-text text-center">歲</div>
+                    </div>
+                    <div>
+                      <input type="number" class="form-control" id="age-m" min="0" max="11" step="1" value="0" placeholder="月">
+                      <div class="form-text text-center">月</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="height">身高（cm）</label>
+                  <input type="number" class="form-control" id="height" min="30" max="220" step="0.1" value="110" placeholder="例如 110">
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" for="weight">體重（kg）</label>
+                  <input type="number" class="form-control" id="weight" min="2" max="150" step="0.1" value="19" placeholder="例如 19">
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2"><i class="fas fa-calculator me-2"></i>計算生長曲線</button>
+                <div id="gc-error" class="text-danger mt-2 small" style="display:none;"></div>
+                <p class="text-muted mt-3 mb-0" style="font-size:.78rem;">
+                  <i class="fas fa-circle-info me-1"></i>適用年齡 0–19 歲。WHO 建議 2 歲以上以 BMI 評估體位，身高體重百分位僅供參考。
+                </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 結果 -->
+        <div class="col-lg-8">
+          <div id="gc-placeholder" class="text-center text-muted py-5">
+            <i class="fas fa-child-reaching fa-3x mb-3" style="color:var(--color-accent-soft);"></i>
+            <p>填寫左側資料後，這裡會顯示孩子的生長曲線與飲食建議。</p>
+          </div>
+
+          <div id="gc-result" style="display:none;">
+            <!-- 摘要 -->
+            <h4 class="mb-3 text-primary"><i class="fas fa-clipboard-list me-2"></i>評估摘要</h4>
+            <div class="gc-summary-grid mb-4" id="gc-summary"></div>
+
+            <!-- 生長曲線圖 -->
+            <h4 class="mb-3 text-primary"><i class="fas fa-chart-area me-2"></i>生長曲線（點擊可放大）</h4>
+            <div class="row g-3">
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="gc-chart-card card h-100">
+                  <div class="card-header">身高百分位曲線</div>
+                  <div class="card-body p-2 gc-chart-wrap" data-chart="hfa"></div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="gc-chart-card card h-100">
+                  <div class="card-header">體重百分位曲線</div>
+                  <div class="card-body p-2 gc-chart-wrap" data-chart="wfa"></div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-4">
+                <div class="gc-chart-card card h-100">
+                  <div class="card-header">BMI 百分位曲線</div>
+                  <div class="card-body p-2 gc-chart-wrap" data-chart="bmi"></div>
+                </div>
+              </div>
+            </div>
+            <p class="gc-chart-note mt-2 mb-4">曲線依據 WHO 兒童生長標準：外側為第 3 / 97 百分位，中間虛線為第 15 / 85 百分位，粗線為第 50 百分位（中位數）。● 為您孩子的落點。</p>
+
+            <!-- 飲食建議 -->
+            <h4 class="mb-3 text-primary"><i class="fas fa-utensils me-2"></i>飲食建議</h4>
+            <div id="gc-advice"></div>
+
+            <!-- 免責聲明 + CTA -->
+            <div class="gc-disclaimer mt-2 mb-4" id="gc-disclaimer"></div>
+            <div class="alert" style="background:var(--color-warm-dark); border:none; border-radius:var(--radius-md);">
+              <i class="fas fa-comment-medical me-2 text-primary"></i>
+              需要針對孩子的個人化飲食規劃？歡迎
+              <a href="contact.html" class="fw-bold text-primary">預約諮詢</a>，由 Kidson 營養師為您分析。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3 mb-md-0">
+          <h5>聯絡資訊</h5>
+          <ul class="list-unstyled">
+            <a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入好友" height="36" border="0"></a>
+            <li><i class="fas fa-envelope me-2"></i>kidson7911@gmail.com</li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-3 mb-md-0">
+          <h5>快速連結</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white">首頁</a></li>
+            <li><a href="services_info.html" class="text-white">服務</a></li>
+            <li><a href="growth-chart.html" class="text-white">生長曲線</a></li>
+            <li><a href="quiz.html" class="text-white">健康檢測</a></li>
+            <li><a href="articles.html" class="text-white">衛教文章</a></li>
+            <li><a href="about.html" class="text-white">關於我</a></li>
+            <li><a href="contact.html" class="text-white">預約諮詢</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>關注我</h5>
+          <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" class="text-white"><i class="fab fa-facebook fa-2x"></i></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" class="text-white"><i class="fab fa-instagram fa-2x"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4 bg-light">
+      <p>© 2025 Kidson營養師. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 放大用 Modal -->
+  <div class="modal fade" id="chartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="chartModalLabel">生長曲線</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="chartModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- WHO LMS 資料（由 build_lms.py 產生） -->
+  <script>/*__WHO_DATA__*/</script>
+
+  <!-- 生長曲線邏輯 -->
+  <script>
+  (function () {
+    "use strict";
+    const WHO = window.WHO_DATA;
+
+    // ---------- 百分位 / z 分數 ----------
+    const ZLINES = [
+      { p: 3,  z: -1.881, color: "#52B788" },
+      { p: 15, z: -1.036, color: "#95D5B2" },
+      { p: 50, z: 0,      color: "#2D6A4F" },
+      { p: 85, z: 1.036,  color: "#95D5B2" },
+      { p: 97, z: 1.881,  color: "#52B788" },
+    ];
+
+    function erf(x) {
+      const t = 1 / (1 + 0.3275911 * Math.abs(x));
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+      return x >= 0 ? y : -y;
+    }
+    function normCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+
+    function lmsAt(arr, age) {
+      if (age <= arr[0].m) return arr[0];
+      if (age >= arr[arr.length - 1].m) return arr[arr.length - 1];
+      let lo = 0, hi = arr.length - 1;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (arr[mid].m <= age) lo = mid; else hi = mid;
+      }
+      const a = arr[lo], b = arr[hi];
+      const f = (age - a.m) / (b.m - a.m);
+      return { L: a.L + (b.L - a.L) * f, M: a.M + (b.M - a.M) * f, S: a.S + (b.S - a.S) * f };
+    }
+
+    function tableFor(sex, ind, age) {
+      if (ind === "wfa") {
+        if (age <= 60) return WHO.who2006[sex + "_wfa"];
+        if (age <= 120) return WHO.who2007[sex + "_wfa"];
+        return null;
+      }
+      if (age <= 60) return WHO.who2006[sex + "_" + ind];
+      return WHO.who2007[sex + "_" + ind];
+    }
+
+    function getLMS(sex, ind, age) {
+      const t = tableFor(sex, ind, age);
+      if (!t) return null;
+      return lmsAt(t, age);
+    }
+
+    function zscore(x, L, M, S) {
+      if (L === 0) return Math.log(x / M) / S;
+      return (Math.pow(x / M, L) - 1) / (L * S);
+    }
+    function valueAt(L, M, S, z) {
+      if (L === 0) return M * Math.exp(S * z);
+      return M * Math.pow(1 + L * S * z, 1 / L);
+    }
+    function percentileOf(z) { return normCdf(z) * 100; }
+
+    // ---------- 分類 ----------
+    function classifyBMI(z) {
+      if (z < -3) return { key: "severe_thin", label: "重度消瘦", tone: "danger" };
+      if (z < -2) return { key: "thin", label: "消瘦（體重過輕）", tone: "warn" };
+      if (z < 1)  return { key: "normal", label: "體位正常", tone: "ok" };
+      if (z < 2)  return { key: "overwt_risk", label: "超重風險（可能過重）", tone: "warn" };
+      if (z < 3)  return { key: "obese", label: "肥胖", tone: "danger" };
+      return { key: "severe_obese", label: "重度肥胖", tone: "danger" };
+    }
+    function classifyHeight(z) {
+      if (z < -3) return { key: "stunted_sev", label: "身高明顯偏低（生長遲緩）", tone: "danger" };
+      if (z < -2) return { key: "stunted", label: "身高偏低（生長遲緩風險）", tone: "warn" };
+      return { key: "normal", label: "身高正常", tone: "ok" };
+    }
+    function classifyWeight(z) {
+      if (z < -3) return { key: "under_sev", label: "體重明顯過輕", tone: "danger" };
+      if (z < -2) return { key: "under", label: "體重過輕", tone: "warn" };
+      if (z >= 2) return { key: "high", label: "體重偏高", tone: "warn" };
+      return { key: "normal", label: "體重正常", tone: "ok" };
+    }
+
+    function colorFor(ind, z) {
+      if (ind === "bmi") {
+        if (z < -3 || z >= 3) return "#dc3545";
+        if (z < -2 || z >= 1) return "#f4a261";
+        return "#2D6A4F";
+      }
+      if (z < -3 || z > 3) return "#dc3545";
+      if (z < -2 || z > 2) return "#f4a261";
+      return "#2D6A4F";
+    }
+
+    // ---------- 繪圖 ----------
+    const CHARTS = {
+      hfa: { yMin: 40, yMax: 200, unit: "cm", yTicks: [40,60,80,100,120,140,160,180,200], maxMonth: 228 },
+      wfa: { yMin: 2,  yMax: 90,  unit: "kg", yTicks: [2,20,40,60,80], maxMonth: 120 },
+      bmi: { yMin: 8,  yMax: 35,  unit: "kg/m²", yTicks: [8,13,18,23,28,33], maxMonth: 228 },
+    };
+
+    const W = 760, H = 420, PAD = { l: 52, r: 16, t: 16, b: 40 };
+    const PLOT_W = W - PAD.l - PAD.r;
+    const PLOT_H = H - PAD.t - PAD.b;
+    const X_MAX = 228;
+
+    function xOf(month) { return PAD.l + (month / X_MAX) * PLOT_W; }
+    function yOf(val, c) { return PAD.t + (c.yMax - val) / (c.yMax - c.yMin) * PLOT_H; }
+
+    function buildSVG(sex, ind, child) {
+      const c = CHARTS[ind];
+      const maxMonth = c.maxMonth;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${ind} 生長曲線">`;
+
+      // background band (3-97)
+      const yTop = yOf(c.yMax, c), yBot = yOf(c.yMin, c);
+      svg += `<rect class="gc-band" x="${PAD.l}" y="${yTop}" width="${PLOT_W}" height="${yBot - yTop}"></rect>`;
+
+      // y grid + labels
+      c.yTicks.forEach(v => {
+        const y = yOf(v, c);
+        svg += `<line class="gc-grid" x1="${PAD.l}" y1="${y}" x2="${PAD.l + PLOT_W}" y2="${y}"></line>`;
+        svg += `<text class="gc-axis-text" x="${PAD.l - 6}" y="${y + 3}" text-anchor="end">${v}</text>`;
+      });
+
+      // x ticks (years)
+      for (let yr = 0; yr <= 19; yr++) {
+        const m = yr * 12;
+        if (m > maxMonth) break;
+        const x = xOf(m);
+        svg += `<line class="gc-grid" x1="${x}" y1="${PAD.t}" x2="${x}" y2="${PAD.t + PLOT_H}"></line>`;
+        svg += `<text class="gc-axis-text" x="${x}" y="${PAD.t + PLOT_H + 16}" text-anchor="middle">${yr}</text>`;
+      }
+      svg += `<text class="gc-axis-text" x="${PAD.l + PLOT_W / 2}" y="${H - 4}" text-anchor="middle">年齡（歲）</text>`;
+      svg += `<text class="gc-axis-text" x="14" y="${PAD.t + PLOT_H / 2}" text-anchor="middle" transform="rotate(-90 14 ${PAD.t + PLOT_H / 2})">${c.unit}</text>`;
+
+      // axes
+      svg += `<line class="gc-axis" x1="${PAD.l}" y1="${PAD.t}" x2="${PAD.l}" y2="${PAD.t + PLOT_H}"></line>`;
+      svg += `<line class="gc-axis" x1="${PAD.l}" y1="${PAD.t + PLOT_H}" x2="${PAD.l + PLOT_W}" y2="${PAD.t + PLOT_H}"></line>`;
+
+      // percentile curves
+      ZLINES.forEach(line => {
+        let d = "";
+        for (let m = 0; m <= maxMonth; m++) {
+          const lms = getLMS(sex, ind, m);
+          if (!lms) continue;
+          const val = valueAt(lms.L, lms.M, lms.S, line.z);
+          if (val < c.yMin || val > c.yMax) continue;
+          const x = xOf(m), y = yOf(val, c);
+          d += (d === "" ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1) + " ";
+        }
+        const cls = line.p === 50 ? "gc-curve median" : "gc-curve";
+        svg += `<path class="${cls}" stroke="${line.color}" d="${d.trim()}"></path>`;
+      });
+
+      // age marker + child dot
+      if (child && child.age <= maxMonth) {
+        const xc = xOf(child.age);
+        svg += `<line class="gc-agemark" x1="${xc}" y1="${PAD.t}" x2="${xc}" y2="${PAD.t + PLOT_H}"></line>`;
+        if (child.val >= c.yMin && child.val <= c.yMax) {
+          const yc = yOf(child.val, c);
+          svg += `<circle class="gc-child-dot" cx="${xc.toFixed(1)}" cy="${yc.toFixed(1)}" r="6" fill="${child.color}"></circle>`;
+        }
+      }
+      svg += `</svg>`;
+      return svg;
+    }
+
+    // ---------- 飲食建議內容 ----------
+    const ADVICE = {
+      overwt: {
+        tone: "warn",
+        title: "體重偏高：調整飲食與生活型態",
+        items: [
+          "減少含糖飲料（汽水、手搖飲、果汁）與高糖點心，以水、無糖豆漿或鮮奶取代。",
+          "每餐先吃蔬菜與優質蛋白質（豆魚蛋肉），再吃主食，增加飽足感、穩定血糖。",
+          "主食優先選全穀雜糧（糙米、燕麥、全麥），減少白飯、白麵包與糕餅。",
+          "固定三餐、避免宵夜；吃飯不開電視、不滑手機，專心進食更容易覺得飽。",
+          "每天至少 60 分鐘中高強度活動（WHO 建議學齡兒童），減少久坐與螢幕時間。",
+          "全家一起調整，而非只要求孩子——家長的飲食示範最關鍵。"
+        ]
+      },
+      under: {
+        tone: "warn",
+        title: "體重偏低：增加熱量與營養密度",
+        items: [
+          "確保每日足夠熱量與優質蛋白質：蛋、豆類、魚、肉、奶類每餐都要有。",
+          "採少量多餐，並在正餐間加入營養密度高的點心（堅果、起司、優格、香蕉牛奶）。",
+          "避免以含糖飲料、空熱量零食佔據胃容量，影響正餐攝取。",
+          "觀察食慾、活動力與排便；若長期偏低或生長曲線下滑，建議諮詢小兒科或註冊營養師。"
+        ]
+      },
+      stunt: {
+        tone: "warn",
+        title: "身高偏低：留意生長與營養",
+        items: [
+          "充足蛋白質與鈣質（奶類、起司、豆製品）、鋅與維生素 D，支持骨骼生長。",
+          "規律作息與充足睡眠（生長激素於深睡時分泌），並多做跳躍、伸展類運動。",
+          "若身高長期低於第 3 百分位或曲線明顯下滑，需排除慢性腸胃、過敏、內分泌等問題，建議就醫評估。"
+        ]
+      },
+      maint: {
+        tone: "ok",
+        title: "體位正常：維持好習慣",
+        items: [
+          "均衡飲食依「我的餐盤」原則：每餐 1/2 蔬菜、1/4 蛋白質、1/4 全穀主食。",
+          "每天攝取多樣化的豆魚蛋肉類與奶類，補足生長期所需的蛋白質與鈣。",
+          "每天戶外活動與充足睡眠，並定期測量身高體重、追蹤生長曲線變化。"
+        ]
+      }
+    };
+
+    function adviceHTML(blocks) {
+      return blocks.map(b => {
+        const a = ADVICE[b];
+        const li = a.items.map(t => `<li>${t}</li>`).join("");
+        return `<div class="gc-advice ${a.tone}"><div class="gc-advice-head"><i class="fas fa-lightbulb me-2"></i>${a.title}</div><div class="gc-advice-body"><ul>${li}</ul></div></div>`;
+      }).join("");
+    }
+
+    // ---------- 主計算 ----------
+    function compute() {
+      const errEl = document.getElementById("gc-error");
+      errEl.style.display = "none";
+
+      const sex = document.querySelector('input[name="sex"]:checked').value;
+      const y = parseFloat(document.getElementById("age-y").value);
+      const m = parseFloat(document.getElementById("age-m").value) || 0;
+      const height = parseFloat(document.getElementById("height").value);
+      const weight = parseFloat(document.getElementById("weight").value);
+
+      if (isNaN(y) || y < 0 || y > 19) { return showErr("請輸入有效的年齡（0–19 歲）。"); }
+      if (isNaN(m) || m < 0 || m > 11) { return showErr("請輸入有效的月數（0–11）。"); }
+      if (isNaN(height) || height < 30 || height > 220) { return showErr("請輸入有效的身高（30–220 cm）。"); }
+      if (isNaN(weight) || weight < 2 || weight > 150) { return showErr("請輸入有效的體重（2–150 kg）。"); }
+
+      const ageMonths = Math.round((y * 12 + m) * 10) / 10;
+      const bmi = weight / Math.pow(height / 100, 2);
+
+      const hLMS = getLMS(sex, "hfa", ageMonths);
+      const wLMS = getLMS(sex, "wfa", ageMonths);
+      const bLMS = getLMS(sex, "bmi", ageMonths);
+
+      const hZ = zscore(height, hLMS.L, hLMS.M, hLMS.S);
+      const bmiZ = zscore(bmi, bLMS.L, bLMS.M, bLMS.S);
+      const wZ = wLMS ? zscore(weight, wLMS.L, wLMS.M, wLMS.S) : null;
+
+      const bmiCls = classifyBMI(bmiZ);
+      const hCls = classifyHeight(hZ);
+      const wCls = wLMS ? classifyWeight(wZ) : null;
+
+      // 摘要卡片
+      const ageText = y > 0 ? `${y} 歲 ${m ? m + " 月" : ""}`.trim() : `${m} 月`;
+      const cards = [
+        statCard("BMI", bmi.toFixed(1), `第 ${fmtPct(percentileOf(bmiZ))} 百分位`, bmiCls.tone),
+        statCard("身高百分位", fmtPct(percentileOf(hZ)) + " %", hCls.label, hCls.tone),
+        statCard("BMI 百分位", fmtPct(percentileOf(bmiZ)) + " %", bmiCls.label, bmiCls.tone),
+      ];
+      if (wCls) {
+        cards.push(statCard("體重百分位", fmtPct(percentileOf(wZ)) + " %", wCls.label, wCls.tone));
+      } else {
+        cards.push(statCard("體重百分位", "—", "WHO 僅提供至 10 歲", "ok"));
+      }
+      document.getElementById("gc-summary").innerHTML = cards.join("");
+
+      // 三張圖
+      renderChart("hfa", sex, { age: ageMonths, val: height, color: colorFor("hfa", hZ) });
+      renderChart("wfa", sex, wLMS ? { age: ageMonths, val: weight, color: colorFor("wfa", wZ) } : null);
+      renderChart("bmi", sex, { age: ageMonths, val: bmi, color: colorFor("bmi", bmiZ) });
+
+      // 飲食建議
+      const blocks = [];
+      if (["overwt_risk", "obese", "severe_obese"].includes(bmiCls.key)) blocks.push("overwt");
+      if (["thin", "severe_thin"].includes(bmiCls.key)) blocks.push("under");
+      if (["stunted", "stunted_sev"].includes(hCls.key)) blocks.push("stunt");
+      if (blocks.length === 0) blocks.push("maint");
+      document.getElementById("gc-advice").innerHTML = adviceHTML(blocks);
+
+      // 免責聲明
+      document.getElementById("gc-disclaimer").innerHTML =
+        `<i class="fas fa-circle-info me-1"></i>本結果依據 WHO 兒童生長標準（0–5 歲 2006 版／5–19 歲 2007 版）計算，僅供初步參考，<b>不能取代小兒科或註冊營養師的專業評估</b>。單次測量僅反映當下，建議定期記錄並觀察曲線趨勢；若數值持續偏離正常範圍，請儘速就醫或諮詢專業。`;
+
+      document.getElementById("gc-placeholder").style.display = "none";
+      document.getElementById("gc-result").style.display = "block";
+      document.getElementById("gc-result").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function statCard(label, value, sub, tone) {
+      return `<div class="gc-stat ${tone}">
+        <div class="gc-stat-label">${label}</div>
+        <div class="gc-stat-value">${value}</div>
+        <div class="gc-stat-sub text-${tone === "ok" ? "success" : tone === "danger" ? "danger" : "warning"}">${sub}</div>
+      </div>`;
+    }
+    function fmtPct(p) { return (p < 0.1 ? p.toFixed(1) : Math.round(p)).toString(); }
+    function showErr(msg) {
+      const e = document.getElementById("gc-error");
+      e.textContent = msg; e.style.display = "block";
+    }
+
+    function renderChart(ind, sex, child) {
+      const wrap = document.querySelector(`.gc-chart-wrap[data-chart="${ind}"]`);
+      let note = "";
+      if (ind === "wfa" && !child) {
+        note = `<div class="gc-chart-note p-3 text-center">體重百分位 WHO 僅提供 0–10 歲，<br>本年齡（超過 10 歲）暫不繪製。</div>`;
+        wrap.innerHTML = note;
+        wrap.onclick = null;
+        return;
+      }
+      const svg = buildSVG(sex, ind, child);
+      wrap.innerHTML = svg;
+      wrap.onclick = () => openModal(ind, sex, child);
+    }
+
+    function openModal(ind, sex, child) {
+      const titleMap = { hfa: "身高百分位曲線", wfa: "體重百分位曲線", bmi: "BMI 百分位曲線" };
+      document.getElementById("chartModalLabel").textContent = titleMap[ind];
+      document.getElementById("chartModalBody").innerHTML =
+        `<div style="background:#fff;padding:8px;border-radius:8px;">${buildSVG(sex, ind, child)}</div>`;
+      const modal = new bootstrap.Modal(document.getElementById("chartModal"));
+      modal.show();
+    }
+
+    document.getElementById("gc-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      compute();
+    });
+    document.getElementById("gc-form").querySelector('button[type="submit"]').addEventListener("click", function (e) {
+      e.preventDefault();
+      compute();
+    });
+  })();
+  </script>
+</body>
+</html>

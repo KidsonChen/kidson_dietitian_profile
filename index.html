@@ -226,284 +226,279 @@
     <!-- 導航欄 -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="#home">Kidson營養師</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <a class="navbar-brand" href="#home">Kidson<span style="font-family:var(--font-serif-tc);font-weight:700;font-size:.82em;letter-spacing:.08em;margin-left:.35rem">營養師</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="開啟選單">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html" aria-current="page">首頁</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="services_info.html">服務</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="quiz.html">健康檢測</a>
-<li class="nav-item"><a class="nav-link" href="growth.html">生長曲線</a></li>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="articles.html">衛教文章</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">關於我</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="contact.html">聯繫我</a>
-                    </li>
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quiz.html">健康檢測</a></li>
+                    <li class="nav-item"><a class="nav-link" href="growth.html">生長曲線</a></li>
+                    <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- 首頁 -->
-    <section id="home" class="hero-section">
-        <div class="hero-content" data-aos="fade-up">
-            <span class="hero-badge"><i class="fas fa-leaf"></i> 國家認證營養師 · 10年臨床經驗</span>
-            <h1>專業營養師<br>諮詢服務</h1>
-            <div class="hero-divider"></div>
-            <p class="lead">由 Kidson 營養師提供個人化飲食規劃與健康管理方案，以科學為本、以人為本，陪伴您走向更健康的生活。</p>
-            <div class="hero-actions">
-                <a href="services_info.html" class="btn btn-primary btn-lg">了解服務項目</a>
-                <a href="contact.html" class="btn btn-outline-light btn-lg">立即預約諮詢</a>
-            </div>
-            <div class="hero-stats">
-                <div class="hero-stat">
-                    <span class="hero-stat-number">10+</span>
-                    <span class="hero-stat-label">年臨床經驗</span>
+    <main>
+    <!-- Hero -->
+    <section id="home" class="home-hero">
+        <div class="container">
+            <div class="home-hero__grid">
+                <div class="home-hero__copy" data-aos="fade-up">
+                    <p class="home-hero__eyebrow">國家認證營養師 · 糖尿病衛教師</p>
+                    <h1>吃得對，<br>身體會<em>回應你</em></h1>
+                    <p class="home-hero__lead">Kidson 營養師提供個人化飲食規劃、體重管理與慢性病營養諮詢。從你的作息、口味與健檢數字出發，把「健康飲食」調整成你做得到的日常。</p>
+                    <div class="home-hero__actions">
+                        <a href="contact.html" class="btn btn-primary btn-lg">預約諮詢</a>
+                        <a href="services_info.html" class="link-arrow">服務方案與價格 <span aria-hidden="true">→</span></a>
+                    </div>
+                    <ul class="home-hero__facts">
+                        <li><strong>10+</strong><span>年臨床營養經驗</span></li>
+                        <li><strong>1 : 1</strong><span>線上個人化諮詢</span></li>
+                        <li><strong>NT$500</strong><span>單次諮詢起</span></li>
+                    </ul>
                 </div>
-                <div class="hero-stat">
-                    <span class="hero-stat-number">4</span>
-                    <span class="hero-stat-label">專業服務項目</span>
-                </div>
-                <div class="hero-stat">
-                    <span class="hero-stat-number">1:1</span>
-                    <span class="hero-stat-label">個人化諮詢</span>
+
+                <div class="home-hero__visual">
+                    <div class="portrait-arch">
+                        <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922272/uwnb9yf7klrsldaf6of7.jpg" alt="Kidson 營養師穿著白袍的專業形象照" width="1365" height="1239" fetchpriority="high">
+                    </div>
+                    <!-- Signature：營養標示風格的資歷卡 -->
+                    <aside class="nutrition-label" aria-label="Kidson 營養師資歷摘要">
+                        <p class="nl-title">營養標示</p>
+                        <div class="nl-serving"><span>每份：一次諮詢</span><span>本包裝含 1 位營養師</span></div>
+                        <div class="nl-rule" aria-hidden="true"></div>
+                        <div class="nl-head"><span>每份含有</span><span>Kidson</span></div>
+                        <div class="nl-row"><span>臨床營養經驗</span><b>10+ 年</b></div>
+                        <div class="nl-row"><span>國家認證營養師</span><b>✓</b></div>
+                        <div class="nl-row"><span>糖尿病衛教師</span><b>✓</b></div>
+                        <div class="nl-row nl-row--sub"><span>腎臟病整體訓練</span><b>合格</b></div>
+                        <div class="nl-row"><span>初次諮詢</span><b>30 分鐘</b></div>
+                        <div class="nl-row"><span>追蹤諮詢</span><b>15–20 分鐘</b></div>
+                        <div class="nl-rule nl-rule--mid" aria-hidden="true"></div>
+                        <p class="nl-foot">＊依個人健康狀況調整，非一體適用。</p>
+                    </aside>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 服務 -->
-    <section id="services" class="section bg-light">
+    <section id="services" class="section home-services">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-label">Services</span>
-                <h2 class="section-title">專業服務項目</h2>
-                <p class="section-subtitle">依據您的健康狀況與目標，量身打造專屬的營養管理方案</p>
-                <div class="section-divider"></div>
+            <div class="section-header section-header--start" data-aos="fade-up">
+                <div>
+                    <span class="section-label">Services</span>
+                    <h2 class="section-title">四種常見需求，<br class="d-none d-md-inline">一套為你調整的方法</h2>
+                </div>
+                <a href="services_info.html" class="link-arrow">查看方案與價格 <span aria-hidden="true">→</span></a>
             </div>
-            <div class="row">
-                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card service-card h-100">
-                        <div class="service-card-img"><img src=https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922278/xrotaljl05a9uzdtd7a3.png alt="個人化飲食規劃 - 新鮮健康餐盤" loading="lazy"></div>
-                        <div class="card-body text-center">
-                            <div class="icon-wrap"><i class="fas fa-utensils"></i></div>
-                            <h3 class="card-title">個人化飲食規劃</h3>
-                            <p class="card-text">根據您的健康狀況、生活習慣和目標，量身打造專屬的飲食計劃，幫助您建立健康的飲食習慣。我們考慮您的食物偏好、過敏源和營養需求，確保飲食計劃既健康又實用。</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card service-card h-100">
-                        <div class="service-card-img"><img src=https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922281/y7vycuzt8ysis1tlhkgr.png alt="體重管理諮詢 - 健康生活" loading="lazy"></div>
-                        <div class="card-body text-center">
-                            <div class="icon-wrap"><i class="fas fa-weight"></i></div>
-                            <h3 class="card-title">體重管理諮詢</h3>
-                            <p class="card-text">提供科學的減重或增重方案，結合營養學知識和行為改變策略，幫助您達到理想的體重目標。我們的方法強調健康且可持續的體重管理，而非短期的極端減重。</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
-                    <div class="card service-card h-100">
-                        <div class="service-card-img"><img src=https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922277/fhtkvloxac6cmq0gn4sg.png alt="慢性病營養指導 - 均衡蔬果" loading="lazy"></div>
-                        <div class="card-body text-center">
-                            <div class="icon-wrap"><i class="fas fa-heartbeat"></i></div>
-                            <h3 class="card-title">慢性病營養指導</h3>
-                            <p class="card-text">針對糖尿病、高血壓、高血脂等慢性疾病，提供專業的飲食建議。通過飲食管理改善健康指標，減少藥物依賴，提高生活品質。</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="400">
-                    <div class="card service-card h-100">
-                        <div class="service-card-img"><img src=https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922280/hm10hnnz9kg05tadxyvn.png alt="規劃保健食品 - 營養補充品" loading="lazy"></div>
-                        <div class="card-body text-center">
-                            <div class="icon-wrap"><i class="fas fa-pills"></i></div>
-                            <h3 class="card-title">規劃保健食品</h3>
-                            <p class="card-text">根據您的健康需求與目標，提供專業的保健食品建議，選擇適合的產品來補充營養，提升健康狀態。</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="svc-grid">
+                <article class="svc" data-aos="fade-up" data-aos-delay="0">
+                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922278/xrotaljl05a9uzdtd7a3.png" alt="新鮮健康的均衡餐盤" loading="lazy"></div>
+                    <p class="svc__tag">Meal planning</p>
+                    <h3>個人化飲食規劃</h3>
+                    <p>依你的健康狀況、生活作息與目標擬定飲食計劃，同時考量食物偏好、過敏原與營養需求，讓計劃既健康又吃得下去。</p>
+                </article>
+                <article class="svc" data-aos="fade-up" data-aos-delay="80">
+                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922281/y7vycuzt8ysis1tlhkgr.png" alt="健康生活與體重管理" loading="lazy"></div>
+                    <p class="svc__tag">Weight management</p>
+                    <h3>體重管理諮詢</h3>
+                    <p>結合營養學與行為改變策略，規劃減重或增重方案。重點放在健康、可持續的改變，而不是短期的極端節食。</p>
+                </article>
+                <article class="svc" data-aos="fade-up" data-aos-delay="160">
+                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922277/fhtkvloxac6cmq0gn4sg.png" alt="均衡蔬果與血壓計" loading="lazy"></div>
+                    <p class="svc__tag">Chronic conditions</p>
+                    <h3>慢性病營養指導</h3>
+                    <p>針對糖尿病、高血壓、高血脂等慢性疾病提供飲食建議，透過飲食管理改善健康指標，提升生活品質。</p>
+                </article>
+                <article class="svc" data-aos="fade-up" data-aos-delay="240">
+                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922280/hm10hnnz9kg05tadxyvn.png" alt="營養補充品與保健食品" loading="lazy"></div>
+                    <p class="svc__tag">Supplements</p>
+                    <h3>保健食品規劃</h3>
+                    <p>依你的健康需求與目標，評估是否需要補充、補什麼、怎麼吃，避免過量或花錢買不需要的產品。</p>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- 關於我 -->
-    <section id="about" class="section">
+    <!-- 諮詢流程 -->
+    <section id="process" class="section home-process">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-label">About</span>
-                <h2 class="section-title">關於我</h2>
-                <div class="section-divider"></div>
+            <div class="section-header section-header--start" data-aos="fade-up">
+                <div>
+                    <span class="section-label">How it works</span>
+                    <h2 class="section-title">第一次諮詢，會這樣進行</h2>
+                </div>
+                <p class="section-subtitle">全程線上進行，透過網路或通訊軟體即可完成，不必特地跑一趟。</p>
             </div>
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center" data-aos="fade-right">
-                    <div class="about-image-wrap">
-                        <img src=https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922272/uwnb9yf7klrsldaf6of7.jpg width="70%" class="img-fluid" alt="Kidson營養師專業照片" loading="lazy">
-                    </div>
-                </div>
-                <div class="col-md-6" data-aos="fade-left">
-                    <h3 class="mb-4">專業營養師背景</h3>
-                    <p class="lead mb-4">擁有豐富臨床經驗的專業營養師，致力於幫助人們建立健康的飲食習慣，改善生活品質。</p>
-                    <div class="row mb-4">
-                        <div class="col-md-6">
-                            <ul class="list-unstyled">
-                                <li class="mb-3">
-                                    <i class="fas fa-graduation-cap text-primary me-2"></i>
-                                    <strong>學歷</strong>
-                                    <span class="d-block">臺北醫學大學保健營養所(進修中)</span>
-                                    <span class="d-block">義守大學營養學學士</span>
-                                </li>
-                                <li class="mb-3">
-                                    <i class="fas fa-certificate text-primary me-2"></i>
-                                    <strong>證照</strong>
-                                    <span class="d-block">國家認證營養師</span>
-                                    <span class="d-block">糖尿病衛教師</span>
-                                    <span class="d-block">腎臟病整體訓練班合格</span>
-                                    <span class="d-block">長照Level 3證書</span>
-                                    <span class="d-block">初級保健食品工程師</span>
-                                    <span class="d-block">HACCP</span>
-                                </li>
-                                <li class="mb-3">
-                                    <i class="fas fa-clock text-primary me-2"></i>
-                                    <strong>經驗</strong>
-                                    <span class="d-block">10年臨床營養經驗</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="col-md-6">
-                            <ul class="list-unstyled">
-                                <li class="mb-3">
-                                    <i class="fas fa-pills text-primary me-2"></i>
-                                    <strong>專長</strong>
-                                    <span class="d-block">體重管理、慢性病營養、規劃保健食品</span>
-                                </li>
-                                <li class="mb-3">
-                                    <i class="fas fa-book text-primary me-2"></i>
-                                    <strong>進修</strong>
-                                    <span class="d-block">持續進修最新營養學研究</span>
-                                </li>
-                                <li class="mb-3">
-                                    <i class="fas fa-users text-primary me-2"></i>
-                                    <strong>服務</strong>
-                                    <span class="d-block">個人化營養諮詢</span>
-                                </li>
-                            </ul>
+            <ol class="process-grid">
+                <li data-aos="fade-up" data-aos-delay="0">
+                    <h3>預約時段</h3>
+                    <p>填寫線上預約表單，或加入 LINE 好友，選一個你方便的時間。</p>
+                </li>
+                <li data-aos="fade-up" data-aos-delay="80">
+                    <h3>初次評估</h3>
+                    <span class="dur">約 30 分鐘</span>
+                    <p>準備近期健檢報告、用藥清單與三天飲食紀錄，一起釐清現況與目標。</p>
+                </li>
+                <li data-aos="fade-up" data-aos-delay="160">
+                    <h3>個人化飲食計劃</h3>
+                    <p>依你的作息、口味與健康指標，擬定具體、做得到的飲食調整。</p>
+                </li>
+                <li data-aos="fade-up" data-aos-delay="240">
+                    <h3>追蹤與調整</h3>
+                    <span class="dur">15–20 分鐘</span>
+                    <p>定期檢視進度，依身體的反應微調計劃，多數人 4–6 週開始感受到改變。</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- 資歷 -->
+    <section id="credentials" class="section">
+        <div class="container">
+            <div class="cred-grid">
+                <div class="cred-intro" data-aos="fade-up">
+                    <div class="section-header section-header--start" style="margin-bottom:0">
+                        <div>
+                            <span class="section-label">About Kidson</span>
+                            <h2 class="section-title">十年臨床經驗，<br>陪你把飲食調整到位</h2>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-center">
-                        <a href="contact.html" class="btn btn-primary btn-lg">立即預約諮詢</a>
-                    </div>
+                    <p>我相信好的營養建議，必須能放進真實的生活裡。每一份計劃都從你目前的飲食與身體數據開始，以科學為本、以人為本，一步一步調整。</p>
+                    <a href="about.html" class="link-arrow">完整經歷 <span aria-hidden="true">→</span></a>
                 </div>
+                <dl class="cred-sheet" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <dt>證照</dt>
+                        <dd>
+                            <ul>
+                                <li class="is-key">國家認證營養師</li>
+                                <li class="is-key">糖尿病衛教師</li>
+                                <li>腎臟病整體訓練班合格</li>
+                                <li>長照 Level 3 證書</li>
+                                <li>初級保健食品工程師</li>
+                                <li>HACCP</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>學歷</dt>
+                        <dd>臺北醫學大學 保健營養研究所（進修中）<br>義守大學 營養學系 學士</dd>
+                    </div>
+                    <div>
+                        <dt>經驗</dt>
+                        <dd>10 年臨床營養經驗</dd>
+                    </div>
+                    <div>
+                        <dt>專長</dt>
+                        <dd>體重管理、慢性病營養、保健食品規劃</dd>
+                    </div>
+                    <div>
+                        <dt>進修</dt>
+                        <dd>持續追蹤最新營養學研究，將實證帶進每一次諮詢</dd>
+                    </div>
+                </dl>
             </div>
         </div>
     </section>
 
-    <!-- FAQ區塊 (新增) -->
+    <!-- 客戶見證 -->
+    <section id="testimonials" class="section home-quote">
+        <div class="container">
+            <div class="quote-grid">
+                <div class="quote-photo" data-aos="fade-up">
+                    <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785698390/leslie_ljqxr7.jpg" alt="陳小姐的減重見證照片" loading="lazy">
+                </div>
+                <figure class="quote-body" data-aos="fade-up" data-aos-delay="100">
+                    <span class="section-label">Client story</span>
+                    <div class="testimonial-stars" aria-label="五星評價">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>三個月前開始接受 Kidson 營養師的飲食指導，成功減重 30 公斤。營養師非常專業，給的建議都很實用且容易執行。</blockquote>
+                    <figcaption>陳小姐，38 歲</figcaption>
+                    <p class="quote-note">＊個人經驗分享，實際成效因人而異。</p>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
     <section id="faq" class="section">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-label">FAQ</span>
-                <h2 class="section-title">常見問題</h2>
-                <p class="section-subtitle">解答您對營養諮詢的常見疑問</p>
-                <div class="section-divider"></div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+            <div class="faq-grid">
+                <div class="faq-aside" data-aos="fade-up">
+                    <div class="section-header section-header--start" style="margin-bottom:1.25rem">
+                        <div>
+                            <span class="section-label">FAQ</span>
+                            <h2 class="section-title">常見問題</h2>
+                        </div>
+                    </div>
+                    <p>找不到你想問的？歡迎直接透過 LINE 留言詢問。</p>
+                    <a href="https://lin.ee/ZDUOvpG" class="link-arrow">用 LINE 詢問 <span aria-hidden="true">→</span></a>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
                     <div class="accordion" id="faqAccordion">
                         <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingOne">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                                    第一次營養諮詢需要準備什麼？
-                                </button>
-                            </h2>
+                            <h3 class="accordion-header" id="headingOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">第一次營養諮詢需要準備什麼？</button>
+                            </h3>
                             <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    建議您攜帶近期的健康檢查報告、目前使用的藥物清單，以及過去三天的飲食紀錄。這些資料將幫助我們更全面地了解您的健康狀況，提供更精確的營養建議。
-                                </div>
+                                <div class="accordion-body">建議您準備近期的健康檢查報告、目前使用的藥物清單，以及過去三天的飲食紀錄。這些資料能幫助我們更全面地了解您的健康狀況，提供更精確的營養建議。</div>
                             </div>
                         </div>
                         <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingTwo">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                    一次營養諮詢的時間有多長？
-                                </button>
-                            </h2>
+                            <h3 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">一次營養諮詢的時間有多長？</button>
+                            </h3>
                             <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    首次諮詢通常會安排30分鐘，這讓我們有足夠的時間了解您的健康歷史、生活習慣和飲食目標。後續的追蹤諮詢則為15-20分鐘，主要用於評估進度和調整計劃。
-                                </div>
+                                <div class="accordion-body">首次諮詢通常安排 30 分鐘，讓我們有足夠時間了解您的健康歷史、生活習慣和飲食目標。後續追蹤諮詢為 15–20 分鐘，主要用於評估進度和調整計劃。</div>
                             </div>
                         </div>
                         <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingThree">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                                    營養諮詢適合哪些人？
-                                </button>
-                            </h2>
+                            <h3 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">營養諮詢適合哪些人？</button>
+                            </h3>
                             <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    營養諮詢適合任何希望改善飲食習慣的人，特別是想要健康減重、控制慢性疾病(如糖尿病、高血壓)、提升運動表現。會根據您的個人需求提供專業的營養建議。
-                                </div>
+                                <div class="accordion-body">適合任何希望改善飲食習慣的人，特別是想要健康減重、控制慢性疾病（如糖尿病、高血壓）、或提升運動表現的人。我會根據您的個人需求提供專業的營養建議。</div>
                             </div>
                         </div>
                         <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingFour">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                                    需要多久才能看到營養諮詢的效果？
-                                </button>
-                            </h2>
+                            <h3 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">需要多久才能看到營養諮詢的效果？</button>
+                            </h3>
                             <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    營養諮詢的效果因人而異，但大多數人在堅持4-6週的飲食計劃後開始看到明顯改變。體重管理通常需要更長時間，而某些健康指標的改善可能在2-3個月後才能顯現。持之以恆是達成長期健康目標的關鍵。
-                                </div>
+                                <div class="accordion-body">效果因人而異，但多數人在持續 4–6 週的飲食計劃後開始看到明顯改變。體重管理通常需要更長時間，部分健康指標的改善可能在 2–3 個月後才會顯現。持之以恆是達成長期健康目標的關鍵。</div>
                             </div>
                         </div>
                         <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingFive">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
-                                    規劃保健食品服務包含什麼？
-                                </button>
-                            </h2>
+                            <h3 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">保健食品規劃服務包含什麼？</button>
+                            </h3>
                             <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    我們會根據您的健康狀況、生活習慣與目標，提供適合的保健食品建議，並解釋如何正確使用這些產品來補充營養，避免過量或不必要的使用。
-                                </div>
+                                <div class="accordion-body">我會根據您的健康狀況、生活習慣與目標，提供適合的保健食品建議，並說明如何正確使用來補充營養，避免過量或不必要的使用。</div>
                             </div>
                         </div>
                         <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingSix">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
-                                    如何預約營養諮詢？
-                                </button>
-                            </h2>
+                            <h3 class="accordion-header" id="headingSix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">如何預約營養諮詢？</button>
+                            </h3>
                             <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    您可以通過網站上的聯繫表單或加入line好友預約諮詢。我們會根據您的需求安排合適的時間。
-                                </div>
+                                <div class="accordion-body">您可以透過網站上的<a href="contact.html">預約表單</a>，或<a href="https://lin.ee/ZDUOvpG">加入 LINE 好友</a>預約諮詢，我們會依您的需求安排合適的時間。</div>
                             </div>
                         </div>
                         <div class="accordion-item">
-                            <h2 class="accordion-header" id="headingSeven">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
-                                    營養諮詢的費用是多少？
-                                </button>
-                            </h2>
+                            <h3 class="accordion-header" id="headingSeven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">營養諮詢的費用是多少？</button>
+                            </h3>
                             <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven" data-bs-parent="#faqAccordion">
-                                <div class="accordion-body">
-                                    
-                                    營養諮詢的費用會根據服務內容和時間長度而有所不同。詳細的價格資訊可以在我們的<a href="services_info.html">服務頁面</a>上找到，或直接聯繫我們以獲取報價。
-                                </div>
+                                <div class="accordion-body">費用依服務內容與次數而定，單次諮詢 NT$500 起，另有多次諮詢與飲食分析組合方案。詳細價格請見<a href="services_info.html">服務頁面</a>，或直接聯繫我們。</div>
                             </div>
                         </div>
                     </div>
@@ -512,68 +507,59 @@
         </div>
     </section>
 
-    <!-- 客戶見證 (新增) -->
-    <section id="testimonials" class="section bg-light">
+    <!-- 結尾 CTA -->
+    <section class="home-cta">
         <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-label">Testimonials</span>
-                <h2 class="section-title">客戶見證</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="row align-items-center g-4">
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                    <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/v1785698390/leslie_ljqxr7.jpg" alt="減重見證" class="img-fluid testimonial-photo" loading="lazy">
+            <div class="home-cta__card" data-aos="fade-up">
+                <div>
+                    <h2>從一次 30 分鐘的對話開始</h2>
+                    <p>帶著你的健檢報告和疑問來。我們一起找出最適合你、也最做得到的飲食方式。</p>
                 </div>
-                <div class="col-md-8" data-aos="fade-up" data-aos-delay="200">
-                    <div class="testimonial-card">
-                        <div class="testimonial-stars">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <p class="testimonial-text">三個月前開始接受 Kidson 營養師的飲食指導，成功減重 30 公斤。營養師非常專業，給的建議都很實用且容易執行。</p>
-                        <p class="testimonial-author">— 陳小姐，38 歲</p>
-                    </div>
+                <div class="home-cta__actions">
+                    <a href="contact.html" class="btn btn-primary btn-lg">預約諮詢</a>
+                    <a href="https://lin.ee/ZDUOvpG" class="btn btn-line"><i class="fab fa-line" aria-hidden="true"></i> LINE 詢問</a>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- 頁腳 -->
     <footer class="footer">
         <div class="container">
-            <div class="row">
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <h5>聯絡資訊</h5>
+            <div class="row gy-4">
+                <div class="col-lg-5">
+                    <p class="footer-brand">Kidson 營養師</p>
+                    <p>國家認證營養師 · 糖尿病衛教師。提供線上個人化飲食規劃、體重管理與慢性病營養諮詢。</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h5>Explore</h5>
                     <ul class="list-unstyled">
-                        <a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入好友" height="36" border="0"></a>
-                        <li><i class="fas fa-envelope me-2"></i>kidson7911@gmail.com</li>
+                        <li><a href="services_info.html">服務</a></li>
+                        <li><a href="articles.html">衛教文章</a></li>
+                        <li><a href="quiz.html">健康檢測</a></li>
+                        <li><a href="growth.html">生長曲線</a></li>
+                        <li><a href="about.html">關於我</a></li>
                     </ul>
                 </div>
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <h5>快速連結</h5>
+                <div class="col-6 col-lg-3">
+                    <h5>Contact</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#index" class="text-white">首頁</a></li>
-                        <li><a href="services_info.html" class="text-white">服務</a></li>
-                        <li><a href="articles.html" class="text-white">衛教文章</a></li>
-                        <li><a href="about.html" class="text-white">關於我</a></li>
-                        <li><a href="contact.html" class="text-white">預約諮詢</a></li>
-<li><a href="growth.html" class="text-white">生長曲線</a></li>
+                        <li><a href="contact.html">預約諮詢</a></li>
+                        <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+                        <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" height="36" loading="lazy"></a></li>
                     </ul>
                 </div>
-                <div class="col-md-4">
-                    <h5>關注我</h5>
+                <div class="col-lg-2">
+                    <h5>Follow</h5>
                     <ul class="list-inline">
-                        <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" class="text-white"><i class="fab fa-facebook fa-2x"></i></a></li>
-                        <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" class="text-white"><i class="fab fa-instagram fa-2x"></i></a></li>
+                        <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x"></i></a></li>
+                        <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a></li>
                     </ul>
                 </div>
             </div>
-            <hr class="my-4 bg-light">
-            <p>© 2025 Kidson營養師. All Rights Reserved.</p>
-            <p><small>網站地圖 | 隱私政策 | 服務條款</small></p>
+            <hr>
+            <p>© 2026 Kidson營養師. All Rights Reserved.</p>
         </div>
     </footer>
 
@@ -583,62 +569,25 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <!-- Font Awesome -->
     <script src="https://kit.fontawesome.com/031b362d26.js" crossorigin="anonymous"></script>
-    <!-- Custom JS -->
     <script>
-        // 初始化 AOS
-        AOS.init({
-            duration: 1000,
-            once: true
-        });
+        AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
 
-        // IntersectionObserver 驅動導航列滾動狀態
+        // 捲動後導航列加上陰影
         const navbarEl = document.querySelector('.navbar');
-        const navObserver = new IntersectionObserver(
-            ([entry]) => {
-                if (!entry.isIntersecting) {
-                    navbarEl.classList.add('scrolled');
-                } else {
-                    navbarEl.classList.remove('scrolled');
-                }
-            },
-            { rootMargin: '-0px 0px 0px 0px', threshold: 0 }
-        );
+        const onScroll = () => navbarEl.classList.toggle('scrolled', window.scrollY > 24);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
 
-        // 建立 sentinel，在 hero 底部觀察使用者是否滾出
-        const heroSection = document.getElementById('home');
-        if (heroSection && navbarEl) {
-            const sentinel = document.createElement('div');
-            sentinel.setAttribute('data-nav-sentinel', 'true');
-            heroSection.appendChild(sentinel);
-            navObserver.observe(sentinel);
-        }
-
-        // 平滑滾動
-        document.querySelectorAll('.nav-link, .navbar-brand, a[href^="#"]').forEach(anchor => {
+        // 頁內錨點平滑捲動
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                // 只對 # 開頭的錨點做平滑滾動
-                if (href.startsWith('#')) {
+                const target = document.getElementById(this.getAttribute('href').slice(1));
+                if (target) {
                     e.preventDefault();
-                    const targetId = href.substring(1);
-                    const targetElement = document.getElementById(targetId);
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 70,
-                            behavior: 'smooth'
-                        });
-                    }
+                    window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
                 }
             });
         });
-
-        // 結構化數據標記
-        document.addEventListener('DOMContentLoaded', function() {
-            // 這裡可以添加任何需要在DOM加載完成後執行的JS
-            console.log('頁面加載完成，SEO優化已啟用');
-        });
-        
-
-        </script>
+    </script>
 </body>
 </html>

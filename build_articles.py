@@ -61,7 +61,7 @@ NAV = '''
                     <li class="nav-item"><a class="nav-link" href="quiz.html">健康檢測</a></li>
                     <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html">聯繫我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
                 </ul>
             </div>
         </div>
