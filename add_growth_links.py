@@ -10,7 +10,7 @@ SKIP = {"form.html", "ga4-booking-setup.html", "growth.html", "growth-chart.html
 FILES = sorted(f for f in glob.glob(os.path.join(ROOT, "*.html"))
                if os.path.basename(f) not in SKIP)
 
-NAV_TARGET = '<a class="nav-link" href="quiz.html">健康檢測</a>'
+NAV_TARGET = '<a class="nav-link" href="quiz.html">保健食品推薦</a>'
 NAV_LINK  = '<li class="nav-item"><a class="nav-link" href="growth.html">生長曲線</a></li>'
 FOOT_TARGET = '<a href="contact.html" class="text-white">預約諮詢</a>'
 FOOT_LINK   = '<li><a href="growth.html" class="text-white">生長曲線</a></li>'
@@ -19,7 +19,7 @@ def patch(path):
     with io.open(path, encoding="utf-8") as fh:
         s = fh.read()
     orig = s
-    # 1) 導覽列：在「健康檢測」nav 連結所在 <li> 之後插入
+    # 1) 導覽列：在「保健食品推薦」nav 連結所在 <li> 之後插入
     if 'growth.html">生長曲線' not in s:
         idx = s.find(NAV_TARGET)
         if idx != -1:
