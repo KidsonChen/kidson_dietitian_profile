@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0JX194EGE5');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>慢性腎臟病怎麼吃？護腎飲食紅黃綠燈（低鉀・低磷・低鈉・低蛋白）互動速查 | Kidson營養師</title>
+    <meta name="description" content="腎臟病飲食紅黃綠燈一次看懂！依慢性腎臟病（CKD）第 1–5 期與洗腎階段，互動查詢低鉀、低磷、低鈉、蛋白質食物紅黃綠燈與台灣常見去鉀烹調技巧。">
+    <meta name="keywords" content="護腎飲食,腎臟病飲食,紅黃綠燈,低鉀飲食,低磷飲食,低鈉飲食,低蛋白飲食,CKD,慢性腎臟病,洗腎飲食,楊桃禁忌">
+    <meta name="author" content="Kidson營養師">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/article-8-ckd-diet.html">
+    <meta property="og:title" content="慢性腎臟病怎麼吃？護腎飲食紅黃綠燈互動速查 | Kidson營養師">
+    <meta property="og:description" content="點擊切換 CKD 分期與鉀、磷、鈉、蛋白質紅黃綠燈，快速查詢台灣常見食材該怎麼挑、怎麼煮。">
+    <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922273/npssu5gk0pxq3wdjwlut.png">
+    <meta property="og:site_name" content="Kidson營養師">
+    <meta property="og:locale" content="zh_TW">
+
+    <link rel="canonical" href="https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/article-8-ckd-diet.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* ---- 護腎紅黃綠燈互動元件 ---- */
+        .ckd-panel {
+            background: var(--color-surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: clamp(1.25rem, 3vw, 2rem);
+            margin: 1.75rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .ckd-panel-head {
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+        .ckd-panel-eyebrow {
+            display: block;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--brass);
+            margin-bottom: 0.15rem;
+        }
+        .ckd-panel-head h4 {
+            font-family: var(--font-serif-tc);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .ckd-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .ckd-tab {
+            border: 1px solid var(--line);
+            background: var(--mist);
+            color: var(--color-text);
+            border-radius: var(--radius-full);
+            padding: 0.45rem 1.05rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .ckd-tab:hover {
+            border-color: var(--pine);
+            color: var(--pine);
+        }
+        .ckd-tab.active {
+            background: var(--pine);
+            border-color: var(--pine);
+            color: #fff;
+        }
+        .ckd-stage-box {
+            background: var(--mist);
+            border-left: 3px solid var(--pine);
+            border-radius: var(--radius-sm);
+            padding: 1.1rem 1.25rem;
+        }
+        .ckd-stage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin: 0.9rem 0;
+        }
+        .ckd-kpi {
+            background: var(--color-surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 0.85rem;
+        }
+        .ckd-kpi small {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.2rem;
+        }
+        .ckd-kpi strong {
+            font-size: 0.95rem;
+            color: var(--ink);
+        }
+        .tl-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .tl-card {
+            border-radius: var(--radius-md);
+            padding: 1.1rem;
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+        }
+        .tl-card--green { background: #F2FAF5; border-color: #B7DEC9; border-top: 4px solid #1E824C; }
+        .tl-card--yellow { background: #FFFBF0; border-color: #F0D29B; border-top: 4px solid #D48806; }
+        .tl-card--red { background: #FFF5F4; border-color: #F1BDB8; border-top: 4px solid #C0392B; }
+        .tl-title {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 0.35rem;
+        }
+        .tl-card--green .tl-title { color: #166534; }
+        .tl-card--yellow .tl-title { color: #9A5B13; }
+        .tl-card--red .tl-title { color: #991B1B; }
+        .tl-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            flex: 0 0 auto;
+        }
+        .tl-card--green .tl-dot { background: #1E824C; }
+        .tl-card--yellow .tl-dot { background: #D48806; }
+        .tl-card--red .tl-dot { background: #C0392B; }
+        .tl-sub {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+        .tl-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-content: flex-start;
+        }
+        .tl-tag {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-full);
+            padding: 0.2rem 0.65rem;
+            font-size: 0.82rem;
+            color: var(--ink);
+            line-height: 1.4;
+        }
+        .tl-tip-bar {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            background: var(--mist);
+            border-left: 3px solid var(--brass);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+        .ckd-alert-starfruit {
+            background: #FFF5F4;
+            border: 1px solid #F1BDB8;
+            border-left: 4px solid #C0392B;
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.2rem;
+            margin: 1.5rem 0;
+            font-size: 0.94rem;
+            color: #7F1D1D;
+            line-height: 1.75;
+        }
+        @media (max-width: 768px) {
+            .tl-grid,
+            .ckd-stage-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "慢性腎臟病怎麼吃？護腎飲食紅黃綠燈（低鉀・低磷・低鈉・低蛋白）互動速查",
+      "description": "依慢性腎臟病（CKD）第 1–5 期與洗腎階段，互動查詢低鉀、低磷、低鈉與蛋白質紅黃綠燈食物清單與去鉀烹調技巧。",
+      "image": "https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922273/npssu5gk0pxq3wdjwlut.png",
+      "author": { "@type": "Person", "name": "Kidson營養師" },
+      "publisher": { "@type": "Organization", "name": "Kidson營養師" },
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15"
+    }
+    </script>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Kidson營養師</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quiz.html">保健食品推薦</a></li>
+                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a><ul class="dropdown-menu" aria-labelledby="assessmentDropdown"><li><a class="dropdown-item" href="growth.html">生長曲線</a></li><li><a class="dropdown-item" href="eat10.html">吞嚥困難評估 (EAT-10)</a></li><li><a class="dropdown-item" href="mna.html">迷你營養評估 (MNA)</a></li><li><a class="dropdown-item" href="sarcf.html">肌少症風險快篩 (SARC-F)</a></li></ul></li>
+                    <li class="nav-item"><a class="nav-link active" href="articles.html">衛教文章</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="contact-header">
+        <div class="container">
+            <span class="section-label" data-aos="fade-up">Health Article</span>
+            <h1 data-aos="fade-up">衛教文章</h1>
+            <p class="lead" data-aos="fade-up" data-aos-delay="100">實證營養 × 慢性病照護，幫你把健檢數字變成日常菜單</p>
+        </div>
+    </section>
+
+    <section class="section bg-light">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <article class="article-detail">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb-k">
+                                <li><a href="index.html">首頁</a></li>
+                                <li><a href="articles.html">衛教文章</a></li>
+                                <li aria-current="page">護腎飲食紅黃綠燈互動速查</li>
+                            </ol>
+                        </nav>
+
+                        <img class="article-hero" src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922273/npssu5gk0pxq3wdjwlut.png" alt="慢性腎臟病護腎飲食紅黃綠燈" loading="lazy">
+
+                        <div class="article-byline">
+                            <span class="cat-tag">慢性病與護腎</span>
+                            <span><i class="far fa-calendar me-1"></i>2026-12-15</span>
+                            <span><i class="far fa-clock me-1"></i>閱讀 6 分鐘</span>
+                            <span><i class="far fa-user me-1"></i>Kidson營養師</span>
+                        </div>
+
+                        <div class="article-content">
+                            <h1>慢性腎臟病怎麼吃？護腎飲食紅黃綠燈（低鉀・低磷・低鈉・低蛋白）互動速查</h1>
+
+                            <p class="lead-p">拿到健檢報告發現腎絲球過濾率（eGFR）偏低，或家人確診慢性腎臟病（CKD）後，最常遇到的困擾就是「這個不能吃、那個也不能吃，到底還剩什麼可以吃？」</p>
+
+                            <p>其實護腎飲食並不是一刀切，而是要看<strong>腎臟分期</strong>與<strong>抽血數值（血鉀、血磷、白蛋白）</strong>來動態調整。以下整理成兩個互動工具：先點選您的階段看大原則，再點選紅黃綠燈速查台灣常見食材！</p>
+
+                            <!-- 互動工具 1：依 CKD 分期看重點 -->
+                            <div class="ckd-panel">
+                                <div class="ckd-panel-head">
+                                    <span class="ckd-panel-eyebrow">Step 1 · Stage Guide</span>
+                                    <h4>先看分期：不同階段的護腎飲食重點</h4>
+                                </div>
+                                <div class="ckd-tabs" id="ckd-stage-tabs" role="tablist">
+                                    <button type="button" class="ckd-tab active" data-stage="s12">第 1–2 期（eGFR ≥ 60）</button>
+                                    <button type="button" class="ckd-tab" data-stage="s3">第 3 期（eGFR 30–59）</button>
+                                    <button type="button" class="ckd-tab" data-stage="s45">第 4–5 期（未洗腎）</button>
+                                    <button type="button" class="ckd-tab" data-stage="dialysis">洗腎／透析期</button>
+                                </div>
+                                <div id="ckd-stage-content" class="ckd-stage-box"></div>
+                            </div>
+
+                            <!-- 互動工具 2：護腎飲食紅黃綠燈 -->
+                            <div class="ckd-panel">
+                                <div class="ckd-panel-head">
+                                    <span class="ckd-panel-eyebrow">Step 2 · Traffic-Light Food Lookup</span>
+                                    <h4>護腎飲食紅黃綠燈速查表（點擊切換營養素）</h4>
+                                </div>
+                                <div class="ckd-tabs" id="ckd-tl-tabs" role="tablist">
+                                    <button type="button" class="ckd-tab active" data-tl="k">控鉀（鉀離子）</button>
+                                    <button type="button" class="ckd-tab" data-tl="p">控磷（磷離子）</button>
+                                    <button type="button" class="ckd-tab" data-tl="na">控鈉（減鹽）</button>
+                                    <button type="button" class="ckd-tab" data-tl="pro">蛋白質與熱量</button>
+                                </div>
+                                <div id="ckd-tl-content"></div>
+                            </div>
+
+                            <div class="ckd-alert-starfruit">
+                                <strong><i class="fas fa-triangle-exclamation me-1"></i>腎友唯一絕對禁忌水果：楊桃（含楊桃汁、楊桃乾）！</strong><br>
+                                楊桃含有神經毒素（Caramboxin），腎功能不佳者無法順利代謝，即使只吃幾片也可能引發持續打嗝、意識混亂甚至昏迷，無論第幾期皆須完全避免。
+                            </div>
+
+                            <h2>台灣腎友最常踩雷的 4 個護腎迷思</h2>
+                            <ul>
+                                <li><strong>改用「低鈉鹽／薄鹽醬油」更健康？</strong> 錯！市售低鈉鹽與薄鹽醬油多半是用「氯化鉀」取代鈉，容易造成高血鉀與心律不整。控鈉應改用一般食鹽減量，或利用蔥、薑、蒜、檸檬、白醋、八角等天然辛香料提味。</li>
+                                <li><strong>青菜鉀太高，乾脆完全不吃菜？</strong> 錯！蔬菜只要「切小段 → 滾水川燙 3 分鐘 → 撈起瀝乾棄湯」，就能有效去除約 30–50% 的水溶性鉀離子，千萬別喝菜湯或精力湯即可安全攝取纖維。</li>
+                                <li><strong>只限制蛋白質，卻沒補夠熱量？</strong> 錯！未洗腎低蛋白飲食最怕「熱量不足」導致身體分解自身肌肉，反而讓尿毒（BUN）升高。需善用<strong>低氮澱粉</strong>（冬粉、米粉、粄條、米苔目、澄粉、藕粉、西谷米）搭配適量植物油補足熱量。</li>
+                                <li><strong>開始洗腎後還要繼續吃低蛋白？</strong> 錯！血液透析與腹膜透析過程會流失胺基酸，進入透析期後蛋白質需求反而要<strong>提高</strong>至每公斤體重 1.0–1.2 克，以維持白蛋白與免疫力。</li>
+                            </ul>
+
+                            <div class="article-cta-inline">
+                                <p>每位腎友的 eGFR、血鉀、血磷與合併症（如糖尿病、高血壓）都不同，建議帶著最近一次抽血報告，讓營養師為您精算每日份量。</p>
+                                <div class="d-flex flex-wrap justify-content-center gap-2">
+                                    <a href="contact.html" class="btn btn-primary">預約腎臟營養諮詢</a>
+                                    <a href="mna.html" class="btn btn-outline-primary">檢視長輩營養風險 (MNA)</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="articles.html" class="btn btn-outline-primary"><i class="fas fa-arrow-left me-1"></i> 回到文章列表</a>
+                            <a href="contact.html" class="btn btn-primary float-end">預約營養諮詢</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="side-card">
+                        <h4>免費線上評估工具</h4>
+                        <p class="small text-muted mb-3">慢性病與高齡照護可搭配以下量表追蹤營養與肌力：</p>
+                        <div class="d-grid gap-2">
+                            <a href="mna.html" class="btn btn-outline-primary btn-sm"><i class="fas fa-heart-pulse me-1"></i>迷你營養評估（MNA）</a>
+                            <a href="sarcf.html" class="btn btn-outline-primary btn-sm"><i class="fas fa-person-walking me-1"></i>肌少症風險快篩（SARC-F）</a>
+                            <a href="eat10.html" class="btn btn-outline-primary btn-sm"><i class="fas fa-clipboard-check me-1"></i>吞嚥困難評估（EAT-10）</a>
+                        </div>
+                    </div>
+
+                    <div class="side-card">
+                        <h4>相關文章</h4>
+                        <a class="related-item" href="article-7-iddsi.html"><img class="related-thumb" src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922276/fuhhuvp1micjtgguhzom.png" alt="IDDSI 國際飲食質地分級指南" loading="lazy"><span>吞嚥困難怎麼吃？IDDSI 國際飲食質地分級指南</span></a>
+                        <a class="related-item" href="article-1-control-sugar.html"><img class="related-thumb" src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922281/y7vycuzt8ysis1tlhkgr.png" alt="減重不用餓肚子：營養師的5個科學控醣技巧" loading="lazy"><span>減重不用餓肚子：營養師的5個科學控醣技巧</span></a>
+                        <a class="related-item" href="article-2-eating-out.html"><img class="related-thumb" src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922278/xrotaljl05a9uzdtd7a3.png" alt="便當、自助餐、火鍋這樣點，外食也能瘦" loading="lazy"><span>便當、自助餐、火鍋這樣點，外食也能瘦</span></a>
+                    </div>
+
+                    <div class="side-card">
+                        <h4>腎臟病一對一飲食規劃</h4>
+                        <p class="mb-3">具備腎臟病整體訓練班合格與糖尿病衛教師資格，協助您穩住腎功能指標。</p>
+                        <a href="contact.html" class="btn btn-primary btn-sm">預約營養諮詢</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5>聯絡資訊</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入好友" height="36" border="0" loading="lazy"></a></li>
+                        <li><i class="fas fa-envelope me-2"></i>kidson7911@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5>快速連結</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">首頁</a></li>
+                        <li><a href="services_info.html" class="text-white">服務</a></li>
+                        <li><a href="articles.html" class="text-white">衛教文章</a></li>
+                        <li><a href="about.html" class="text-white">關於我</a></li>
+                        <li><a href="contact.html" class="text-white">預約諮詢</a></li>
+                        <li><a href="growth.html" class="text-white">生長曲線</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>關注我</h5>
+                    <ul class="list-inline">
+                        <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" class="text-white"><i class="fab fa-facebook fa-2x"></i></a></li>
+                        <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" class="text-white"><i class="fab fa-instagram fa-2x"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <p>© 2026 Kidson營養師. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+        const navbarEl = document.querySelector('.navbar');
+        const onScroll = () => navbarEl.classList.toggle('scrolled', window.scrollY > 24);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 1. CKD 分期互動切換
+        const STAGES = {
+            s12: {
+                title: '第 1–2 期（早期保養期）：控好三高與減鹽最重要',
+                protein: '約 0.8 g/kg（不需過度限蛋白）',
+                electrolyte: '減鈉優先；血鉀血磷正常者不需嚴格限制',
+                water: '無水腫時正常喝水（約 1500–2000 ml）',
+                note: '重點在穩定血壓、血糖與體重，避免長期大魚大肉、高鈉加工食品與來路不明的止痛藥或偏方，就能有效延緩腎功能退化。'
+            },
+            s3: {
+                title: '第 3 期（中度減緩期）：開始「適度低蛋白」＋避開無機磷',
+                protein: '約 0.6–0.8 g/kg（優質蛋白佔一半以上）',
+                electrolyte: '減鈉、少吃加工無機磷；依抽血決定是否控鉀',
+                water: '無水腫時正常喝水',
+                note: '進入護腎黃金期！減少紅肉與過量蛋白，同時一定要補夠熱量（可適度搭配低氮澱粉），避免體重減輕與肌肉流失。'
+            },
+            s45: {
+                title: '第 4–5 期（未洗腎積極期）：嚴格落實低蛋白、低磷、低鉀、低鈉',
+                protein: '約 0.6 g/kg（須確保熱量達 30–35 kcal/kg）',
+                electrolyte: '嚴控磷、鈉；血鉀偏高或尿量減少時嚴格限鉀',
+                water: '依每日尿量＋500 ml 與醫師指示調整',
+                note: '建議與腎臟科醫師及營養師密切配合，蔬菜務必川燙棄湯、禁喝濃湯與雞精，必要時搭配低蛋白營養品維持體力。'
+            },
+            dialysis: {
+                title: '洗腎／透析期（血液透析／腹膜透析）：蛋白質要「提高」！',
+                protein: '提高至 1.0–1.2 g/kg（優先吃魚、肉、蛋、黃豆）',
+                electrolyte: '仍須嚴格控磷（配合磷結合劑）、控鉀與控鈉',
+                water: '血液透析須嚴控兩次洗腎間體重增加 &lt; 乾體重 5%',
+                note: '洗腎會流失胺基酸，千萬別再沿用「低蛋白飲食」！同時注意隨餐正確嚼碎／服用磷結合劑，把血磷與血鉀顧穩。'
+            }
+        };
+
+        function renderStage(key) {
+            const d = STAGES[key];
+            document.getElementById('ckd-stage-content').innerHTML = `
+                <strong style="color:var(--ink);font-size:1rem;">${d.title}</strong>
+                <div class="ckd-stage-grid">
+                    <div class="ckd-kpi"><small>每日蛋白質建議</small><strong>${d.protein}</strong></div>
+                    <div class="ckd-kpi"><small>電解質控管重點</small><strong>${d.electrolyte}</strong></div>
+                    <div class="ckd-kpi"><small>水分攝取原則</small><strong>${d.water}</strong></div>
+                </div>
+                <p class="mb-0 small" style="color:var(--color-text);line-height:1.75;">${d.note}</p>
+            `;
+        }
+
+        document.getElementById('ckd-stage-tabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.ckd-tab');
+            if (!btn) return;
+            document.querySelectorAll('#ckd-stage-tabs .ckd-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderStage(btn.dataset.stage);
+        });
+        renderStage('s12');
+
+        // 2. 護腎紅黃綠燈資料
+        const TRAFFIC = {
+            k: {
+                green: {
+                    sub: '低鉀食材，川燙後更安心',
+                    items: ['高麗菜', '大白菜', '冬瓜', '絲瓜', '小黃瓜', '胡瓜', '木耳', '蘋果', '葡萄', '鳳梨', '蓮霧', '水梨', '白飯', '冬粉']
+                },
+                yellow: {
+                    sub: '中鉀食材，控制份量並川燙棄湯',
+                    items: ['青花菜', '四季豆', '紅蘿蔔', '洋蔥', '玉米筍', '橘子', '木瓜', '芒果', '芭樂', '西瓜', '地瓜']
+                },
+                red: {
+                    sub: '高鉀／濃縮湯汁，限鉀者應避開',
+                    items: ['楊桃（絕對禁忌）', '香蕉', '奇異果', '聖女番茄', '釋迦', '榴槤', '果乾', '菠菜', '空心菜', '紫菜／海帶', '菇類乾貨', '雞精／滴雞精', '濃菜湯／肉湯', '低鈉鹽／薄鹽醬油', '精力湯／咖啡']
+                },
+                tip: '去鉀秘訣：鉀離子溶於水！蔬菜切小段「滾水川燙 3 分鐘、撈起棄湯」再油炒或涼拌，可減少 30–50% 鉀；水果切塊吃原形、不喝果汁。'
+            },
+            p: {
+                green: {
+                    sub: '低磷天然食材，吸收率負擔低',
+                    items: ['白米飯', '冬粉／米粉', '蛋白', '去皮雞肉', '新鮮魚肉', '嫩豆腐', '高麗菜', '冬瓜', '蘋果', '植物油']
+                },
+                yellow: {
+                    sub: '天然有機磷（吸收率約 40–60%），控制份量',
+                    items: ['全蛋（蛋黃含磷）', '新鮮豬牛瘦肉', '糙米／五穀飯', '燕麥', '鮮奶／優格', '黃豆／毛豆']
+                },
+                red: {
+                    sub: '無機磷加工品（吸收率近 100%！）與高磷食材',
+                    items: ['火鍋丸餃／貢丸', '火腿／培根／香腸', '泡麵', '可樂／汽水', '三合一咖啡／奶茶', '加工起司片', '動物內臟', '吻仔魚／蝦米', '堅果／花生／芝麻', '巧克力', '發粉麵包／酥餅']
+                },
+                tip: '控磷頭號原則：優先戒掉「無機磷添加物」（丸子、加工肉、泡麵、汽水、起司片），這類加工磷幾乎 100% 會被腸道吸收；若有處方磷結合劑務必「隨餐咬碎」服用。'
+            },
+            na: {
+                green: {
+                    sub: '天然原味與辛香料，提味零負擔',
+                    items: ['蔥／薑／蒜', '九層塔／香菜', '洋蔥', '新鮮檸檬汁', '白醋／烏醋少許', '八角／花椒／胡椒', '新鮮原型肉魚菜']
+                },
+                yellow: {
+                    sub: '一般調味料減量使用，每餐算好份量',
+                    items: ['一般食鹽（限量）', '一般醬油（沾著吃不淋汁）', '番茄醬少許', '無鹽奶油／植物油']
+                },
+                red: {
+                    sub: '高鈉地雷，容易水腫、血壓飆高',
+                    items: ['滷味／肉燥拌飯', '火鍋湯底／拉麵湯', '醬瓜／豆腐乳／鹹蛋', '泡菜／酸菜／梅干菜', '沙茶醬／豆瓣醬／味噌', '麵線／油麵／鍋燒意麵', '洋芋片／海苔／肉乾', '罐頭／調理包']
+                },
+                tip: '外食減鈉技巧：醬汁請店家「分開裝」、麵湯與火鍋湯「不喝」、優先選白飯勝過油麵或麵線（麵條本身常含高鈉）。'
+            },
+            pro: {
+                green: {
+                    sub: '高生理價優質蛋白＋低氮補熱量好幫手',
+                    items: ['新鮮魚肉', '去皮雞肉', '豬里肌', '雞蛋／蛋白', '豆腐／豆干／無糖豆漿', '冬粉（低氮補熱量）', '米粉／粄條（低氮）', '藕粉／西谷米（低氮）', '橄欖油／苦茶油']
+                },
+                yellow: {
+                    sub: '含植物性低生理價蛋白，未洗腎須算入份量',
+                    items: ['一般白飯／麵條', '紅豆／綠豆／薏仁', '麵筋／烤麩／素料', '全麥吐司']
+                },
+                red: {
+                    sub: '過量紅肉、加工肉與來路不明高蛋白粉',
+                    items: ['吃到飽燒肉／牛排', '肉鬆／肉乾／臘肉', '內臟類', '未經評估自行喝乳清蛋白', '高湯／大骨湯／滴雞精']
+                },
+                tip: '蛋白質記住一句話：「未洗腎要限量（0.6–0.8 g/kg）且重質不重量；已洗腎要增量（1.0–1.2 g/kg）！」同時確保熱量足夠，身體才不會消耗自身肌肉。'
+            }
+        };
+
+        function renderTraffic(key) {
+            const d = TRAFFIC[key];
+            const makeCard = (cls, label, obj) => `
+                <div class="tl-card ${cls}">
+                    <div class="tl-title"><span class="tl-dot"></span>${label}</div>
+                    <div class="tl-sub">${obj.sub}</div>
+                    <div class="tl-tags">${obj.items.map(i => `<span class="tl-tag">${i}</span>`).join('')}</div>
+                </div>
+            `;
+            document.getElementById('ckd-tl-content').innerHTML = `
+                <div class="tl-grid">
+                    ${makeCard('tl-card--green', '綠燈・安心優先選', d.green)}
+                    ${makeCard('tl-card--yellow', '黃燈・限量適量吃', d.yellow)}
+                    ${makeCard('tl-card--red', '紅燈・建議避開', d.red)}
+                </div>
+                <div class="tl-tip-bar"><i class="fas fa-lightbulb me-1" style="color:var(--brass);"></i><strong>營養師實戰技巧：</strong>${d.tip}</div>
+            `;
+        }
+
+        document.getElementById('ckd-tl-tabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.ckd-tab');
+            if (!btn) return;
+            document.querySelectorAll('#ckd-tl-tabs .ckd-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTraffic(btn.dataset.tl);
+        });
+        renderTraffic('k');
+    </script>
+</body>
+</html>

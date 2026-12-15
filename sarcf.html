@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0JX194EGE5');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>肌少症風險快篩（SARC-F / SARC-CalF） | Kidson營養師</title>
+  <meta name="description" content="免費線上肌少症風險快篩工具，採用國際標準 SARC-F 五大問題搭配亞洲肌少症工作小組（AWGS 2019）小腿圍標準（SARC-CalF），1 分鐘評估長輩肌力流失風險並提供銀髮高蛋白營養建議。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/sarcf.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="肌少症風險快篩（SARC-F / SARC-CalF） | Kidson營養師">
+  <meta property="og:description" content="1 分鐘完成 SARC-F 肌少症快篩＋小腿圍評估，及早發現長輩肌力流失與跌倒風險。">
+  <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/assessment.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- 導航欄 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Kidson<span style="font-family:var(--font-serif-tc);font-weight:700;font-size:.82em;letter-spacing:.08em;margin-left:.35rem">營養師</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="開啟選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+          <li class="nav-item"><a class="nav-link" href="quiz.html">保健食品推薦</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a>
+            <ul class="dropdown-menu" aria-labelledby="assessmentDropdown">
+              <li><a class="dropdown-item" href="growth.html">生長曲線</a></li>
+              <li><a class="dropdown-item" href="eat10.html">吞嚥困難評估 (EAT-10)</a></li>
+              <li><a class="dropdown-item" href="mna.html">迷你營養評估 (MNA)</a></li>
+              <li><a class="dropdown-item active" href="sarcf.html" aria-current="page">肌少症風險快篩 (SARC-F)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁面標頭 -->
+  <header class="assessment-header">
+    <div class="container">
+      <span class="hero-badge"><i class="fas fa-person-walking"></i> 亞洲肌少症標準 · SARC-F / AWGS 2019</span>
+      <h1>肌少症風險快篩（SARC-F）</h1>
+      <p class="lead">40 歲後肌肉量逐年流失，長輩起身變吃力、走路變慢、容易跌倒都是肌少症警訊。<br>透過國際標準 5 題快篩，並可搭配「小腿圍」進行 SARC-CalF 進階評估，1 分鐘掌握肌力狀態。</p>
+    </div>
+  </header>
+
+  <!-- 填答進度 -->
+  <div class="assess-progress-bar">
+    <div class="container">
+      <div class="assess-progress-inner">
+        <div class="assess-progress-meta">SARC-F 填答進度：<span id="sarc-progress-text">0 / 5 題</span></div>
+        <div class="assess-progress-track" aria-hidden="true">
+          <div class="assess-progress-fill" id="sarc-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 表單主體 -->
+  <main class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="assess-card">
+            <div class="assess-stage-head">
+              <h2>SARC-F 肌少症五項自我評估</h2>
+              <span class="assess-stage-badge">0–10 分 · ≥ 4 分具風險</span>
+            </div>
+
+            <div class="assess-guide">
+              <strong>填寫說明：</strong>請依本人（或家中長輩）近期的日常活動狀況作答。完成 5 題後，強烈建議一併填寫下方的「小腿圍」以大幅提升篩檢準確度（SARC-CalF 標準）。
+            </div>
+
+            <form id="sarcf-form" novalidate>
+              <!-- 1. Strength -->
+              <fieldset class="mna-item" data-sq="1">
+                <legend class="mna-q-head">
+                  <span class="mna-code">S</span>
+                  <span class="mna-q-title">肌力：舉起並搬運約 4.5 公斤的重物（約一桶家庭號沙拉油或 4.5 公升水）有多困難？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="s1" id="s1_0" value="0"><label for="s1_0"><span>沒有困難</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s1" id="s1_1" value="1"><label for="s1_1"><span>有一些困難</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s1" id="s1_2" value="2"><label for="s1_2"><span>非常困難，或無法完成</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- 2. Assistance in walking -->
+              <fieldset class="mna-item" data-sq="2">
+                <legend class="mna-q-head">
+                  <span class="mna-code">A</span>
+                  <span class="mna-q-title">行走輔助：步行走過一個房間（從一端走到另一端）有多困難？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="s2" id="s2_0" value="0"><label for="s2_0"><span>沒有困難</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s2" id="s2_1" value="1"><label for="s2_1"><span>有一些困難</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s2" id="s2_2" value="2"><label for="s2_2"><span>非常困難、需要拐杖／助行器輔助，或無法完成</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- 3. Rise from a chair -->
+              <fieldset class="mna-item" data-sq="3">
+                <legend class="mna-q-head">
+                  <span class="mna-code">R</span>
+                  <span class="mna-q-title">起身能力：從椅子或床上站起來有多困難？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="s3" id="s3_0" value="0"><label for="s3_0"><span>沒有困難</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s3" id="s3_1" value="1"><label for="s3_1"><span>有一些困難</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s3" id="s3_2" value="2"><label for="s3_2"><span>非常困難，或需要他人協助才能起身</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- 4. Climb stairs -->
+              <fieldset class="mna-item" data-sq="4">
+                <legend class="mna-q-head">
+                  <span class="mna-code">C</span>
+                  <span class="mna-q-title">爬樓梯：一口氣爬完 10 階樓梯有多困難？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="s4" id="s4_0" value="0"><label for="s4_0"><span>沒有困難</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s4" id="s4_1" value="1"><label for="s4_1"><span>有一些困難</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s4" id="s4_2" value="2"><label for="s4_2"><span>非常困難，或無法完成</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- 5. Falls -->
+              <fieldset class="mna-item" data-sq="5">
+                <legend class="mna-q-head">
+                  <span class="mna-code">F</span>
+                  <span class="mna-q-title">跌倒次數：過去一年內，曾經跌倒過幾次？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="s5" id="s5_0" value="0"><label for="s5_0"><span>沒有跌倒過</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s5" id="s5_1" value="1"><label for="s5_1"><span>跌倒 1 ～ 3 次</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="s5" id="s5_2" value="2"><label for="s5_2"><span>跌倒 4 次或以上</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- 選填進階：小腿圍 (SARC-CalF) -->
+              <fieldset class="mna-item">
+                <legend class="mna-q-head">
+                  <span class="mna-code" style="background:var(--pine);color:#fff;">+</span>
+                  <span class="mna-q-title">進階指標：小腿圍量測（選填，自動升級為 SARC-CalF 評估）</span>
+                </legend>
+                <p class="mna-q-hint">坐姿膝蓋彎曲 90 度、雙腳平放地面，以皮尺量測非慣用腳小腿最粗處（亞洲標準：男性 &lt; 34 cm、女性 &lt; 33 cm 為肌量不足警訊）。手邊無皮尺也可用雙手食指與拇指圍成「指環」框住小腿：若圈起來有空隙，風險即偏高。</p>
+                <div class="bmi-helper">
+                  <div class="row g-3 align-items-end">
+                    <div class="col-sm-5">
+                      <label class="form-label small mb-1">性別</label>
+                      <div class="d-flex gap-2">
+                        <input type="radio" class="btn-check" name="sarc-sex" id="sarc-male" value="male" checked>
+                        <label class="btn btn-outline-primary btn-sm flex-fill" for="sarc-male">男性（切點 34 cm）</label>
+                        <input type="radio" class="btn-check" name="sarc-sex" id="sarc-female" value="female">
+                        <label class="btn btn-outline-primary btn-sm flex-fill" for="sarc-female">女性（切點 33 cm）</label>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <label for="sarc-cc" class="form-label small mb-1">小腿圍（cm，選填）</label>
+                      <input type="number" class="form-control form-control-sm" id="sarc-cc" min="15" max="60" step="0.1" placeholder="例如 32.5">
+                    </div>
+                    <div class="col-sm-3">
+                      <label for="sarc-weight" class="form-label small mb-1">體重（kg，選填算蛋白）</label>
+                      <input type="number" class="form-control form-control-sm" id="sarc-weight" min="30" max="150" step="0.5" placeholder="例如 58">
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top no-print">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="fas fa-calculator me-2"></i>查看肌少症風險結果
+                </button>
+                <button type="button" id="sarcf-reset" class="btn btn-ghost">
+                  <i class="fas fa-rotate-left me-1"></i>清除重填
+                </button>
+              </div>
+              <p id="sarcf-error" class="text-danger mt-2 mb-0 small" style="display:none;"></p>
+            </form>
+          </div>
+
+          <!-- 結果區 -->
+          <section id="sarcf-result" class="assess-result" aria-live="polite">
+            <div class="result-banner">
+              <div class="result-top">
+                <div>
+                  <div class="small text-muted mb-1" id="sarc-mode-label">SARC-F 肌少症快篩結果</div>
+                  <span id="sarc-pill" class="result-pill"></span>
+                </div>
+                <div class="result-score-box">
+                  <div>
+                    <span id="sarc-score-num" class="result-score-num">0</span>
+                    <span id="sarc-score-max" class="result-score-max">/ 10 分</span>
+                  </div>
+                  <div class="result-score-sub" id="sarc-score-sub">SARC-F 風險切點：≥ 4 分</div>
+                </div>
+              </div>
+
+              <div class="score-meter">
+                <div class="score-meter-bar">
+                  <div id="sarc-meter-fill" class="score-meter-fill"></div>
+                </div>
+                <div class="score-meter-labels" id="sarc-meter-labels">
+                  <span>0 分（低風險）</span>
+                  <span>4 分（風險切點）</span>
+                  <span>10 分（高風險）</span>
+                </div>
+              </div>
+
+              <div id="sarc-summary" class="result-summary-text"></div>
+
+              <div id="sarc-protein-box" style="display:none;" class="dris-card mt-3">
+                <div class="result-card-label">依體重估算：銀髮護肌每日蛋白質目標（1.0–1.2 g/kg）</div>
+                <div id="sarc-protein-text" class="small" style="color:var(--ink);line-height:1.75;"></div>
+              </div>
+
+              <h3 class="h6 fw-bold mt-4 mb-2" style="color:var(--ink);">
+                <i class="fas fa-dumbbell me-2" style="color:var(--pine-2);"></i>營養師增肌護力建議（飲食 × 運動）
+              </h3>
+              <ul id="sarc-advice-list" class="result-advice-list"></ul>
+
+              <div class="assess-disclaimer">
+                <i class="fas fa-info-circle me-1"></i>
+                <strong>臨床說明：</strong>本篩檢依據亞洲肌少症工作小組（AWGS 2019）建議之 SARC-F（切點 ≥ 4 分）與 SARC-CalF（小腿圍男 &lt; 34 cm / 女 &lt; 33 cm 加 10 分，切點 ≥ 11 分）建置。結果僅供初步風險篩檢，正式確診需由醫療院所檢測握力、行走速度或身體組成（DXA／BIA）。若本身有慢性腎臟病（未洗腎），蛋白質攝取量請務必先諮詢醫師與營養師，勿自行大量補充。
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 no-print">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約銀髮營養諮詢</a>
+                <a href="mna.html" class="btn btn-outline-primary"><i class="fas fa-heart-pulse me-2"></i>接著做迷你營養評估 (MNA)</a>
+                <a href="eat10.html" class="btn btn-outline-primary"><i class="fas fa-clipboard-check me-2"></i>吞嚥困難評估 (EAT-10)</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <p class="footer-brand">Kidson 營養師</p>
+          <p>國家認證營養師 · 糖尿病衛教師。提供線上個人化飲食規劃、體重管理與慢性病營養諮詢。</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="services_info.html">服務</a></li>
+            <li><a href="articles.html">衛教文章</a></li>
+            <li><a href="growth.html">生長曲線</a></li>
+            <li><a href="eat10.html">吞嚥困難評估</a></li>
+            <li><a href="mna.html">迷你營養評估</a></li>
+            <li><a href="sarcf.html">肌少症風險快篩</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled">
+            <li><a href="contact.html">預約諮詢</a></li>
+            <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+            <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" height="36" loading="lazy"></a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5>Follow</h5>
+          <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x"></i></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p>© 2026 Kidson營養師. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('sarcf-form');
+      const progressText = document.getElementById('sarc-progress-text');
+      const progressFill = document.getElementById('sarc-progress-fill');
+      const errEl = document.getElementById('sarcf-error');
+      const resultEl = document.getElementById('sarcf-result');
+      const KEYS = ['s1', 's2', 's3', 's4', 's5'];
+
+      function updateProgress() {
+        let done = 0;
+        KEYS.forEach((k, idx) => {
+          const c = form.querySelector(`input[name="${k}"]:checked`);
+          const fs = form.querySelector(`[data-sq="${idx + 1}"]`);
+          if (c) { done++; fs.classList.remove('is-unanswered'); }
+        });
+        progressText.textContent = `${done} / 5 題`;
+        progressFill.style.width = `${(done / 5) * 100}%`;
+        if (done === 5) errEl.style.display = 'none';
+      }
+
+      form.addEventListener('change', updateProgress);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const missing = [];
+        let sarcf = 0;
+        KEYS.forEach((k, idx) => {
+          const c = form.querySelector(`input[name="${k}"]:checked`);
+          const fs = form.querySelector(`[data-sq="${idx + 1}"]`);
+          if (!c) { missing.push(idx + 1); fs.classList.add('is-unanswered'); }
+          else { fs.classList.remove('is-unanswered'); sarcf += Number(c.value); }
+        });
+
+        if (missing.length > 0) {
+          errEl.textContent = `尚有第 ${missing.join('、')} 題未作答，請完成 5 題快篩後再查看結果。`;
+          errEl.style.display = 'block';
+          const first = form.querySelector(`[data-sq="${missing[0]}"]`);
+          if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        errEl.style.display = 'none';
+
+        const sex = form.querySelector('input[name="sarc-sex"]:checked').value;
+        const ccVal = parseFloat(document.getElementById('sarc-cc').value);
+        const wVal = parseFloat(document.getElementById('sarc-weight').value);
+        const hasCC = !isNaN(ccVal) && ccVal >= 15 && ccVal <= 60;
+        const ccCutoff = sex === 'male' ? 34 : 33;
+        const ccLow = hasCC && ccVal < ccCutoff;
+
+        const modeLabel = document.getElementById('sarc-mode-label');
+        const pill = document.getElementById('sarc-pill');
+        const scoreNum = document.getElementById('sarc-score-num');
+        const scoreMax = document.getElementById('sarc-score-max');
+        const scoreSub = document.getElementById('sarc-score-sub');
+        const meterFill = document.getElementById('sarc-meter-fill');
+        const meterLabels = document.getElementById('sarc-meter-labels');
+        const summary = document.getElementById('sarc-summary');
+        const adviceList = document.getElementById('sarc-advice-list');
+
+        let riskLevel = 'low'; // 'low' | 'mid' | 'high'
+
+        if (hasCC) {
+          const total = sarcf + (ccLow ? 10 : 0);
+          modeLabel.textContent = 'SARC-CalF 肌少症進階評估結果（含小腿圍）';
+          scoreNum.textContent = total;
+          scoreMax.textContent = '/ 20 分';
+          scoreSub.textContent = `SARC-F ${sarcf} 分 ＋ 小腿圍 ${ccVal.toFixed(1)} cm（${ccLow ? '低於切點 +10 分' : '正常 0 分'}）· 切點 ≥ 11 分`;
+          meterFill.style.width = `${Math.max(4, Math.round((total / 20) * 100))}%`;
+          meterLabels.innerHTML = '<span>0 分（低風險）</span><span>11 分（SARC-CalF 風險切點）</span><span>20 分（高風險）</span>';
+
+          if (total >= 11) {
+            riskLevel = 'high';
+            pill.className = 'result-pill result-pill--high';
+            pill.innerHTML = '<i class="fas fa-circle-exclamation"></i> 具高度肌少症風險（建議就醫與營養介入）';
+            meterFill.style.background = '#B83A31';
+            summary.innerHTML = `SARC-CalF 總分為 <strong>${total} 分</strong>（達風險切點 ≥ 11 分），且小腿圍為 <strong>${ccVal.toFixed(1)} cm</strong>（${sex === 'male' ? '男性' : '女性'}切點為 ${ccCutoff} cm），顯示肌肉量與肌力皆有明顯流失警訊。建議儘早安排高齡醫學科或復健科檢測握力與步速，並由營養師介入規劃增肌飲食。`;
+          } else if (ccLow || sarcf >= 4) {
+            riskLevel = 'mid';
+            pill.className = 'result-pill result-pill--risk';
+            pill.innerHTML = '<i class="fas fa-exclamation-triangle"></i> 具肌少症潛在風險（建議開始介入）';
+            meterFill.style.background = '#C78023';
+            summary.innerHTML = `SARC-CalF 總分為 <strong>${total} 分</strong>（SARC-F ${sarcf} 分，小腿圍 ${ccVal.toFixed(1)} cm）。雖然未達 SARC-CalF 11 分高標，但已有單項指標異常（${ccLow ? '小腿圍偏低，肌量儲備不足' : 'SARC-F 達 4 分，日常肌力表現偏弱'}），建議現在就開始補足蛋白質並安排阻力運動！`;
+          } else {
+            riskLevel = 'low';
+            pill.className = 'result-pill result-pill--normal';
+            pill.innerHTML = '<i class="fas fa-check-circle"></i> 目前屬肌少症低風險';
+            meterFill.style.background = '#2B6150';
+            summary.innerHTML = `SARC-CalF 總分為 <strong>${total} 分</strong>，小腿圍 <strong>${ccVal.toFixed(1)} cm</strong> 達標，目前肌力與肌肉量維持良好。請繼續保持三餐優質蛋白質與規律肌力活動，每半年定期追蹤一次。`;
+          }
+        } else {
+          modeLabel.textContent = 'SARC-F 肌少症快篩結果';
+          scoreNum.textContent = sarcf;
+          scoreMax.textContent = '/ 10 分';
+          scoreSub.textContent = 'SARC-F 風險切點：≥ 4 分（填寫小腿圍可升級為 SARC-CalF）';
+          meterFill.style.width = `${Math.max(4, Math.round((sarcf / 10) * 100))}%`;
+          meterLabels.innerHTML = '<span>0 分（低風險）</span><span>4 分（風險切點）</span><span>10 分（高風險）</span>';
+
+          if (sarcf >= 4) {
+            riskLevel = 'high';
+            pill.className = 'result-pill result-pill--high';
+            pill.innerHTML = '<i class="fas fa-circle-exclamation"></i> 具肌少症風險（≥ 4 分，建議進一步檢查）';
+            meterFill.style.background = '#B83A31';
+            summary.innerHTML = `您的 SARC-F 總分為 <strong>${sarcf} / 10 分</strong>（達臨床切點 ≥ 4 分），顯示日常肌力、行動力或跌倒風險已出現警訊。建議進一步測量小腿圍，並攜帶此結果諮詢醫師、物理治療師與營養師。`;
+          } else if (sarcf >= 2) {
+            riskLevel = 'mid';
+            pill.className = 'result-pill result-pill--risk';
+            pill.innerHTML = '<i class="fas fa-exclamation-triangle"></i> 輕度肌力退化徵兆（建議預防保養）';
+            meterFill.style.background = '#C78023';
+            summary.innerHTML = `您的 SARC-F 總分為 <strong>${sarcf} / 10 分</strong>，雖未達 4 分切點，但部分動作已略感吃力。建議加測小腿圍確認肌肉量，並提早加強每餐蛋白質與下肢肌力訓練。`;
+          } else {
+            riskLevel = 'low';
+            pill.className = 'result-pill result-pill--normal';
+            pill.innerHTML = '<i class="fas fa-check-circle"></i> 目前屬肌少症低風險（0–1 分）';
+            meterFill.style.background = '#2B6150';
+            summary.innerHTML = `您的 SARC-F 總分為 <strong>${sarcf} / 10 分</strong>，日常肌力與行動能力表現良好。建議維持均衡飲食與每週至少 2 次肌力訓練，把肌肉存摺存好存滿。`;
+          }
+        }
+
+        // 依體重算蛋白質目標
+        const pBox = document.getElementById('sarc-protein-box');
+        if (!isNaN(wVal) && wVal >= 30 && wVal <= 150) {
+          const minP = Math.round(wVal * 1.0);
+          const maxP = Math.round(wVal * 1.2);
+          const perMeal = Math.round(((minP + maxP) / 2) / 3);
+          const servings = Math.round(((minP + maxP) / 2) / 7);
+          document.getElementById('sarc-protein-text').innerHTML =
+            `以體重 <strong>${wVal} kg</strong> 估算（腎功能正常前提下），每日建議攝取 <strong>${minP}～${maxP} 克蛋白質</strong>（約 <strong>${servings} 份</strong>豆魚蛋肉類，平均每餐約 <strong>${perMeal} 克</strong>，相當於每餐一掌心魚肉或豆蛋製品）。`;
+          pBox.style.display = 'block';
+        } else {
+          pBox.style.display = 'none';
+        }
+
+        const advices = riskLevel === 'low' ? [
+          '蛋白質平均分配三餐：早餐別只吃稀飯配醬瓜或麵包，加入一顆蛋、一杯無糖豆漿或鮮奶，就能有效啟動肌肉合成。',
+          '補充富含「白胺酸（Leucine）」的優質蛋白：如雞胸肉、魚肉、雞蛋、黃豆製品與乳製品。',
+          '維生素 D 與鈣質並重：每日適度日曬 10–15 分鐘，並攝取乳品、小魚乾、黑芝麻與深綠蔬菜。',
+          '每週至少 2 次阻力訓練（彈力帶、坐姿抬腿、扶椅深蹲），搭配健走維持心肺與平衡。'
+        ] : [
+          '優先提高優質蛋白質攝取（無腎臟限蛋白醫囑者）：目標每日每公斤體重 1.0–1.2 克，每餐務必有足量豆、魚、蛋、肉或乳製品。',
+          '「先吃蛋白質、再吃菜飯」：避免長輩先喝湯或吃飯就飽了，把最關鍵的長肉原料先吃進肚子。',
+          '檢查是否合併食量變少或吞嚥困難：建議同步填寫「迷你營養評估（MNA）」與「EAT-10 吞嚥評估」，必要時於營養師指導下搭配高蛋白營養品。',
+          '安排漸進式下肢肌力與平衡訓練：可在復健科或物理治療師指導下，從安全的坐姿起立練習開始，同時檢視居家防跌環境（浴室扶手、止滑墊、夜間照明）。'
+        ];
+
+        adviceList.innerHTML = advices.map(a => `<li>${a}</li>`).join('');
+        resultEl.classList.add('show');
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('sarcf-reset').addEventListener('click', function () {
+        form.reset();
+        errEl.style.display = 'none';
+        resultEl.classList.remove('show');
+        document.querySelectorAll('.mna-item').forEach(el => el.classList.remove('is-unanswered'));
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
