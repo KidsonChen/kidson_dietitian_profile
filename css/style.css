@@ -236,6 +236,59 @@ a:hover {
     transform: scaleX(1);
 }
 
+/* ---- Navbar Dropdown ---- */
+.navbar .dropdown-menu {
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 0.45rem;
+    margin-top: 0.55rem;
+    min-width: 220px;
+}
+
+.navbar .dropdown-item {
+    color: var(--color-text);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    padding: 0.6rem 0.95rem;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition), color var(--transition);
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+    background: var(--mist);
+    color: var(--pine);
+}
+
+.navbar .dropdown-item.active,
+.navbar .dropdown-item:active {
+    background: var(--pine);
+    color: #fff;
+}
+
+.navbar .dropdown-toggle::after {
+    position: static;
+    transform: none;
+    background: none;
+    height: auto;
+    vertical-align: 0.18em;
+    margin-left: 0.35em;
+    border-top-color: currentColor;
+}
+
+@media (max-width: 991px) {
+    .navbar .dropdown-menu {
+        background: var(--mist-2);
+        border: none;
+        box-shadow: none;
+        margin-top: 0.25rem;
+        padding: 0.25rem 0.5rem;
+    }
+}
+
 /* 最後一個選項（聯繫我）呈現為預約按鈕 */
 @media (min-width: 992px) {
     .navbar-nav > .nav-item:last-child {
@@ -1351,6 +1404,7 @@ a:hover {
 .article-content li { margin-bottom: .5rem; }
 .article-content li::marker { color: var(--brass); }
 .article-content a { color: var(--pine); font-weight: 600; }
+.article-content a.btn-primary { color: #fff; }
 .article-content .lead-p { font-size: 1.15rem; color: var(--ink); font-weight: 500; }
 .article-cta-inline {
     background: var(--mist);
@@ -2345,3 +2399,379 @@ a:hover {
     line-height: 1.2;
 }
 .dris-item .dris-unit { font-size: 0.72rem; font-weight: 400; color: var(--color-text-muted); margin-left: 2px; }
+
+/* ==========================================================
+   IDDSI 互動飲食質地分級元件（Inline 點擊文字 + 0-7 級圖板 + Modal）
+   ========================================================== */
+.iddsi-term {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.08rem 0.55rem;
+    margin: 0 0.12rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--sage);
+    background: var(--mist);
+    color: var(--pine);
+    font-weight: 600;
+    font-size: 0.92em;
+    line-height: 1.5;
+    cursor: pointer;
+    vertical-align: baseline;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.iddsi-term::after {
+    content: '\f05a';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.78em;
+    opacity: 0.75;
+}
+
+.iddsi-term:hover,
+.iddsi-term:focus-visible {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.iddsi-board {
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    margin: 1.75rem 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.iddsi-board-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--ink);
+}
+
+.iddsi-board-eyebrow {
+    display: block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--brass);
+    margin-bottom: 0.15rem;
+}
+
+.iddsi-board-head h4 {
+    font-family: var(--font-serif-tc);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+}
+
+.iddsi-board-tip {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.iddsi-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.iddsi-col-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.65rem;
+    padding-left: 0.2rem;
+}
+
+.iddsi-stack {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.iddsi-level-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.62rem 0.85rem;
+    background: var(--iddsi-bg, #FBFCFA);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--iddsi-c, var(--pine));
+    border-radius: var(--radius-sm);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s ease;
+}
+
+.iddsi-level-btn:hover,
+.iddsi-level-btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--iddsi-c, var(--pine));
+}
+
+.iddsi-lv-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.35rem;
+    height: 2rem;
+    padding: 0 0.35rem;
+    border-radius: var(--radius-sm);
+    background: var(--iddsi-c, var(--pine));
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.88rem;
+    flex: 0 0 auto;
+}
+
+.iddsi-lv-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.iddsi-lv-info strong {
+    font-size: 0.94rem;
+    color: var(--ink);
+    line-height: 1.3;
+}
+
+.iddsi-lv-info small {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+    line-height: 1.25;
+}
+
+.iddsi-lv-ic {
+    color: var(--iddsi-c, var(--pine));
+    opacity: 0.65;
+    font-size: 0.95rem;
+    flex: 0 0 auto;
+}
+
+.iddsi-overlap-note {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--line);
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+}
+
+/* IDDSI Modal */
+.iddsi-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2050;
+    background: rgba(16, 38, 29, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.iddsi-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.iddsi-modal-card {
+    position: relative;
+    width: min(100%, 580px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(14px) scale(0.98);
+    transition: transform 0.28s var(--ease);
+}
+
+.iddsi-modal-backdrop.is-open .iddsi-modal-card {
+    transform: none;
+}
+
+.iddsi-modal-accent {
+    height: 6px;
+    width: 100%;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.iddsi-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.35rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.iddsi-modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+}
+
+.iddsi-modal-code {
+    display: inline-block;
+    padding: 0.15rem 0.65rem;
+    border-radius: var(--radius-full);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.iddsi-modal-group {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.iddsi-modal-title {
+    font-family: var(--font-serif-tc);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+}
+
+.iddsi-modal-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+}
+
+.iddsi-modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--mist);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: background 0.2s ease;
+}
+
+.iddsi-modal-close:hover {
+    background: var(--ink);
+    color: #fff;
+}
+
+.iddsi-modal-body {
+    padding: 1.25rem 1.5rem;
+}
+
+.iddsi-modal-summary {
+    background: var(--mist);
+    border-left: 3px solid var(--pine);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    font-size: 0.96rem;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 1.15rem;
+}
+
+.iddsi-modal-dl {
+    margin: 0;
+    display: grid;
+    gap: 0.85rem;
+}
+
+.iddsi-modal-dl > div {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed var(--line);
+}
+
+.iddsi-modal-dl > div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.iddsi-modal-dl dt {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--pine);
+    margin-bottom: 0.25rem;
+}
+
+.iddsi-modal-dl dd {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--color-text);
+    line-height: 1.75;
+}
+
+.iddsi-modal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.9rem 1.5rem 1.15rem;
+    border-top: 1px solid var(--line);
+    background: var(--mist);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.iddsi-nav-btn {
+    border: 1px solid var(--line);
+    background: var(--color-surface);
+    color: var(--ink);
+    border-radius: var(--radius-full);
+    padding: 0.4rem 0.95rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.iddsi-nav-btn:hover:not(:disabled) {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #fff;
+}
+
+.iddsi-nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.iddsi-foot-hint {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 768px) {
+    .iddsi-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .iddsi-foot-hint {
+        display: none;
+    }
+}

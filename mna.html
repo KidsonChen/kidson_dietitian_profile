@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0JX194EGE5');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>迷你營養評估（MNA） | Kidson營養師</title>
+  <meta name="description" content="免費線上迷你營養評估（MNA / MNA-SF）量表，專為高齡長者設計的兩階段營養篩檢與完整評估工具，支援 BMI 自動換算與小腿圍替代指標，即時提供營養師飲食建議。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/mna.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="迷你營養評估（MNA） | Kidson營養師">
+  <meta property="og:description" content="國際標準迷你營養評估（MNA）兩階段線上表單，快速掌握長輩營養狀況與肌少症風險。">
+  <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/assessment.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- 導航欄 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Kidson<span style="font-family:var(--font-serif-tc);font-weight:700;font-size:.82em;letter-spacing:.08em;margin-left:.35rem">營養師</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="開啟選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+          <li class="nav-item"><a class="nav-link" href="quiz.html">保健食品推薦</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a>
+            <ul class="dropdown-menu" aria-labelledby="assessmentDropdown">
+              <li><a class="dropdown-item" href="growth.html">生長曲線</a></li>
+              <li><a class="dropdown-item" href="eat10.html">吞嚥困難評估 (EAT-10)</a></li>
+              <li><a class="dropdown-item active" href="mna.html" aria-current="page">迷你營養評估 (MNA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁面標頭 -->
+  <header class="assessment-header">
+    <div class="container">
+      <span class="hero-badge"><i class="fas fa-heart-pulse"></i> 高齡營養篩檢 · MNA</span>
+      <h1>迷你營養評估（MNA）</h1>
+      <p class="lead">MNA（Mini Nutritional Assessment）是專為高齡長者設計的國際標準營養評估工具。<br>採「兩階段評估」：先完成 6 題篩檢（MNA-SF），若具風險再接續 12 題完整評估，及早發現營養不良與肌少風險。</p>
+    </div>
+  </header>
+
+  <!-- 填答進度 -->
+  <div class="assess-progress-bar">
+    <div class="container">
+      <div class="assess-progress-inner">
+        <div class="assess-progress-meta" id="mna-progress-meta">第一階段篩檢：<span id="mna-progress-text">0 / 6 題</span></div>
+        <div class="assess-progress-track" aria-hidden="true">
+          <div class="assess-progress-fill" id="mna-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 表單主體 -->
+  <main class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+          <!-- ========== 第一階段：篩檢 (MNA-SF) ========== -->
+          <div class="assess-card">
+            <div class="assess-stage-head">
+              <h2>第一階段：營養篩檢（MNA-SF）</h2>
+              <span class="assess-stage-badge">A – F 題 · 滿分 14 分</span>
+            </div>
+
+            <div class="assess-guide">
+              <strong>填寫說明：</strong>適用對象以 65 歲以上長者或需要長期照護之個案為主，可由本人或主要照顧者填寫。若長輩無法站立量測身高與體重，第 F 題可直接切換使用「小腿圍（CC）」替代。
+            </div>
+
+            <form id="mna-screen-form" novalidate>
+              <!-- A -->
+              <fieldset class="mna-item" data-mq="A">
+                <legend class="mna-q-head">
+                  <span class="mna-code">A</span>
+                  <span class="mna-q-title">過去三個月內，是否因食慾不振、消化問題、咀嚼或吞嚥困難而減少食量？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="mA" id="mA_0" value="0"><label for="mA_0"><span>食量嚴重減少</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mA" id="mA_1" value="1"><label for="mA_1"><span>食量中度減少</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mA" id="mA_2" value="2"><label for="mA_2"><span>食量沒有改變</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- B -->
+              <fieldset class="mna-item" data-mq="B">
+                <legend class="mna-q-head">
+                  <span class="mna-code">B</span>
+                  <span class="mna-q-title">過去三個月內體重減輕的情況？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="mB" id="mB_0" value="0"><label for="mB_0"><span>體重減輕大於 3 公斤</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mB" id="mB_1" value="1"><label for="mB_1"><span>不知道</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mB" id="mB_2" value="2"><label for="mB_2"><span>體重減輕介於 1～3 公斤之間</span><span class="opt-pts">2 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mB" id="mB_3" value="3"><label for="mB_3"><span>體重沒有減輕</span><span class="opt-pts">3 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- C -->
+              <fieldset class="mna-item" data-mq="C">
+                <legend class="mna-q-head">
+                  <span class="mna-code">C</span>
+                  <span class="mna-q-title">活動能力？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="mC" id="mC_0" value="0"><label for="mC_0"><span>臥床或坐輪椅</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mC" id="mC_1" value="1"><label for="mC_1"><span>可以下床或離開輪椅，但無法外出</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mC" id="mC_2" value="2"><label for="mC_2"><span>可以自行外出</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- D -->
+              <fieldset class="mna-item" data-mq="D">
+                <legend class="mna-q-head">
+                  <span class="mna-code">D</span>
+                  <span class="mna-q-title">過去三個月內，是否曾遭受心理創傷／重大壓力或急性疾病發作？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="mD" id="mD_0" value="0"><label for="mD_0"><span>是</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mD" id="mD_2" value="2"><label for="mD_2"><span>否</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- E -->
+              <fieldset class="mna-item" data-mq="E">
+                <legend class="mna-q-head">
+                  <span class="mna-code">E</span>
+                  <span class="mna-q-title">神經精神問題？</span>
+                </legend>
+                <div class="mna-options">
+                  <div class="mna-opt"><input type="radio" name="mE" id="mE_0" value="0"><label for="mE_0"><span>嚴重失智症或憂鬱症</span><span class="opt-pts">0 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mE" id="mE_1" value="1"><label for="mE_1"><span>輕度失智症</span><span class="opt-pts">1 分</span></label></div>
+                  <div class="mna-opt"><input type="radio" name="mE" id="mE_2" value="2"><label for="mE_2"><span>沒有精神或認知問題</span><span class="opt-pts">2 分</span></label></div>
+                </div>
+              </fieldset>
+
+              <!-- F: BMI or CC -->
+              <fieldset class="mna-item" data-mq="F">
+                <legend class="mna-q-head">
+                  <span class="mna-code">F</span>
+                  <span class="mna-q-title">身體質量指數（BMI）或替代指標小腿圍（CC）</span>
+                </legend>
+
+                <div class="bmi-mode-switch" role="tablist" aria-label="F題指標切換">
+                  <button type="button" class="bmi-mode-btn active" id="mode-bmi-btn" data-mode="bmi">使用 BMI（身高／體重）</button>
+                  <button type="button" class="bmi-mode-btn" id="mode-cc-btn" data-mode="cc">無法量測身高體重，改用小腿圍</button>
+                </div>
+
+                <!-- BMI panel -->
+                <div id="f-bmi-panel">
+                  <div class="bmi-helper">
+                    <div class="row g-2 align-items-end">
+                      <div class="col-6 col-sm-5">
+                        <label for="mna-height" class="form-label small mb-1">身高（cm，自動換算）</label>
+                        <input type="number" class="form-control form-control-sm" id="mna-height" min="100" max="220" step="0.1" placeholder="例：160">
+                      </div>
+                      <div class="col-6 col-sm-5">
+                        <label for="mna-weight" class="form-label small mb-1">體重（kg，自動換算）</label>
+                        <input type="number" class="form-control form-control-sm" id="mna-weight" min="25" max="180" step="0.1" placeholder="例：55">
+                      </div>
+                    </div>
+                    <div id="mna-bmi-display" class="bmi-calc-result" style="display:none;"></div>
+                  </div>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mF_bmi" id="mF_0" value="0"><label for="mF_0"><span>BMI 小於 19</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mF_bmi" id="mF_1" value="1"><label for="mF_1"><span>19 ≤ BMI &lt; 21</span><span class="opt-pts">1 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mF_bmi" id="mF_2" value="2"><label for="mF_2"><span>21 ≤ BMI &lt; 23</span><span class="opt-pts">2 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mF_bmi" id="mF_3" value="3"><label for="mF_3"><span>BMI ≥ 23</span><span class="opt-pts">3 分</span></label></div>
+                  </div>
+                </div>
+
+                <!-- CC panel -->
+                <div id="f-cc-panel" style="display:none;">
+                  <p class="mna-q-hint">請量測非慣用腳小腿最粗處的圓周長（公分）。</p>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mF_cc" id="mF_cc_0" value="0"><label for="mF_cc_0"><span>小腿圍小於 31 公分</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mF_cc" id="mF_cc_3" value="3"><label for="mF_cc_3"><span>小腿圍大於或等於 31 公分</span><span class="opt-pts">3 分</span></label></div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top no-print">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="fas fa-calculator me-2"></i>計算篩檢分數
+                </button>
+                <button type="button" id="mna-reset-all" class="btn btn-ghost">
+                  <i class="fas fa-rotate-left me-1"></i>清除重填
+                </button>
+              </div>
+              <p id="mna-screen-error" class="text-danger mt-2 mb-0 small" style="display:none;"></p>
+            </form>
+          </div>
+
+          <!-- ========== 第一階段篩檢結果 ========== -->
+          <section id="mna-screen-result" class="assess-result" aria-live="polite">
+            <div class="result-banner">
+              <div class="result-top">
+                <div>
+                  <div class="small text-muted mb-1">第一階段：MNA-SF 篩檢結果</div>
+                  <span id="ms-pill" class="result-pill"></span>
+                </div>
+                <div class="result-score-box">
+                  <div>
+                    <span id="ms-score" class="result-score-num">0</span>
+                    <span class="result-score-max">/ 14 分</span>
+                  </div>
+                  <div class="result-score-sub">12–14 正常 · 8–11 有風險 · 0–7 營養不良</div>
+                </div>
+              </div>
+
+              <div class="score-meter">
+                <div class="score-meter-bar">
+                  <div id="ms-meter" class="score-meter-fill"></div>
+                </div>
+                <div class="score-meter-labels">
+                  <span>0 分（營養不良）</span>
+                  <span>8–11 分（有風險）</span>
+                  <span>14 分（正常）</span>
+                </div>
+              </div>
+
+              <div id="ms-summary" class="result-summary-text"></div>
+
+              <div id="ms-next-actions" class="d-flex flex-wrap gap-2 mt-3 no-print">
+                <button type="button" id="open-full-mna-btn" class="btn btn-primary">
+                  <i class="fas fa-arrow-down me-2"></i>繼續填寫第二階段：完整評估（12 題）
+                </button>
+                <a href="contact.html" class="btn btn-outline-primary"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== 第二階段：完整評估 (Full MNA, G–R) ========== -->
+          <section id="mna-full-section" style="display:none;" class="mt-4">
+            <div class="assess-card">
+              <div class="assess-stage-head">
+                <h2>第二階段：一般營養評估（Full MNA）</h2>
+                <span class="assess-stage-badge">G – R 題 · 滿分 16 分（合計 30 分）</span>
+              </div>
+
+              <div class="assess-guide">
+                <strong>深入評估：</strong>以下 12 題進一步了解居住型態、用藥、日常餐次、蛋白質與蔬果水分攝取，以及上臂與小腿圍肌肉指標，協助營養師精準找出需要介入的方向。
+              </div>
+
+              <form id="mna-full-form" novalidate>
+                <!-- G -->
+                <fieldset class="mna-item" data-mq="G">
+                  <legend class="mna-q-head"><span class="mna-code">G</span><span class="mna-q-title">能否獨立生活（非住在護理之家或醫院）？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mG" id="mG_0" value="0"><label for="mG_0"><span>否</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mG" id="mG_1" value="1"><label for="mG_1"><span>是（獨立居家生活）</span><span class="opt-pts">1 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- H -->
+                <fieldset class="mna-item" data-mq="H">
+                  <legend class="mna-q-head"><span class="mna-code">H</span><span class="mna-q-title">每天是否服用 3 種以上的處方藥物？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mH" id="mH_0" value="0"><label for="mH_0"><span>是（超過 3 種）</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mH" id="mH_1" value="1"><label for="mH_1"><span>否</span><span class="opt-pts">1 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- I -->
+                <fieldset class="mna-item" data-mq="I">
+                  <legend class="mna-q-head"><span class="mna-code">I</span><span class="mna-q-title">是否有壓傷（褥瘡）或皮膚潰瘍？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mI" id="mI_0" value="0"><label for="mI_0"><span>是</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mI" id="mI_1" value="1"><label for="mI_1"><span>否</span><span class="opt-pts">1 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- J -->
+                <fieldset class="mna-item" data-mq="J">
+                  <legend class="mna-q-head"><span class="mna-code">J</span><span class="mna-q-title">每天可以吃幾餐完整的正餐？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mJ" id="mJ_0" value="0"><label for="mJ_0"><span>1 餐</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mJ" id="mJ_1" value="1"><label for="mJ_1"><span>2 餐</span><span class="opt-pts">1 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mJ" id="mJ_2" value="2"><label for="mJ_2"><span>3 餐</span><span class="opt-pts">2 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- K (checkboxes auto-scored) -->
+                <fieldset class="mna-item" data-mq="K">
+                  <legend class="mna-q-head"><span class="mna-code">K</span><span class="mna-q-title">蛋白質攝取指標（請勾選符合的項目，可複選）</span></legend>
+                  <p class="mna-q-hint">符合 0–1 項得 0 分、符合 2 項得 0.5 分、3 項皆符合得 1.0 分（目前計分：<strong id="mK-pts">0.0 分</strong>）</p>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="checkbox" name="mK" id="mK_1" value="1"><label for="mK_1"><span>每天至少攝取 1 份乳製品（牛奶、起司、優格）</span><span class="opt-pts">勾選</span></label></div>
+                    <div class="mna-opt"><input type="checkbox" name="mK" id="mK_2" value="1"><label for="mK_2"><span>每週至少攝取 2 份豆類或蛋類</span><span class="opt-pts">勾選</span></label></div>
+                    <div class="mna-opt"><input type="checkbox" name="mK" id="mK_3" value="1"><label for="mK_3"><span>每天皆有攝取肉、魚或家禽類</span><span class="opt-pts">勾選</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- L -->
+                <fieldset class="mna-item" data-mq="L">
+                  <legend class="mna-q-head"><span class="mna-code">L</span><span class="mna-q-title">每天是否至少攝取 2 份以上的蔬菜或水果？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mL" id="mL_0" value="0"><label for="mL_0"><span>否</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mL" id="mL_1" value="1"><label for="mL_1"><span>是</span><span class="opt-pts">1 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- M -->
+                <fieldset class="mna-item" data-mq="M">
+                  <legend class="mna-q-head"><span class="mna-code">M</span><span class="mna-q-title">每天攝取多少流質食物（開水、茶、果汁、咖啡、牛奶、湯品等）？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mM" id="mM_0" value="0"><label for="mM_0"><span>少於 3 杯（&lt; 720 ml）</span><span class="opt-pts">0.0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mM" id="mM_05" value="0.5"><label for="mM_05"><span>3 ～ 5 杯（720–1200 ml）</span><span class="opt-pts">0.5 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mM" id="mM_1" value="1"><label for="mM_1"><span>超過 5 杯（&gt; 1200 ml）</span><span class="opt-pts">1.0 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- N -->
+                <fieldset class="mna-item" data-mq="N">
+                  <legend class="mna-q-head"><span class="mna-code">N</span><span class="mna-q-title">進食模式？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mN" id="mN_0" value="0"><label for="mN_0"><span>無法自行進食，需要他人協助餵食</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mN" id="mN_1" value="1"><label for="mN_1"><span>可以自行進食，但有點困難</span><span class="opt-pts">1 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mN" id="mN_2" value="2"><label for="mN_2"><span>可以完全自行進食，沒有困難</span><span class="opt-pts">2 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- O -->
+                <fieldset class="mna-item" data-mq="O">
+                  <legend class="mna-q-head"><span class="mna-code">O</span><span class="mna-q-title">對自身營養狀況的看法？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mO" id="mO_0" value="0"><label for="mO_0"><span>覺得自己營養不良</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mO" id="mO_1" value="1"><label for="mO_1"><span>不確定，或覺得有中度營養不良</span><span class="opt-pts">1 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mO" id="mO_2" value="2"><label for="mO_2"><span>覺得自己沒有營養問題</span><span class="opt-pts">2 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- P -->
+                <fieldset class="mna-item" data-mq="P">
+                  <legend class="mna-q-head"><span class="mna-code">P</span><span class="mna-q-title">與同年齡者相比，如何看待自己的健康狀況？</span></legend>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mP" id="mP_0" value="0"><label for="mP_0"><span>不如同年齡者</span><span class="opt-pts">0.0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mP" id="mP_05" value="0.5"><label for="mP_05"><span>不知道</span><span class="opt-pts">0.5 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mP" id="mP_1" value="1"><label for="mP_1"><span>與同年齡者差不多</span><span class="opt-pts">1.0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mP" id="mP_2" value="2"><label for="mP_2"><span>比同年齡者更好</span><span class="opt-pts">2.0 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- Q -->
+                <fieldset class="mna-item" data-mq="Q">
+                  <legend class="mna-q-head"><span class="mna-code">Q</span><span class="mna-q-title">上臂中圍（MAC，公分）</span></legend>
+                  <p class="mna-q-hint">量測非慣用手肩膀骨突點至手肘尖端中點的臂圍。</p>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mQ" id="mQ_0" value="0"><label for="mQ_0"><span>上臂中圍小於 21 公分</span><span class="opt-pts">0.0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mQ" id="mQ_05" value="0.5"><label for="mQ_05"><span>21 ～ 22 公分</span><span class="opt-pts">0.5 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mQ" id="mQ_1" value="1"><label for="mQ_1"><span>大於 22 公分</span><span class="opt-pts">1.0 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <!-- R -->
+                <fieldset class="mna-item" data-mq="R">
+                  <legend class="mna-q-head"><span class="mna-code">R</span><span class="mna-q-title">小腿圍（CC，公分）</span></legend>
+                  <p class="mna-q-hint">坐姿膝蓋彎曲 90 度，量測非慣用腳小腿最粗處的圓周長。</p>
+                  <div class="mna-options">
+                    <div class="mna-opt"><input type="radio" name="mR" id="mR_0" value="0"><label for="mR_0"><span>小腿圍小於 31 公分</span><span class="opt-pts">0 分</span></label></div>
+                    <div class="mna-opt"><input type="radio" name="mR" id="mR_1" value="1"><label for="mR_1"><span>小腿圍大於或等於 31 公分</span><span class="opt-pts">1 分</span></label></div>
+                  </div>
+                </fieldset>
+
+                <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top no-print">
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-clipboard-check me-2"></i>計算完整評估總分
+                  </button>
+                </div>
+                <p id="mna-full-error" class="text-danger mt-2 mb-0 small" style="display:none;"></p>
+              </form>
+            </div>
+          </section>
+
+          <!-- ========== 完整評估總結果 ========== -->
+          <section id="mna-full-result" class="assess-result" aria-live="polite">
+            <div class="result-banner">
+              <div class="result-top">
+                <div>
+                  <div class="small text-muted mb-1">完整迷你營養評估（Full MNA）總結果</div>
+                  <span id="mf-pill" class="result-pill"></span>
+                </div>
+                <div class="result-score-box">
+                  <div>
+                    <span id="mf-score" class="result-score-num">0</span>
+                    <span class="result-score-max">/ 30 分</span>
+                  </div>
+                  <div class="result-score-sub" id="mf-breakdown">篩檢 0 分 ＋ 一般評估 0 分</div>
+                </div>
+              </div>
+
+              <div class="score-meter">
+                <div class="score-meter-bar">
+                  <div id="mf-meter" class="score-meter-fill"></div>
+                </div>
+                <div class="score-meter-labels">
+                  <span>&lt; 17 分（營養不良）</span>
+                  <span>17–23.5 分（有風險）</span>
+                  <span>24–30 分（正常）</span>
+                </div>
+              </div>
+
+              <div id="mf-summary" class="result-summary-text"></div>
+
+              <h3 class="h6 fw-bold mt-4 mb-2" style="color:var(--ink);">
+                <i class="fas fa-utensils me-2" style="color:var(--pine-2);"></i>營養師照護建議與飲食調整方向
+              </h3>
+              <ul id="mf-advice-list" class="result-advice-list"></ul>
+
+              <div class="assess-disclaimer">
+                <i class="fas fa-info-circle me-1"></i>
+                <strong>臨床說明：</strong>本表單依國際標準迷你營養評估（MNA®, Société des Produits Nestlé S.A.）繁體中文版建置，結果僅供營養風險篩檢與衛教參考，不能取代醫師或臨床營養師之個別診斷。若總分低於 24 分，或近期有明顯體重下降、吞嚥嗆咳，建議預約一對一營養諮詢擬定個別化高齡飲食與補充計畫。
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 no-print">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
+                <a href="eat10.html" class="btn btn-outline-primary"><i class="fas fa-clipboard-check me-2"></i>同時評估吞嚥功能 (EAT-10)</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <p class="footer-brand">Kidson 營養師</p>
+          <p>國家認證營養師 · 糖尿病衛教師。提供線上個人化飲食規劃、體重管理與慢性病營養諮詢。</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="services_info.html">服務</a></li>
+            <li><a href="articles.html">衛教文章</a></li>
+            <li><a href="quiz.html">健康檢測</a></li>
+            <li><a href="growth.html">生長曲線</a></li>
+            <li><a href="eat10.html">吞嚥困難評估</a></li>
+            <li><a href="mna.html">迷你營養評估</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled">
+            <li><a href="contact.html">預約諮詢</a></li>
+            <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+            <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" height="36" loading="lazy"></a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5>Follow</h5>
+          <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x"></i></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p>© 2026 Kidson營養師. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      let fMode = 'bmi'; // 'bmi' or 'cc'
+      let screenScoreVal = null;
+      let fullOpen = false;
+
+      const screenForm = document.getElementById('mna-screen-form');
+      const fullForm = document.getElementById('mna-full-form');
+      const fullSection = document.getElementById('mna-full-section');
+      const screenResult = document.getElementById('mna-screen-result');
+      const fullResult = document.getElementById('mna-full-result');
+      const progressMeta = document.getElementById('mna-progress-meta');
+      const progressFill = document.getElementById('mna-progress-fill');
+
+      const modeBmiBtn = document.getElementById('mode-bmi-btn');
+      const modeCcBtn = document.getElementById('mode-cc-btn');
+      const fBmiPanel = document.getElementById('f-bmi-panel');
+      const fCcPanel = document.getElementById('f-cc-panel');
+      const hInput = document.getElementById('mna-height');
+      const wInput = document.getElementById('mna-weight');
+      const bmiDisplay = document.getElementById('mna-bmi-display');
+
+      function setFMode(mode) {
+        fMode = mode;
+        modeBmiBtn.classList.toggle('active', mode === 'bmi');
+        modeCcBtn.classList.toggle('active', mode === 'cc');
+        fBmiPanel.style.display = mode === 'bmi' ? 'block' : 'none';
+        fCcPanel.style.display = mode === 'cc' ? 'block' : 'none';
+        updateProgress();
+      }
+
+      modeBmiBtn.addEventListener('click', () => setFMode('bmi'));
+      modeCcBtn.addEventListener('click', () => setFMode('cc'));
+
+      // 自動換算 BMI 並選取對應分數
+      function autoCalcBMI() {
+        const h = parseFloat(hInput.value);
+        const w = parseFloat(wInput.value);
+        if (h >= 100 && h <= 220 && w >= 25 && w <= 180) {
+          const bmi = w / Math.pow(h / 100, 2);
+          let id = 'mF_3';
+          if (bmi < 19) id = 'mF_0';
+          else if (bmi < 21) id = 'mF_1';
+          else if (bmi < 23) id = 'mF_2';
+          document.getElementById(id).checked = true;
+          bmiDisplay.textContent = `計算結果：BMI = ${bmi.toFixed(1)} kg/m²（已自動勾選對應區間）`;
+          bmiDisplay.style.display = 'block';
+          updateProgress();
+        } else {
+          bmiDisplay.style.display = 'none';
+        }
+      }
+      hInput.addEventListener('input', autoCalcBMI);
+      wInput.addEventListener('input', autoCalcBMI);
+
+      // K 題蛋白質指標自動計分
+      function getKScore() {
+        const count = fullForm.querySelectorAll('input[name="mK"]:checked').length;
+        if (count <= 1) return 0;
+        if (count === 2) return 0.5;
+        return 1.0;
+      }
+
+      fullForm.querySelectorAll('input[name="mK"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          document.getElementById('mK-pts').textContent = `${getKScore().toFixed(1)} 分`;
+        });
+      });
+
+      const SCREEN_KEYS = ['mA', 'mB', 'mC', 'mD', 'mE'];
+      const FULL_RADIO_KEYS = ['mG', 'mH', 'mI', 'mJ', 'mL', 'mM', 'mN', 'mO', 'mP', 'mQ', 'mR'];
+
+      function getFChecked() {
+        return screenForm.querySelector(`input[name="${fMode === 'bmi' ? 'mF_bmi' : 'mF_cc'}"]:checked`);
+      }
+
+      function updateProgress() {
+        let sDone = 0;
+        SCREEN_KEYS.forEach(k => {
+          const c = screenForm.querySelector(`input[name="${k}"]:checked`);
+          const fs = screenForm.querySelector(`[data-mq="${k.slice(1)}"]`);
+          if (c) { sDone++; fs.classList.remove('is-unanswered'); }
+        });
+        const fChecked = getFChecked();
+        if (fChecked) {
+          sDone++;
+          screenForm.querySelector('[data-mq="F"]').classList.remove('is-unanswered');
+        }
+
+        if (!fullOpen) {
+          progressMeta.innerHTML = `第一階段篩檢：<span>${sDone} / 6 題</span>`;
+          progressFill.style.width = `${(sDone / 6) * 100}%`;
+        } else {
+          let fDone = 1; // K 題預設 0 項也算有效填答
+          FULL_RADIO_KEYS.forEach(k => {
+            const c = fullForm.querySelector(`input[name="${k}"]:checked`);
+            const fs = fullForm.querySelector(`[data-mq="${k.slice(1)}"]`);
+            if (c) { fDone++; fs.classList.remove('is-unanswered'); }
+          });
+          const totalDone = sDone + fDone;
+          progressMeta.innerHTML = `完整評估進度：<span>${totalDone} / 18 題</span>`;
+          progressFill.style.width = `${(totalDone / 18) * 100}%`;
+        }
+      }
+
+      screenForm.addEventListener('change', updateProgress);
+      fullForm.addEventListener('change', updateProgress);
+
+      // 計算第一階段篩檢分數
+      function evaluateScreen() {
+        const missing = [];
+        let sum = 0;
+
+        SCREEN_KEYS.forEach(k => {
+          const c = screenForm.querySelector(`input[name="${k}"]:checked`);
+          const fs = screenForm.querySelector(`[data-mq="${k.slice(1)}"]`);
+          if (!c) { missing.push(k.slice(1)); fs.classList.add('is-unanswered'); }
+          else { fs.classList.remove('is-unanswered'); sum += parseFloat(c.value); }
+        });
+
+        const fChecked = getFChecked();
+        const fFs = screenForm.querySelector('[data-mq="F"]');
+        if (!fChecked) { missing.push('F'); fFs.classList.add('is-unanswered'); }
+        else { fFs.classList.remove('is-unanswered'); sum += parseFloat(fChecked.value); }
+
+        return { missing, sum };
+      }
+
+      screenForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const errEl = document.getElementById('mna-screen-error');
+        const { missing, sum } = evaluateScreen();
+
+        if (missing.length > 0) {
+          errEl.textContent = `第一階段尚有第 ${missing.join('、')} 題未完成，請填寫後再計算。`;
+          errEl.style.display = 'block';
+          const first = screenForm.querySelector(`[data-mq="${missing[0]}"]`);
+          if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        errEl.style.display = 'none';
+        screenScoreVal = sum;
+
+        const pill = document.getElementById('ms-pill');
+        const scoreEl = document.getElementById('ms-score');
+        const meter = document.getElementById('ms-meter');
+        const summary = document.getElementById('ms-summary');
+        const openBtn = document.getElementById('open-full-mna-btn');
+
+        scoreEl.textContent = sum;
+        meter.style.width = `${Math.max(4, Math.round((sum / 14) * 100))}%`;
+
+        if (sum >= 12) {
+          pill.className = 'result-pill result-pill--normal';
+          pill.innerHTML = '<i class="fas fa-check-circle"></i> 營養狀況正常（12–14 分）';
+          meter.style.background = '#2B6150';
+          summary.innerHTML = `第一階段篩檢得分為 <strong>${sum} / 14 分</strong>，目前營養狀況良好。臨床上不需強制填寫第二階段，建議維持均衡飲食、足量蛋白質與規律阻力活動，並每 3–6 個月定期追蹤體重。若想進一步檢視日常飲食細節，亦可點擊下方繼續填寫完整評估。`;
+          openBtn.innerHTML = '<i class="fas fa-arrow-down me-2"></i>仍想進行完整評估（選填 12 題）';
+        } else if (sum >= 8) {
+          pill.className = 'result-pill result-pill--risk';
+          pill.innerHTML = '<i class="fas fa-exclamation-triangle"></i> 有營養不良風險（8–11 分）';
+          meter.style.background = '#C78023';
+          summary.innerHTML = `第一階段篩檢得分為 <strong>${sum} / 14 分</strong>，顯示<strong>已有營養不良風險</strong>。依 MNA 臨床流程，建議您繼續完成下方「第二階段：一般評估（12 題）」，以獲得更精準的總分判定與個別化飲食改善建議。`;
+          openBtn.innerHTML = '<i class="fas fa-arrow-down me-2"></i>繼續填寫第二階段：完整評估（建議）';
+        } else {
+          pill.className = 'result-pill result-pill--high';
+          pill.innerHTML = '<i class="fas fa-circle-exclamation"></i> 營養不良（0–7 分）';
+          meter.style.background = '#B83A31';
+          summary.innerHTML = `第一階段篩檢得分為 <strong>${sum} / 14 分</strong>，屬於<strong>營養不良高風險族群</strong>。強烈建議立即完成下方「第二階段：完整評估（12 題）」，並攜帶完整報告諮詢醫師或營養師進行營養介入。`;
+          openBtn.innerHTML = '<i class="fas fa-arrow-down me-2"></i>立即完成第二階段：完整評估（12 題）';
+        }
+
+        screenResult.classList.add('show');
+        screenResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('open-full-mna-btn').addEventListener('click', function () {
+        fullOpen = true;
+        fullSection.style.display = 'block';
+        // 若第一階段使用小腿圍，順便同步到 R 題減少重複填答
+        if (fMode === 'cc') {
+          const cc0 = document.getElementById('mF_cc_0').checked;
+          const cc3 = document.getElementById('mF_cc_3').checked;
+          if (cc0) document.getElementById('mR_0').checked = true;
+          if (cc3) document.getElementById('mR_1').checked = true;
+        }
+        updateProgress();
+        fullSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // 計算完整評估分數
+      fullForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const errEl = document.getElementById('mna-full-error');
+        const screenCheck = evaluateScreen();
+        if (screenCheck.missing.length > 0) {
+          errEl.textContent = `第一階段尚有第 ${screenCheck.missing.join('、')} 題未完成，請先補齊。`;
+          errEl.style.display = 'block';
+          return;
+        }
+
+        const missing = [];
+        let part2 = getKScore();
+        FULL_RADIO_KEYS.forEach(k => {
+          const c = fullForm.querySelector(`input[name="${k}"]:checked`);
+          const fs = fullForm.querySelector(`[data-mq="${k.slice(1)}"]`);
+          if (!c) { missing.push(k.slice(1)); fs.classList.add('is-unanswered'); }
+          else { fs.classList.remove('is-unanswered'); part2 += parseFloat(c.value); }
+        });
+
+        if (missing.length > 0) {
+          errEl.textContent = `第二階段尚有第 ${missing.join('、')} 題未完成，請填寫後再計算總分。`;
+          errEl.style.display = 'block';
+          const first = fullForm.querySelector(`[data-mq="${missing[0]}"]`);
+          if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        errEl.style.display = 'none';
+
+        const total = screenCheck.sum + part2;
+        const pill = document.getElementById('mf-pill');
+        const scoreEl = document.getElementById('mf-score');
+        const breakdown = document.getElementById('mf-breakdown');
+        const meter = document.getElementById('mf-meter');
+        const summary = document.getElementById('mf-summary');
+        const adviceList = document.getElementById('mf-advice-list');
+
+        scoreEl.textContent = Number.isInteger(total) ? total : total.toFixed(1);
+        breakdown.textContent = `第一階段篩檢 ${screenCheck.sum} 分 ＋ 第二階段一般評估 ${part2} 分`;
+        meter.style.width = `${Math.max(4, Math.round((total / 30) * 100))}%`;
+
+        let advices = [];
+        if (total >= 24) {
+          pill.className = 'result-pill result-pill--normal';
+          pill.innerHTML = '<i class="fas fa-check-circle"></i> 營養狀況正常（24–30 分）';
+          meter.style.background = '#2B6150';
+          summary.innerHTML = `完整評估總分為 <strong>${scoreEl.textContent} / 30 分</strong>，屬於營養狀況良好範圍。請繼續保持多元均衡的飲食與足量蛋白質，預防隨年齡增長而發生的肌少症。`;
+          advices = [
+            '每餐攝取足量優質蛋白質（豆、魚、蛋、肉類各約一掌心），平均分配在早、午、晚餐以促進肌肉合成。',
+            '每日補充 1.5–2 杯乳製品或高鈣食物，搭配適度日曬與肌力訓練，守護骨質與行動力。',
+            '維持每日 1500–1800 ml 水分攝取（無心腎限水醫囑前提下），並每個月記錄一次體重變化。'
+          ];
+        } else if (total >= 17) {
+          pill.className = 'result-pill result-pill--risk';
+          pill.innerHTML = '<i class="fas fa-exclamation-triangle"></i> 有營養不良風險（17–23.5 分）';
+          meter.style.background = '#C78023';
+          summary.innerHTML = `完整評估總分為 <strong>${scoreEl.textContent} / 30 分</strong>，顯示<strong>具營養不良風險</strong>。此時正是透過飲食調整逆轉體重流失與肌肉萎縮的黃金介入期，建議安排營養師一對一評估。`;
+          advices = [
+            '提升餐點熱量與蛋白質密度：在粥品、湯品或飲品中添加蛋花、豆腐、絞肉、奶粉或適量植物油，不增加過多食量就能補進營養。',
+            '採少量多餐（3 正餐＋2 點心）：點心優先選擇蒸蛋、豆花、無糖優格、堅果飲或奶昔，避免空熱量餅乾。',
+            '檢視咀嚼與吞嚥狀況：若因牙口不好或嗆咳導致食量變少，建議搭配「EAT-10 吞嚥評估」並調整食物軟硬度。',
+            '定期追蹤：每週固定時間量測體重，若一個月內體重再下降 2% 以上，建議儘速諮詢營養師或醫師。'
+          ];
+        } else {
+          pill.className = 'result-pill result-pill--high';
+          pill.innerHTML = '<i class="fas fa-circle-exclamation"></i> 營養不良（&lt; 17 分）';
+          meter.style.background = '#B83A31';
+          summary.innerHTML = `完整評估總分為 <strong>${scoreEl.textContent} / 30 分</strong>，已達<strong>營養不良標準</strong>。營養不良會顯著增加跌倒、感染、傷口癒合不良與住院風險，建議儘快由醫師與臨床營養師共同規劃積極的營養支持方案。`;
+          advices = [
+            '積極營養介入：除調整天然飲食外，建議由營養師依慢性病況（如糖尿病、腎臟病）評估是否搭配合適的「口服營養補充品（ONS）」。',
+            '優先補足蛋白質與總熱量：餐食先吃蛋白質與主食，湯品與蔬菜放在後面，避免喝太多清湯佔據胃容量。',
+            '排查潛在原因：檢視近期是否有急性感染、多重用藥導致食慾不振、憂鬱情緒或吞嚥困難等根本原因。',
+            '密切追蹤指標：每週記錄體重與每日實際進食量，並與醫療團隊定期回診評估白蛋白等檢驗數值。'
+          ];
+        }
+
+        adviceList.innerHTML = advices.map(a => `<li>${a}</li>`).join('');
+        fullResult.classList.add('show');
+        fullResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('mna-reset-all').addEventListener('click', function () {
+        screenForm.reset();
+        fullForm.reset();
+        hInput.value = '';
+        wInput.value = '';
+        bmiDisplay.style.display = 'none';
+        document.getElementById('mK-pts').textContent = '0.0 分';
+        document.getElementById('mna-screen-error').style.display = 'none';
+        document.getElementById('mna-full-error').style.display = 'none';
+        screenResult.classList.remove('show');
+        fullResult.classList.remove('show');
+        fullSection.style.display = 'none';
+        fullOpen = false;
+        screenScoreVal = null;
+        document.querySelectorAll('.mna-item').forEach(el => el.classList.remove('is-unanswered'));
+        setFMode('bmi');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

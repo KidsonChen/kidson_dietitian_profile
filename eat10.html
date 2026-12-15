@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0JX194EGE5');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吞嚥困難評估（EAT-10） | Kidson營養師</title>
+  <meta name="description" content="免費線上 EAT-10 吞嚥評估量表（Eating Assessment Tool-10），10 題快速自我篩檢長輩或自身是否有吞嚥困難與嗆咳風險，並提供營養師飲食質地與進食安全建議。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/eat10.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="吞嚥困難評估（EAT-10） | Kidson營養師">
+  <meta property="og:description" content="10 題國際標準 EAT-10 量表，1 分鐘初步篩檢吞嚥能力與安全風險，取得實用進食與質地調整建議。">
+  <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/assessment.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- 導航欄 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Kidson<span style="font-family:var(--font-serif-tc);font-weight:700;font-size:.82em;letter-spacing:.08em;margin-left:.35rem">營養師</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="開啟選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+          <li class="nav-item"><a class="nav-link" href="quiz.html">保健食品推薦</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a>
+            <ul class="dropdown-menu" aria-labelledby="assessmentDropdown">
+              <li><a class="dropdown-item" href="growth.html">生長曲線</a></li>
+              <li><a class="dropdown-item active" href="eat10.html" aria-current="page">吞嚥困難評估 (EAT-10)</a></li>
+              <li><a class="dropdown-item" href="mna.html">迷你營養評估 (MNA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁面標頭 -->
+  <header class="assessment-header">
+    <div class="container">
+      <span class="hero-badge"><i class="fas fa-clipboard-check"></i> 臨床篩檢工具 · EAT-10</span>
+      <h1>吞嚥困難評估（EAT-10）</h1>
+      <p class="lead">EAT-10（Eating Assessment Tool-10）為國際廣泛使用的吞嚥障礙自我篩檢量表。<br>透過 10 個日常進食問題，快速評估自身或長輩是否有吞嚥困難與嗆咳風險。</p>
+    </div>
+  </header>
+
+  <!-- 填答進度 -->
+  <div class="assess-progress-bar">
+    <div class="container">
+      <div class="assess-progress-inner">
+        <div class="assess-progress-meta">填答進度：<span id="eat-progress-text">0 / 10 題</span></div>
+        <div class="assess-progress-track" aria-hidden="true">
+          <div class="assess-progress-fill" id="eat-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 表單主體 -->
+  <main class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="assess-card">
+            <div class="assess-stage-head">
+              <h2>請依近期（過去 3 個月內）經驗作答</h2>
+              <span class="assess-stage-badge">0 = 沒有問題　→　4 = 問題很嚴重</span>
+            </div>
+
+            <div class="assess-guide">
+              <strong>填寫說明：</strong>以下 10 題可由本人填寫，或由主要照顧者依日常觀察協助作答。請針對每一項描述，選擇最符合您目前困擾程度的分數（0 分為沒有問題，4 分為嚴重問題）。
+            </div>
+
+            <form id="eat10-form" novalidate>
+              <div id="eat10-questions"></div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top no-print">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="fas fa-calculator me-2"></i>查看評估結果
+                </button>
+                <button type="button" id="eat10-reset" class="btn btn-ghost">
+                  <i class="fas fa-rotate-left me-1"></i>清除重填
+                </button>
+              </div>
+              <p id="eat10-error" class="text-danger mt-2 mb-0 small" style="display:none;"></p>
+            </form>
+          </div>
+
+          <!-- 結果區 -->
+          <section id="eat10-result" class="assess-result" aria-live="polite">
+            <div class="result-banner">
+              <div class="result-top">
+                <div>
+                  <div class="small text-muted mb-1">EAT-10 吞嚥篩檢結果</div>
+                  <span id="eat-risk-pill" class="result-pill"></span>
+                </div>
+                <div class="result-score-box">
+                  <div>
+                    <span id="eat-score-num" class="result-score-num">0</span>
+                    <span class="result-score-max">/ 40 分</span>
+                  </div>
+                  <div class="result-score-sub">臨床切點：總分 ≥ 3 分即具吞嚥困難風險</div>
+                </div>
+              </div>
+
+              <div class="score-meter">
+                <div class="score-meter-bar">
+                  <div id="eat-meter-fill" class="score-meter-fill"></div>
+                </div>
+                <div class="score-meter-labels">
+                  <span>0 分（正常）</span>
+                  <span>3 分（風險切點）</span>
+                  <span>40 分（重度困擾）</span>
+                </div>
+              </div>
+
+              <div id="eat-summary" class="result-summary-text"></div>
+
+              <div id="eat-concerns-wrap" style="display:none;" class="mb-3">
+                <h3 class="h6 fw-bold mb-1" style="color:var(--ink);">本次需特別留意的症狀（單題 ≥ 2 分）</h3>
+                <div id="eat-concerns" class="concern-chips"></div>
+              </div>
+
+              <h3 class="h6 fw-bold mt-4 mb-2" style="color:var(--ink);">
+                <i class="fas fa-utensils me-2" style="color:var(--pine-2);"></i>營養師專業建議與 IDDSI 飲食質地參考
+              </h3>
+              <ul id="eat-advice-list" class="result-advice-list"></ul>
+
+              <div data-iddsi-board class="mt-4"></div>
+
+              <div class="assess-disclaimer">
+                <i class="fas fa-info-circle me-1"></i>
+                <strong>臨床說明：</strong>EAT-10（Belafsky et al., 2008）為標準化吞嚥困難篩檢工具，結果僅供初步風險參考，不能取代醫師或語言治療師之臨床診斷。若總分 ≥ 3 分或反覆出現進食嗆咳、發燒、不明原因體重減輕，建議儘早至復健科、耳鼻喉科或由語言治療師進行吞嚥功能檢查，並搭配營養師規劃安全質地飲食。
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 no-print">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
+                <a href="article-7-iddsi.html" class="btn btn-outline-primary"><i class="fas fa-book-open me-2"></i>閱讀 IDDSI 完整衛教指南</a>
+                <a href="mna.html" class="btn btn-outline-primary"><i class="fas fa-clipboard-list me-2"></i>接著做迷你營養評估 (MNA)</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <p class="footer-brand">Kidson 營養師</p>
+          <p>國家認證營養師 · 糖尿病衛教師。提供線上個人化飲食規劃、體重管理與慢性病營養諮詢。</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="services_info.html">服務</a></li>
+            <li><a href="articles.html">衛教文章</a></li>
+            <li><a href="quiz.html">健康檢測</a></li>
+            <li><a href="growth.html">生長曲線</a></li>
+            <li><a href="eat10.html">吞嚥困難評估</a></li>
+            <li><a href="mna.html">迷你營養評估</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled">
+            <li><a href="contact.html">預約諮詢</a></li>
+            <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+            <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" height="36" loading="lazy"></a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5>Follow</h5>
+          <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x"></i></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p>© 2026 Kidson營養師. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/iddsi.js"></script>
+  <script>
+    (function () {
+      const QUESTIONS = [
+        { id: 1, text: '吞嚥問題是否導致我的體重下降', short: '體重下降' },
+        { id: 2, text: '吞嚥問題是否干擾我外出用餐', short: '干擾外出用餐' },
+        { id: 3, text: '吞嚥液狀物（水、湯、飲料等）需要額外費力', short: '吞嚥液體費力' },
+        { id: 4, text: '吞嚥固狀食物需要額外費力', short: '吞嚥固體費力' },
+        { id: 5, text: '吞服藥丸時需要額外特別費力', short: '吞藥費力' },
+        { id: 6, text: '吞嚥時是否會導致疼痛', short: '吞嚥疼痛' },
+        { id: 7, text: '進食的愉悅感是否受到吞嚥問題影響', short: '影響進食愉悅' },
+        { id: 8, text: '吞嚥食物時會黏在咽喉（卡在喉嚨）', short: '食物卡喉嚨' },
+        { id: 9, text: '吃東西或喝水時是否會咳嗽（嗆咳）', short: '進食嗆咳' },
+        { id: 10, text: '吞嚥時是否感到有壓迫感或緊張壓力', short: '吞嚥壓力感' }
+      ];
+
+      const LABELS = ['沒有問題', '很少', '偶爾', '經常', '嚴重問題'];
+
+      const container = document.getElementById('eat10-questions');
+      const progressText = document.getElementById('eat-progress-text');
+      const progressFill = document.getElementById('eat-progress-fill');
+      const form = document.getElementById('eat10-form');
+      const errEl = document.getElementById('eat10-error');
+      const resultEl = document.getElementById('eat10-result');
+
+      container.innerHTML = QUESTIONS.map(q => {
+        const opts = LABELS.map((lbl, score) => `
+          <div class="eat-opt">
+            <input type="radio" name="q${q.id}" id="q${q.id}_${score}" value="${score}">
+            <label for="q${q.id}_${score}">
+              <span class="score-val">${score}</span>
+              <span class="score-lbl">${lbl}</span>
+            </label>
+          </div>
+        `).join('');
+        return `
+          <fieldset class="eat-item" data-qid="${q.id}">
+            <legend class="eat-question">
+              <span class="eat-num">${String(q.id).padStart(2, '0')}</span>
+              <span class="eat-text">${q.text}</span>
+            </legend>
+            <div class="eat-scale">${opts}</div>
+          </fieldset>
+        `;
+      }).join('');
+
+      function updateProgress() {
+        let answered = 0;
+        QUESTIONS.forEach(q => {
+          const checked = form.querySelector(`input[name="q${q.id}"]:checked`);
+          const row = container.querySelector(`.eat-item[data-qid="${q.id}"]`);
+          if (checked) {
+            answered++;
+            row.classList.remove('is-unanswered');
+          }
+        });
+        progressText.textContent = `${answered} / ${QUESTIONS.length} 題`;
+        progressFill.style.width = `${(answered / QUESTIONS.length) * 100}%`;
+        if (answered === QUESTIONS.length) errEl.style.display = 'none';
+      }
+
+      form.addEventListener('change', updateProgress);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const missing = [];
+        let total = 0;
+        const concerns = [];
+
+        QUESTIONS.forEach(q => {
+          const checked = form.querySelector(`input[name="q${q.id}"]:checked`);
+          const row = container.querySelector(`.eat-item[data-qid="${q.id}"]`);
+          if (!checked) {
+            missing.push(q.id);
+            row.classList.add('is-unanswered');
+          } else {
+            row.classList.remove('is-unanswered');
+            const val = Number(checked.value);
+            total += val;
+            if (val >= 2) concerns.push({ short: q.short, val });
+          }
+        });
+
+        if (missing.length > 0) {
+          errEl.textContent = `尚有第 ${missing.join('、')} 題未作答，請完成全部 10 題後再查看結果。`;
+          errEl.style.display = 'block';
+          const firstMissing = container.querySelector(`.eat-item[data-qid="${missing[0]}"]`);
+          if (firstMissing) firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        errEl.style.display = 'none';
+
+        const pill = document.getElementById('eat-risk-pill');
+        const scoreNum = document.getElementById('eat-score-num');
+        const meterFill = document.getElementById('eat-meter-fill');
+        const summary = document.getElementById('eat-summary');
+        const adviceList = document.getElementById('eat-advice-list');
+        const concernsWrap = document.getElementById('eat-concerns-wrap');
+        const concernsEl = document.getElementById('eat-concerns');
+
+        scoreNum.textContent = total;
+        const pct = Math.min(100, Math.round((total / 40) * 100));
+        meterFill.style.width = `${Math.max(pct, 3)}%`;
+
+        let advices = [];
+        if (total < 3) {
+          pill.className = 'result-pill result-pill--normal';
+          pill.innerHTML = '<i class="fas fa-check-circle"></i> 吞嚥功能大致正常（低風險）';
+          meterFill.style.background = '#2B6150';
+          summary.innerHTML = `您的 EAT-10 總分為 <strong>${total} 分</strong>（低於臨床切點 3 分），目前無明顯吞嚥困難徵兆。建議維持良好進食習慣與口腔肌力保養，並定期追蹤。`;
+          advices = [
+            '維持專心進食的習慣，避免邊說話邊吃飯，每口食物充分咀嚼後再吞嚥。',
+            '日常維持 <button type="button" class="iddsi-term" data-iddsi="7">IDDSI 7 級（一般飲食）</button> 即可；若長輩牙口稍微退化，可適度採用 <button type="button" class="iddsi-term" data-iddsi="7EC">IDDSI 7EC（容易咀嚼）</button> 的烹調方式。',
+            '飯前可進行簡單的口腔與健口操（如鼓頰、伸舌、發「帕、塔、卡、拉」音），預防肌力退化。',
+            '確保每日足夠的蛋白質與水分攝取，維持咀嚼肌與吞嚥相關肌群的力量。'
+          ];
+        } else if (total < 15) {
+          pill.className = 'result-pill result-pill--risk';
+          pill.innerHTML = '<i class="fas fa-exclamation-triangle"></i> 疑似有吞嚥困難風險（建議進一步評估）';
+          meterFill.style.background = '#C78023';
+          summary.innerHTML = `您的 EAT-10 總分為 <strong>${total} 分</strong>（達臨床風險切點 ≥ 3 分），顯示可能有吞嚥效率下降或嗆咳風險。建議攜帶此結果諮詢<strong>復健科、耳鼻喉科或語言治療師</strong>，並由營養師協助依 IDDSI 標準調整飲食質地。`;
+          advices = [
+            '進食姿勢：坐姿端正（身體呈 90 度），吞嚥時微低頭（收下巴），避免仰頭喝水或邊吃邊說話。',
+            '調整固體食物質地：依咀嚼力選擇 <button type="button" class="iddsi-term" data-iddsi="6">IDDSI 6 級（軟質及一口量）</button> 或 <button type="button" class="iddsi-term" data-iddsi="5">IDDSI 5 級（細碎及濕軟）</button>，避開乾硬、易掉屑、黏牙或湯水與固體混合的食物。',
+            '調整飲品濃稠度：若喝 <button type="button" class="iddsi-term" data-iddsi="0">IDDSI 0 級（稀薄液體）</button> 容易嗆咳，可在專業人員評估下使用增稠劑調至 <button type="button" class="iddsi-term" data-iddsi="1">IDDSI 1 級（極微稠）</button> 或 <button type="button" class="iddsi-term" data-iddsi="2">IDDSI 2 級（低度稠）</button>。',
+            '監測體重變化：吞嚥費力常導致進食量減少與營養不良，建議搭配「迷你營養評估（MNA）」追蹤營養狀況。'
+          ];
+        } else {
+          pill.className = 'result-pill result-pill--high';
+          pill.innerHTML = '<i class="fas fa-circle-exclamation"></i> 顯著吞嚥困難風險（請儘速就醫評估）';
+          meterFill.style.background = '#B83A31';
+          summary.innerHTML = `您的 EAT-10 總分為 <strong>${total} 分</strong>，吞嚥困擾程度偏高，可能已有<strong>吸入性肺炎、脫水或營養不良</strong>的潛在風險。強烈建議儘速安排醫療院所（復健科／耳鼻喉科／吞嚥中心）進行專業吞嚥檢查，並與營養師討論安全的 IDDSI 飲食方案。`;
+          advices = [
+            '儘速就醫確認安全等級：由醫師與語言治療師評估是否需進行吞嚥攝影檢查，確認最安全的質地，例如 <button type="button" class="iddsi-term" data-iddsi="4">IDDSI 4 級（糊狀食物）</button>、<button type="button" class="iddsi-term" data-iddsi="3">IDDSI 3 級（中度稠／流質）</button> 或 <button type="button" class="iddsi-term" data-iddsi="5">IDDSI 5 級（細碎及濕軟）</button>。',
+            '少量多餐、高營養密度：若單餐進食費時易疲勞，建議改為一日 5–6 餐，並在糊餐／軟餐中強化優質蛋白質與健康油脂，避免體重持續下降。',
+            '服藥安全：切勿自行將所有藥物磨粉，請先向醫師或藥師確認哪些藥物可調整劑型或搭配專用吞藥果凍。',
+            '留意警示徵兆：若餐後聲音變濕啞（濕濡音）、頻繁清喉嚨或不明原因發燒，應立即就醫。'
+          ];
+        }
+
+        if (concerns.length > 0) {
+          concernsWrap.style.display = 'block';
+          concernsEl.innerHTML = concerns.map(c => `<span class="concern-chip">${c.short}（${c.val} 分）</span>`).join('');
+        } else {
+          concernsWrap.style.display = 'none';
+        }
+
+        adviceList.innerHTML = advices.map(a => `<li>${a}</li>`).join('');
+
+        resultEl.classList.add('show');
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('eat10-reset').addEventListener('click', function () {
+        form.reset();
+        errEl.style.display = 'none';
+        resultEl.classList.remove('show');
+        container.querySelectorAll('.eat-item').forEach(el => el.classList.remove('is-unanswered'));
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

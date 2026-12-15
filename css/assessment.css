@@ -1,0 +1,653 @@
+/* ============================================================
+   臨床營養評估表單共用樣式（EAT-10 吞嚥困難評估 / MNA 迷你營養評估）
+   延續 Kidson 營養師 Clinical Botanical 設計系統
+   ============================================================ */
+
+.assessment-header {
+    background-color: var(--pine);
+    background-image:
+        radial-gradient(ellipse 60% 80% at 85% 0%, rgba(210, 178, 124, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 0% 100%, rgba(169, 188, 174, 0.09) 0%, transparent 60%);
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+    padding: calc(var(--nav-h, 72px) + 52px) 1.5rem 60px;
+}
+
+.assessment-header::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: min(1120px, 90%);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgba(210, 178, 124, 0.6), transparent);
+}
+
+.assessment-header .container {
+    position: relative;
+    z-index: 2;
+}
+
+.assessment-header h1 {
+    font-family: var(--font-serif-tc);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 4vw, 2.85rem);
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin-bottom: 0.85rem;
+}
+
+.assessment-header .lead {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+    max-width: 38em;
+    margin: 0 auto;
+    line-height: 1.85;
+}
+
+/* ---- 進度條列 ---- */
+.assess-progress-bar {
+    position: sticky;
+    top: var(--nav-h, 72px);
+    z-index: 20;
+    background: rgba(242, 244, 239, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 0;
+}
+
+.assess-progress-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.assess-progress-meta {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+}
+
+.assess-progress-meta span {
+    color: var(--pine-2);
+}
+
+.assess-progress-track {
+    flex: 1 1 220px;
+    max-width: 360px;
+    height: 6px;
+    background: var(--line);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.assess-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--pine);
+    border-radius: var(--radius-full);
+    transition: width 0.35s var(--ease);
+}
+
+/* ---- 主表單卡片 ---- */
+.assess-card {
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    box-shadow: var(--shadow-sm);
+}
+
+.assess-stage-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--ink);
+}
+
+.assess-stage-head h2 {
+    font-family: var(--font-serif-tc);
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.assess-stage-badge {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--brass);
+}
+
+.assess-guide {
+    background: var(--mist);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--brass);
+    border-radius: var(--radius-sm);
+    padding: 0.95rem 1.2rem;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.75rem;
+    line-height: 1.75;
+}
+
+/* ---- EAT-10 題項 ---- */
+.eat-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.eat-item:last-of-type {
+    border-bottom: none;
+}
+
+.eat-item.is-unanswered {
+    background: rgba(185, 74, 72, 0.05);
+    margin: 0 -0.75rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    border-radius: var(--radius-sm);
+}
+
+.eat-question {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+}
+
+.eat-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--brass);
+    font-size: 1.05rem;
+    flex: 0 0 1.8rem;
+}
+
+.eat-text {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.02rem;
+    line-height: 1.55;
+}
+
+.eat-scale {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding-left: 2.55rem;
+}
+
+.eat-opt input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.eat-opt label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.65rem 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #FBFCFA;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s var(--ease);
+    min-height: 60px;
+}
+
+.eat-opt label .score-val {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--ink);
+    line-height: 1.1;
+}
+
+.eat-opt label .score-lbl {
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+    line-height: 1.2;
+}
+
+.eat-opt label:hover {
+    border-color: var(--pine-2);
+    background: var(--mist);
+}
+
+.eat-opt input[type="radio"]:checked + label {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(16, 38, 29, 0.16);
+}
+
+.eat-opt input[type="radio"]:checked + label .score-val,
+.eat-opt input[type="radio"]:checked + label .score-lbl {
+    color: #fff;
+}
+
+.eat-opt input[type="radio"]:focus-visible + label {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+}
+
+/* ---- MNA 題項 ---- */
+.mna-item {
+    padding: 1.35rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.mna-item:last-of-type {
+    border-bottom: none;
+}
+
+.mna-item.is-unanswered {
+    background: rgba(185, 74, 72, 0.05);
+    margin: 0 -0.75rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    border-radius: var(--radius-sm);
+}
+
+.mna-q-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+}
+
+.mna-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--mist-2);
+    color: var(--pine);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.88rem;
+    flex: 0 0 auto;
+}
+
+.mna-q-title {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.02rem;
+    line-height: 1.55;
+}
+
+.mna-q-hint {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+    margin: -0.45rem 0 0.85rem 2.4rem;
+}
+
+.mna-options {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 2.4rem;
+}
+
+.mna-opt {
+    position: relative;
+}
+
+.mna-opt input[type="radio"],
+.mna-opt input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mna-opt label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #FBFCFA;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    transition: all 0.2s var(--ease);
+}
+
+.mna-opt label:hover {
+    border-color: var(--pine-2);
+    background: var(--mist);
+}
+
+.mna-opt .opt-pts {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.mna-opt input:checked + label {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #fff;
+}
+
+.mna-opt input:checked + label .opt-pts {
+    color: var(--brass-light);
+}
+
+.mna-opt input:focus-visible + label {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+}
+
+/* BMI / 小腿圍輔助計算器 */
+.bmi-helper {
+    margin: 0 0 0.85rem 2.4rem;
+    padding: 1rem;
+    background: var(--mist);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+
+.bmi-mode-switch {
+    display: inline-flex;
+    background: var(--mist-2);
+    padding: 0.25rem;
+    border-radius: var(--radius-full);
+    margin: 0 0 0.9rem 2.4rem;
+    gap: 0.25rem;
+}
+
+.bmi-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bmi-mode-btn.active {
+    background: var(--color-surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+}
+
+.bmi-calc-result {
+    font-size: 0.88rem;
+    color: var(--pine);
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+/* ---- 結果卡片 ---- */
+.assess-result {
+    display: none;
+    margin-top: 2rem;
+}
+
+.assess-result.show {
+    display: block;
+    animation: fadeIn 0.45s var(--ease);
+}
+
+.result-banner {
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    box-shadow: var(--shadow-md);
+}
+
+.result-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.result-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 1.05rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+}
+
+.result-pill--normal {
+    background: #E6F3EC;
+    color: #1B5E3F;
+    border: 1px solid #B7DEC9;
+}
+
+.result-pill--risk {
+    background: #FDF3E2;
+    color: #9A5B13;
+    border: 1px solid #F0D29B;
+}
+
+.result-pill--high {
+    background: #FCEAE8;
+    color: #A62B23;
+    border: 1px solid #F1BDB8;
+}
+
+.result-score-box {
+    text-align: right;
+}
+
+.result-score-num {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4.5vw, 3rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+}
+
+.result-score-max {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    font-weight: 400;
+    margin-left: 0.25rem;
+}
+
+.result-score-sub {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    margin-top: 0.25rem;
+}
+
+/* 分數尺規 */
+.score-meter {
+    margin: 1.5rem 0;
+}
+
+.score-meter-bar {
+    position: relative;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--line);
+    overflow: hidden;
+}
+
+.score-meter-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.6s var(--ease);
+}
+
+.score-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    margin-top: 0.45rem;
+}
+
+.result-summary-text {
+    background: var(--mist);
+    border-left: 3px solid var(--pine);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    color: var(--color-text);
+    line-height: 1.85;
+}
+
+.result-advice-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+}
+
+.result-advice-list li {
+    position: relative;
+    padding: 0.55rem 0 0.55rem 1.6rem;
+    border-bottom: 1px dashed var(--line);
+    line-height: 1.75;
+    font-size: 0.95rem;
+}
+
+.result-advice-list li:last-child {
+    border-bottom: none;
+}
+
+.result-advice-list li::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    color: var(--pine-2);
+    font-size: 0.82rem;
+}
+
+.concern-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+}
+
+.concern-chip {
+    background: #FCEAE8;
+    color: #8F251E;
+    border: 1px solid #F1BDB8;
+    border-radius: var(--radius-full);
+    padding: 0.25rem 0.8rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.assess-disclaimer {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    background: rgba(168, 132, 78, 0.08);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.1rem;
+    line-height: 1.75;
+    margin-top: 1.5rem;
+}
+
+.assess-disclaimer i {
+    color: var(--brass);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .eat-scale {
+        padding-left: 0;
+        gap: 0.35rem;
+    }
+
+    .eat-opt label {
+        padding: 0.55rem 0.2rem;
+        min-height: 56px;
+    }
+
+    .eat-opt label .score-val {
+        font-size: 1rem;
+    }
+
+    .eat-opt label .score-lbl {
+        font-size: 0.7rem;
+    }
+
+    .mna-options,
+    .mna-q-hint,
+    .bmi-helper,
+    .bmi-mode-switch {
+        margin-left: 0;
+        padding-left: 0;
+    }
+
+    .result-score-box {
+        text-align: left;
+    }
+}
+
+/* ---- Print ---- */
+@media print {
+    .navbar,
+    .assess-progress-bar,
+    .no-print,
+    .footer {
+        display: none !important;
+    }
+
+    .assessment-header {
+        min-height: auto;
+        padding: 1.5rem 0;
+        background: none !important;
+        color: #000 !important;
+    }
+
+    .assessment-header h1,
+    .assessment-header .lead {
+        color: #000 !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+
+    .assess-card,
+    .result-banner {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+}
