@@ -75,39 +75,49 @@
 
   <!-- Articles / 衛教文章 -->
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/articles.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/articles.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- 單篇衛教文章 -->
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/article-1-control-sugar.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-1-control-sugar.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/article-2-eating-out.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-2-eating-out.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/article-3-protein.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-3-protein.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/article-4-breakfast.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-4-breakfast.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/article-5-hidden-calories.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-5-hidden-calories.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/article-6-plateau.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-6-plateau.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-7-iddsi.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-8-ckd-diet.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

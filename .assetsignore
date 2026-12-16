@@ -2,6 +2,12 @@
 # Exclude the RAG worker subproject (deployed separately via workers-rag/wrangler.jsonc)
 RAG_supplement/
 workers-rag/
+.wrangler/
+migrations/
+tests/
+docs/
+worker.mjs
+wrangler.jsonc
 
 # Dependencies
 node_modules/
@@ -10,6 +16,9 @@ node_modules/
 # Large / binary source
 **/*.pdf
 **/*.exe
+**/*.py
+**/*.sql
+**/*.md
 
 # git internals (must exclude - pack files are huge)
 .git/
@@ -24,5 +33,4 @@ node_modules/
 .gitignore.tmp
 **/*.log
 **/*.json
-!wrangler.jsonc
 !package.json

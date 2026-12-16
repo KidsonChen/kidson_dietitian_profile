@@ -1,13 +1,24 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kidson-dietitian-profile",
+  "main": "worker.mjs",
   "compatibility_date": "2026-07-26",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
+  "d1_databases": [
+    {
+      "binding": "ARTICLES_DB",
+      "database_name": "kidsondietitian-article",
+      "database_id": "9ff2df91-ff9d-48ac-9f08-b8b987067f2f",
+      "migrations_dir": "migrations"
+    }
+  ],
   "compatibility_flags": [
     "nodejs_compat"
   ]
