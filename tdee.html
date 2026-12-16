@@ -437,15 +437,15 @@
                 </div>
                 <div class="col-4 col-md-3">
                   <label for="t-age" class="form-label small mb-1">年齡（歲）</label>
-                  <input type="number" class="form-control" id="t-age" min="18" max="99" value="32" required>
+                  <input type="number" class="form-control" id="t-age" min="18" max="99" placeholder="例如 32" required>
                 </div>
                 <div class="col-4 col-md-3">
                   <label for="t-height" class="form-label small mb-1">身高（cm）</label>
-                  <input type="number" class="form-control" id="t-height" min="120" max="220" step="0.5" value="162" required>
+                  <input type="number" class="form-control" id="t-height" min="120" max="220" step="0.5" placeholder="例如 162" required>
                 </div>
                 <div class="col-4 col-md-3">
                   <label for="t-weight" class="form-label small mb-1">體重（kg）</label>
-                  <input type="number" class="form-control" id="t-weight" min="30" max="200" step="0.5" value="58" required>
+                  <input type="number" class="form-control" id="t-weight" min="30" max="200" step="0.5" placeholder="例如 58" required>
                 </div>
               </div>
 
@@ -845,8 +845,7 @@
         renderResult(false);
       });
 
-      // 頁面載入即用預設範例算好一份，讓訪客一進來就能看到超吸睛的餐盤份量，再修改自己的數值即時更新！
-      renderResult(false);
+      // 預設不預先顯示結果，待使用者輸入數值並點擊按鈕後再顯示
     })();
   </script>
 </body>
