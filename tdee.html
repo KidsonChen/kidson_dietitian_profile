@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0JX194EGE5');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣「我的餐盤」TDEE 與六大類份量計算機 | Kidson營養師</title>
+  <meta name="description" content="營養師設計的台灣「我的餐盤」TDEE 熱量與六大類食物份量計算機！採用 Mifflin-St Jeor 公式，直接換算成台灣碗、掌心、拳頭、茶匙份量，支援 211 餐盤、低碳飲食、高蛋白增肌、地中海飲食與銀髮抗肌少蛋白質係數。">
+  <meta name="keywords" content="TDEE計算機,BMR計算,我的餐盤,六大類食物份量,211餐盤,低碳飲食,減脂熱量,增肌蛋白質,食物代換表,Mifflin-St Jeor">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/tdee.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台灣「我的餐盤」TDEE 與六大類份量計算機 | Kidson營養師">
+  <meta property="og:description" content="不只給你冰冷的卡路里！一鍵換算成台灣「碗、掌心、拳頭、茶匙」六大類份量，自由切換 211 餐盤、低碳、增肌與銀髮抗肌少蛋白係數。">
+  <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/assessment.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    /* ---- TDEE 計算機專用微調樣式 ---- */
+    .tdee-section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pine);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .seg-grid {
+      display: grid;
+      gap: 0.55rem;
+    }
+    .seg-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .seg-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .seg-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .seg-opt { position: relative; }
+    .seg-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg-opt label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      padding: 0.72rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #FBFCFA;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .seg-opt label strong {
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .seg-opt label small {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+      margin-top: 0.15rem;
+    }
+    .seg-opt label:hover {
+      border-color: var(--pine-2);
+      background: var(--mist);
+    }
+    .seg-opt input:checked + label {
+      background: var(--pine);
+      border-color: var(--pine);
+      box-shadow: 0 4px 12px rgba(16, 38, 29, 0.14);
+    }
+    .seg-opt input:checked + label strong { color: #fff; }
+    .seg-opt input:checked + label small { color: rgba(255, 255, 255, 0.8); }
+    .seg-opt input:focus-visible + label { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+    /* KPI 頂部總覽 */
+    .tdee-kpi-grid {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .tdee-kpi {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+    }
+    .tdee-kpi--primary {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+    .tdee-kpi-label {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+    .tdee-kpi--primary .tdee-kpi-label { color: var(--brass-light); }
+    .tdee-kpi-val {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .tdee-kpi--primary .tdee-kpi-val { color: #fff; }
+    .tdee-kpi-unit {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 400;
+      margin-left: 0.2rem;
+      opacity: 0.78;
+    }
+    .tdee-kpi-sub {
+      font-size: 0.76rem;
+      color: var(--color-text-muted);
+      margin-top: 0.25rem;
+    }
+    .tdee-kpi--primary .tdee-kpi-sub { color: rgba(255, 255, 255, 0.78); }
+
+    /* 飲食法切換列 */
+    .diet-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .diet-pill {
+      border: 1px solid var(--line);
+      background: var(--mist);
+      color: var(--color-text);
+      border-radius: var(--radius-full);
+      padding: 0.5rem 1.1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .diet-pill:hover {
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+    .diet-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    /* 餐盤視覺 + 三大營養素 */
+    .plate-macro-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .plate-svg-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .plate-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 0.65rem;
+      margin-top: 0.6rem;
+      font-size: 0.74rem;
+      color: var(--color-text-muted);
+    }
+    .plate-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+    }
+    .plate-legend i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .macro-bar {
+      display: flex;
+      height: 12px;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      background: var(--line);
+      margin: 0.75rem 0 1rem;
+    }
+    .macro-bar-c { background: #C8A96E; transition: width 0.4s var(--ease); }
+    .macro-bar-p { background: #D97B59; transition: width 0.4s var(--ease); }
+    .macro-bar-f { background: #5B8C70; transition: width 0.4s var(--ease); }
+
+    .macro-nums {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .macro-chip {
+      background: var(--color-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+    }
+    .macro-chip small {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      color: var(--color-text-muted);
+    }
+    .macro-chip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .macro-chip strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin-top: 0.15rem;
+    }
+
+    /* 六大類台灣量具卡片 */
+    .six-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .six-card {
+      background: var(--six-bg, #fff);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--six-c, var(--pine));
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .six-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+    .six-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .six-title i { color: var(--six-c, var(--pine)); }
+    .six-ex {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--six-c, var(--pine));
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 0.12rem 0.55rem;
+      border-radius: var(--radius-full);
+    }
+    .six-visual {
+      font-family: var(--font-serif-tc);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+      line-height: 1.35;
+    }
+    .six-detail {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* 一日外食範例 */
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .meal-card {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+    }
+    .meal-card strong {
+      display: inline-block;
+      font-size: 0.84rem;
+      color: var(--pine);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+    .meal-card p {
+      font-size: 0.88rem;
+      color: var(--color-text);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .live-pro-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.85rem 1rem;
+      background: #FBFCFA;
+      border: 1px dashed var(--sage);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      font-size: 0.84rem;
+    }
+    .live-pro-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--color-text);
+      border-radius: var(--radius-full);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .live-pro-btn.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+
+    @media (max-width: 991px) {
+      .tdee-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .seg-grid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .seg-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .six-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meal-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .plate-macro-row { grid-template-columns: 1fr; text-align: center; }
+      .six-grid { grid-template-columns: 1fr; }
+      .tdee-kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 導航欄 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Kidson<span style="font-family:var(--font-serif-tc);font-weight:700;font-size:.82em;letter-spacing:.08em;margin-left:.35rem">營養師</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="開啟選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+          <li class="nav-item"><a class="nav-link" href="quiz.html">保健食品推薦</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a>
+            <ul class="dropdown-menu" aria-labelledby="assessmentDropdown">
+              <li><a class="dropdown-item active" href="tdee.html" aria-current="page">TDEE 與我的餐盤份量</a></li>
+              <li><a class="dropdown-item" href="growth.html">生長曲線</a></li>
+              <li><a class="dropdown-item" href="eat10.html">吞嚥困難評估 (EAT-10)</a></li>
+              <li><a class="dropdown-item" href="mna.html">迷你營養評估 (MNA)</a></li>
+              <li><a class="dropdown-item" href="sarcf.html">肌少症風險快篩 (SARC-F)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁面標頭 -->
+  <header class="assessment-header">
+    <div class="container">
+      <span class="hero-badge"><i class="fas fa-utensils"></i> Mifflin-St Jeor × 台灣食物代換表</span>
+      <h1>台灣「我的餐盤」TDEE 與六大類份量計算機</h1>
+      <p class="lead">一般 TDEE 計算機只給你冰冷的「1,600 大卡」；營養師版本直接換算成台灣<strong>「碗、掌心、拳頭、杯、茶匙」</strong>六大類份量，並可自由切換 <strong>211 餐盤、低碳飲食、高蛋白增肌、地中海飲食</strong> 與不同族群蛋白質係數。</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+          <!-- ========== 輸入表單卡片 ========== -->
+          <div class="assess-card">
+            <div class="assess-stage-head">
+              <h2>輸入基本身體數值與目標</h2>
+              <span class="assess-stage-badge">Mifflin-St Jeor 公式</span>
+            </div>
+
+            <form id="tdee-form" novalidate>
+              <!-- 1. 基本資料 -->
+              <div class="tdee-section-label"><i class="fas fa-user"></i>一、基本資料</div>
+              <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                  <label class="form-label small mb-1">生理性別</label>
+                  <div class="seg-grid seg-grid--2">
+                    <div class="seg-opt">
+                      <input type="radio" name="sex" id="t-female" value="female" checked>
+                      <label for="t-female" class="text-center"><strong>女性</strong></label>
+                    </div>
+                    <div class="seg-opt">
+                      <input type="radio" name="sex" id="t-male" value="male">
+                      <label for="t-male" class="text-center"><strong>男性</strong></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-4 col-md-3">
+                  <label for="t-age" class="form-label small mb-1">年齡（歲）</label>
+                  <input type="number" class="form-control" id="t-age" min="18" max="99" value="32" required>
+                </div>
+                <div class="col-4 col-md-3">
+                  <label for="t-height" class="form-label small mb-1">身高（cm）</label>
+                  <input type="number" class="form-control" id="t-height" min="120" max="220" step="0.5" value="162" required>
+                </div>
+                <div class="col-4 col-md-3">
+                  <label for="t-weight" class="form-label small mb-1">體重（kg）</label>
+                  <input type="number" class="form-control" id="t-weight" min="30" max="200" step="0.5" value="58" required>
+                </div>
+              </div>
+
+              <!-- 2. 日常活動量 -->
+              <div class="tdee-section-label"><i class="fas fa-person-running"></i>二、日常活動量（決定 TDEE 係數）</div>
+              <div class="seg-grid seg-grid--5 mb-4" id="activity-grid"></div>
+
+              <!-- 3. 體重目標 -->
+              <div class="tdee-section-label"><i class="fas fa-bullseye"></i>三、體重與體態目標</div>
+              <div class="seg-grid seg-grid--4 mb-4" id="goal-grid"></div>
+
+              <!-- 4. 蛋白質需求係數 -->
+              <div class="tdee-section-label"><i class="fas fa-dumbbell"></i>四、蛋白質需求係數（依族群與目標切換）</div>
+              <div class="seg-grid seg-grid--5 mb-4" id="protein-grid"></div>
+
+              <div class="d-flex flex-wrap gap-2 pt-3 border-top no-print">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="fas fa-calculator me-2"></i>換算我的六大類餐盤份量
+                </button>
+              </div>
+              <p id="tdee-error" class="text-danger mt-2 mb-0 small" style="display:none;"></p>
+            </form>
+          </div>
+
+          <!-- ========== 計算結果與互動飲食法切換 ========== -->
+          <section id="tdee-result" class="assess-result" aria-live="polite">
+            <div class="result-banner">
+              <!-- KPI 總覽 -->
+              <div class="tdee-kpi-grid">
+                <div class="tdee-kpi tdee-kpi--primary">
+                  <div class="tdee-kpi-label">每日建議攝取熱量</div>
+                  <div class="tdee-kpi-val"><span id="r-target-kcal">0</span><span class="tdee-kpi-unit">大卡</span></div>
+                  <div class="tdee-kpi-sub" id="r-goal-note"></div>
+                </div>
+                <div class="tdee-kpi">
+                  <div class="tdee-kpi-label">每日總消耗（TDEE）</div>
+                  <div class="tdee-kpi-val"><span id="r-tdee">0</span><span class="tdee-kpi-unit">大卡</span></div>
+                  <div class="tdee-kpi-sub">維持目前體重之熱量</div>
+                </div>
+                <div class="tdee-kpi">
+                  <div class="tdee-kpi-label">基礎代謝率（BMR）</div>
+                  <div class="tdee-kpi-val"><span id="r-bmr">0</span><span class="tdee-kpi-unit">大卡</span></div>
+                  <div class="tdee-kpi-sub">Mifflin-St Jeor 估算</div>
+                </div>
+                <div class="tdee-kpi">
+                  <div class="tdee-kpi-label">每日建議飲水量</div>
+                  <div class="tdee-kpi-val"><span id="r-water">0</span><span class="tdee-kpi-unit">ml</span></div>
+                  <div class="tdee-kpi-sub">體重 × 30–35 ml</div>
+                </div>
+              </div>
+
+              <!-- 臨床提醒（低於安全下限或調整體重） -->
+              <div id="r-clinical-alert" class="assess-guide mb-3" style="display:none;"></div>
+
+              <!-- 自由切換飲食法 -->
+              <div class="mb-2">
+                <div class="tdee-section-label mb-2"><i class="fas fa-sliders"></i>自由切換飲食法（份量即時重新計算）</div>
+                <div class="diet-switcher" id="diet-switcher" role="tablist"></div>
+              </div>
+
+              <!-- 即時切換蛋白質係數 -->
+              <div class="live-pro-bar no-print" id="live-pro-bar">
+                <strong style="color:var(--ink);"><i class="fas fa-bolt me-1" style="color:var(--brass);"></i>蛋白質係數快切：</strong>
+              </div>
+
+              <!-- 視覺化餐盤圖 ＋ 三大營養素 -->
+              <div class="plate-macro-row">
+                <div class="plate-svg-wrap">
+                  <svg id="plate-svg" width="156" height="156" viewBox="0 0 160 160" role="img" aria-label="餐盤比例視覺圖"></svg>
+                  <div class="plate-legend" id="plate-legend"></div>
+                </div>
+                <div>
+                  <h3 class="h5 fw-bold mb-1" id="r-plan-name" style="font-family:var(--font-serif-tc);color:var(--ink);"></h3>
+                  <p class="small text-muted mb-2" id="r-plan-tagline"></p>
+                  <div class="macro-bar" aria-hidden="true">
+                    <div class="macro-bar-c" id="bar-c"></div>
+                    <div class="macro-bar-p" id="bar-p"></div>
+                    <div class="macro-bar-f" id="bar-f"></div>
+                  </div>
+                  <div class="macro-nums">
+                    <div class="macro-chip">
+                      <small><span class="dot" style="background:#C8A96E;"></span>碳水化合物</small>
+                      <strong id="m-carb">0g</strong>
+                    </div>
+                    <div class="macro-chip">
+                      <small><span class="dot" style="background:#D97B59;"></span>蛋白質（<span id="m-pro-tag"></span>）</small>
+                      <strong id="m-pro">0g</strong>
+                    </div>
+                    <div class="macro-chip">
+                      <small><span class="dot" style="background:#5B8C70;"></span>油脂</small>
+                      <strong id="m-fat">0g</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 六大類台灣量具份量卡片 -->
+              <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+                <h3 class="h5 fw-bold m-0" style="font-family:var(--font-serif-tc);color:var(--ink);">
+                  <i class="fas fa-bowl-food me-2" style="color:var(--pine-2);"></i>每日六大類食物份量（台灣日常量具版）
+                </h3>
+                <span class="small text-muted" id="r-actual-kcal-note"></span>
+              </div>
+              <div class="six-grid" id="six-grid"></div>
+
+              <!-- 一日台灣外食搭配範例 -->
+              <h3 class="h6 fw-bold mt-4 mb-1" style="color:var(--ink);">
+                <i class="fas fa-store me-2" style="color:var(--pine-2);"></i>一日台灣三餐／外食搭配參考
+              </h3>
+              <p class="small text-muted mb-2">依您目前的份量與所選飲食法自動分配，實際可依作息與聚餐彈性調動：</p>
+              <div class="meal-grid" id="meal-grid"></div>
+
+              <!-- 營養師實戰提醒 -->
+              <h3 class="h6 fw-bold mt-4 mb-2" style="color:var(--ink);">
+                <i class="fas fa-user-doctor me-2" style="color:var(--pine-2);"></i>營養師執行重點
+              </h3>
+              <ul class="result-advice-list" id="r-plan-tips"></ul>
+
+              <div class="assess-disclaimer">
+                <i class="fas fa-info-circle me-1"></i>
+                <strong>專業說明：</strong>本計算機依據 Mifflin-St Jeor 公式與衛福部國健署「食物代換表」換算，適合一般健康成人之減脂、增肌與外食體重管理參考。若您為孕哺乳婦、未滿 18 歲青少兒（請改用<a href="growth.html">孩童生長曲線</a>）、或患有慢性腎臟病（未洗腎）、肝硬化、正服用降血糖藥物者，請預約營養師依抽血數據個別化調整。
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 no-print">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約一對一客製菜單</a>
+                <a href="article-2-eating-out.html" class="btn btn-outline-primary"><i class="fas fa-book-open me-2"></i>看外食減重攻略文章</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <p class="footer-brand">Kidson 營養師</p>
+          <p>國家認證營養師 · 糖尿病衛教師。提供線上個人化飲食規劃、體重管理與慢性病營養諮詢。</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="services_info.html">服務</a></li>
+            <li><a href="articles.html">衛教文章</a></li>
+            <li><a href="tdee.html">TDEE 與我的餐盤</a></li>
+            <li><a href="growth.html">生長曲線</a></li>
+            <li><a href="eat10.html">吞嚥困難評估</a></li>
+            <li><a href="mna.html">迷你營養評估</a></li>
+            <li><a href="sarcf.html">肌少症風險快篩</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled">
+            <li><a href="contact.html">預約諮詢</a></li>
+            <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+            <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" height="36" loading="lazy"></a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5>Follow</h5>
+          <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x"></i></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p>© 2026 Kidson營養師. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/tdee.js"></script>
+  <script>
+    (function () {
+      const { ACTIVITY_LEVELS, GOALS, PROTEIN_MODES, DIET_PLANS, DIET_PLAN_ORDER, calculate, formatSixGroups } = window.TDEEApp;
+      let currentDiet = 'myplate';
+      let hasCalculated = false;
+
+      // 渲染表單選項
+      document.getElementById('activity-grid').innerHTML = ACTIVITY_LEVELS.map((a, idx) => `
+        <div class="seg-opt">
+          <input type="radio" name="activity" id="act_${idx}" value="${a.mult}" ${idx === 1 ? 'checked' : ''}>
+          <label for="act_${idx}">
+            <strong>${a.label}（×${a.mult}）</strong>
+            <small>${a.desc}</small>
+          </label>
+        </div>
+      `).join('');
+
+      document.getElementById('goal-grid').innerHTML = Object.values(GOALS).map((g, idx) => `
+        <div class="seg-opt">
+          <input type="radio" name="goal" id="goal_${g.id}" value="${g.id}" ${idx === 0 ? 'checked' : ''}>
+          <label for="goal_${g.id}">
+            <strong>${g.label}</strong>
+            <small>${g.sub}</small>
+          </label>
+        </div>
+      `).join('');
+
+      document.getElementById('protein-grid').innerHTML = Object.values(PROTEIN_MODES).map((p) => `
+        <div class="seg-opt">
+          <input type="radio" name="protein" id="pro_${p.id}" value="${p.id}" ${p.id === 'cut' ? 'checked' : ''}>
+          <label for="pro_${p.id}">
+            <strong>${p.label}</strong>
+            <small>${p.range} · ${p.desc}</small>
+          </label>
+        </div>
+      `).join('');
+
+      // 渲染飲食法切換器（依指定順序，避免 '211' 數字鍵被自動提前）
+      const dietSwitcher = document.getElementById('diet-switcher');
+      dietSwitcher.innerHTML = DIET_PLAN_ORDER.map(id => {
+        const d = DIET_PLANS[id];
+        return `<button type="button" class="diet-pill ${d.id === currentDiet ? 'active' : ''}" data-diet="${d.id}">${d.name}</button>`;
+      }).join('');
+
+      // 渲染結果區蛋白質快速切換列
+      const liveProBar = document.getElementById('live-pro-bar');
+      Object.values(PROTEIN_MODES).forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'live-pro-btn';
+        btn.dataset.pro = p.id;
+        btn.textContent = `${p.label} (${p.range})`;
+        liveProBar.appendChild(btn);
+      });
+
+      // 切換體重目標時智慧同步預設蛋白係數
+      document.getElementById('goal-grid').addEventListener('change', (e) => {
+        if (e.target.name === 'goal') {
+          const g = GOALS[e.target.value];
+          if (g && g.defaultPro) {
+            const radio = document.getElementById(`pro_${g.defaultPro}`);
+            if (radio) radio.checked = true;
+          }
+          if (hasCalculated) renderResult(false);
+        }
+      });
+
+      // 繪製 SVG 餐盤圖
+      function renderPlateSVG(slices) {
+        const svg = document.getElementById('plate-svg');
+        const cx = 80, cy = 80, r = 64;
+        let startAngle = -90;
+        const paths = slices.map(s => {
+          const angle = (s.pct / 100) * 360;
+          const endAngle = startAngle + angle;
+          const rad1 = (Math.PI / 180) * startAngle;
+          const rad2 = (Math.PI / 180) * endAngle;
+          const x1 = cx + r * Math.cos(rad1);
+          const y1 = cy + r * Math.sin(rad1);
+          const x2 = cx + r * Math.cos(rad2);
+          const y2 = cy + r * Math.sin(rad2);
+          const largeArc = angle > 180 ? 1 : 0;
+          startAngle = endAngle;
+          return `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${s.color}" stroke="#FFFFFF" stroke-width="2.5"></path>`;
+        }).join('');
+
+        svg.innerHTML = `
+          <circle cx="${cx}" cy="${cy}" r="74" fill="#FFFFFF" stroke="#DCE3DB" stroke-width="2"></circle>
+          ${paths}
+          <circle cx="${cx}" cy="${cy}" r="22" fill="#FFFFFF" opacity="0.92"></circle>
+          <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#10261D">餐盤</text>
+        `;
+
+        document.getElementById('plate-legend').innerHTML = slices.map(s =>
+          `<span><i style="background:${s.color}"></i>${s.label} ${s.pct}%</span>`
+        ).join('');
+      }
+
+      function readInputs() {
+        const sex = document.querySelector('input[name="sex"]:checked').value;
+        const age = parseFloat(document.getElementById('t-age').value);
+        const height = parseFloat(document.getElementById('t-height').value);
+        const weight = parseFloat(document.getElementById('t-weight').value);
+        const activityMult = parseFloat(document.querySelector('input[name="activity"]:checked').value);
+        const goalId = document.querySelector('input[name="goal"]:checked').value;
+        const proteinId = document.querySelector('input[name="protein"]:checked').value;
+        return { sex, age, height, weight, activityMult, goalId, proteinId, dietId: currentDiet };
+      }
+
+      function renderResult(shouldScroll) {
+        const inp = readInputs();
+        const errEl = document.getElementById('tdee-error');
+
+        if (isNaN(inp.age) || inp.age < 18 || inp.age > 99 ||
+            isNaN(inp.height) || inp.height < 120 || inp.height > 220 ||
+            isNaN(inp.weight) || inp.weight < 30 || inp.weight > 200) {
+          errEl.textContent = '請輸入正確的成人數值（年齡 18–99 歲、身高 120–220 cm、體重 30–200 kg）。';
+          errEl.style.display = 'block';
+          return;
+        }
+        errEl.style.display = 'none';
+
+        const res = calculate(inp);
+        hasCalculated = true;
+
+        // KPI
+        document.getElementById('r-target-kcal').textContent = res.targetKcal.toLocaleString();
+        document.getElementById('r-goal-note').textContent = `${res.goal.label}（BMI ${res.bmi.toFixed(1)}）`;
+        document.getElementById('r-tdee').textContent = res.tdee.toLocaleString();
+        document.getElementById('r-bmr').textContent = res.bmr.toLocaleString();
+        document.getElementById('r-water').textContent = `${res.water.min}–${res.water.max}`;
+
+        // 臨床提醒
+        const alerts = [];
+        if (res.floorWarning) {
+          alerts.push(`<strong>安全熱量保護：</strong>原始減脂赤字（${res.rawTarget} 大卡）低於基礎代謝或安全下限（${res.minSafe} 大卡），已自動調整為 <strong>${res.targetKcal} 大卡</strong>，建議改採「溫和減脂」或增加日常活動量，避免代謝下降與掉肌肉。`);
+        }
+        if (res.useAdjustedWeight) {
+          alerts.push(`<strong>臨床蛋白質校正：</strong>您的 BMI 為 ${res.bmi.toFixed(1)}（≥ 27），營養師計算蛋白質時已自動改用「調整體重（${res.refWeight.toFixed(1)} kg）」估算，比直接用實際體重更精準且不造成腎臟額外負擔。`);
+        }
+        const alertEl = document.getElementById('r-clinical-alert');
+        if (alerts.length > 0) {
+          alertEl.innerHTML = alerts.join('<br>');
+          alertEl.style.display = 'block';
+        } else {
+          alertEl.style.display = 'none';
+        }
+
+        // 同步按鈕 active 狀態
+        dietSwitcher.querySelectorAll('.diet-pill').forEach(b => b.classList.toggle('active', b.dataset.diet === currentDiet));
+        liveProBar.querySelectorAll('.live-pro-btn').forEach(b => b.classList.toggle('active', b.dataset.pro === inp.proteinId));
+
+        // 餐盤與三大營養素
+        renderPlateSVG(res.plan.plateSlices);
+        document.getElementById('r-plan-name').textContent = res.plan.name;
+        document.getElementById('r-plan-tagline').textContent = res.plan.tagline;
+        document.getElementById('bar-c').style.width = `${res.macros.pctC}%`;
+        document.getElementById('bar-p').style.width = `${res.macros.pctP}%`;
+        document.getElementById('bar-f').style.width = `${res.macros.pctF}%`;
+
+        document.getElementById('m-carb').textContent = `${res.macros.c} g（${res.macros.pctC}%）`;
+        document.getElementById('m-pro').textContent = `${res.macros.p} g（${res.macros.pctP}%）`;
+        document.getElementById('m-pro-tag').textContent = res.proMode.range;
+        document.getElementById('m-fat').textContent = `${res.macros.f} g（${res.macros.pctF}%）`;
+        document.getElementById('r-actual-kcal-note').textContent = `六大類合計約 ${res.macros.kcal.toLocaleString()} 大卡`;
+
+        // 六大類卡片
+        const six = formatSixGroups(res.portions);
+        document.getElementById('six-grid').innerHTML = six.map(g => `
+          <div class="six-card" style="--six-c:${g.color};--six-bg:${g.bg};">
+            <div class="six-head">
+              <span class="six-title"><i class="fas ${g.icon}"></i>${g.name}</span>
+              <span class="six-ex">${g.exchanges}</span>
+            </div>
+            <div class="six-visual">${g.visual}</div>
+            <p class="six-detail">${g.detail}</p>
+          </div>
+        `).join('');
+
+        // 一日三餐外食範例
+        const meals = res.plan.sampleMeals(res.portions);
+        document.getElementById('meal-grid').innerHTML = meals.map(m => `
+          <div class="meal-card">
+            <strong>${m.meal}</strong>
+            <p>${m.text}</p>
+          </div>
+        `).join('');
+
+        // 執行重點
+        document.getElementById('r-plan-tips').innerHTML = res.plan.tips.map(t => `<li>${t}</li>`).join('');
+
+        const resultEl = document.getElementById('tdee-result');
+        resultEl.classList.add('show');
+        if (shouldScroll) {
+          resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      document.getElementById('tdee-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderResult(true);
+      });
+
+      // 結果區自由切換飲食法
+      dietSwitcher.addEventListener('click', (e) => {
+        const btn = e.target.closest('.diet-pill');
+        if (!btn) return;
+        currentDiet = btn.dataset.diet;
+        renderResult(false);
+      });
+
+      // 結果區即時快切蛋白質係數
+      liveProBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.live-pro-btn');
+        if (!btn) return;
+        const radio = document.getElementById(`pro_${btn.dataset.pro}`);
+        if (radio) radio.checked = true;
+        renderResult(false);
+      });
+
+      // 頁面載入即用預設範例算好一份，讓訪客一進來就能看到超吸睛的餐盤份量，再修改自己的數值即時更新！
+      renderResult(false);
+    })();
+  </script>
+</body>
+</html>
