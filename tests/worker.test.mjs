@@ -71,6 +71,8 @@ test("renders the article index from published D1 records", async () => {
   assert.match(html, /共 2 篇文章/);
   assert.match(html, /Test &lt;Article&gt;/);
   assert.match(html, /href="\/article-2-eating-out\.html"/);
+  assert.match(html, /營養評估/);
+  assert.match(html, /href="\/eat10\.html"/);
   assert.match(html, /https:\/\/blog\.example\/articles\.html/);
 });
 
@@ -85,6 +87,8 @@ test("renders article HTML, safe metadata, and the canonical legacy URL", async 
   assert.match(html, /<title>Test &lt;Article&gt;｜Kidson營養師<\/title>/);
   assert.match(html, /<p>Trusted article body<\/p>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/blog\.example\/article-1-control-sugar\.html">/);
+  assert.match(html, /營養評估/);
+  assert.match(html, /href="\/mna\.html"/);
   assert.doesNotMatch(html, /<script>alert/);
 });
 
