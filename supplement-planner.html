@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0JX194EGE5');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>保健品防護與規劃員（藥食交互作用・TFDA 上限・不打架時間表） | Kidson營養師</title>
+  <meta name="description" content="手邊超過 3 瓶保健品或正在吃慢性病藥（Warfarin、Statin、甲狀腺藥、PPI胃藥）？一鍵檢查紅燈禁忌、台灣 TFDA 每日限量重疊，立即產出好截圖的早／中／晚／睡前不打架吃法時間表。">
+  <meta name="keywords" content="保健品交互作用,保健食品怎麼吃,吃法時間表,Warfarin禁忌,Statin紅麴,甲狀腺藥鈣鐵,TFDA上限,營養師保健品規劃">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/supplement-planner.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="保健品防護與規劃員 | Kidson營養師">
+  <meta property="og:description" content="輸入慢性病處方藥與保健品，自動檢查紅燈禁忌、台灣 TFDA 上限重疊，產出好截圖的「早／中／晚／睡前不打架吃法時間表」。">
+  <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/assessment.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    /* ---- 保健品防護與規劃員專用樣式 ---- */
+    .sp-step-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .sp-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      background: var(--pine);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      margin-right: 0.5rem;
+    }
+    .sp-count-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pine);
+      background: var(--mist-2);
+      border-radius: var(--radius-full);
+      padding: 0.2rem 0.75rem;
+    }
+
+    .sp-check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+    .sp-check-grid--4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .sp-item { position: relative; }
+    .sp-item input { position: absolute; opacity: 0; pointer-events: none; }
+    .sp-item label {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #FBFCFA;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+    .sp-item label:hover {
+      border-color: var(--pine-2);
+      background: var(--mist);
+    }
+    .sp-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .sp-item-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .sp-item-cat {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+      background: var(--mist-2);
+      border-radius: var(--radius-full);
+      padding: 0.08rem 0.48rem;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .sp-item-sub {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+      margin-top: 0.25rem;
+    }
+    .sp-item input:checked + label {
+      background: var(--pine);
+      border-color: var(--pine);
+      box-shadow: 0 4px 12px rgba(16, 38, 29, 0.14);
+    }
+    .sp-item input:checked + label .sp-item-name { color: #fff; }
+    .sp-item input:checked + label .sp-item-sub { color: rgba(255, 255, 255, 0.82); }
+    .sp-item input:checked + label .sp-item-cat { background: rgba(255, 255, 255, 0.2); color: #fff; }
+    .sp-item input:focus-visible + label { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+    /* 用藥選中改以沉穩警示紅棕區分 */
+    .sp-item--med input:checked + label {
+      background: #7A2E26;
+      border-color: #7A2E26;
+    }
+
+    /* 分類篩選小鈕 */
+    .sp-cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .sp-cat-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--color-text-muted);
+      border-radius: var(--radius-full);
+      padding: 0.28rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sp-cat-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    /* 警示區塊 */
+    .alert-stack { display: grid; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .alert-box {
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--line);
+    }
+    .alert-box--red {
+      background: #FFF4F3;
+      border-color: #F0B8B3;
+      border-left: 5px solid #C0392B;
+    }
+    .alert-box--yellow {
+      background: #FFFBF0;
+      border-color: #F0D29B;
+      border-left: 5px solid #D48806;
+    }
+    .alert-box--green {
+      background: #F1FAF4;
+      border-color: #B7DEC9;
+      border-left: 5px solid #1E824C;
+    }
+    .alert-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .alert-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.14rem 0.6rem;
+      border-radius: var(--radius-full);
+      color: #fff;
+    }
+    .alert-box--red .alert-tag { background: #C0392B; }
+    .alert-box--yellow .alert-tag { background: #C77D0A; }
+    .alert-box--green .alert-tag { background: #1E824C; }
+    .alert-title { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
+    .alert-pair { font-size: 0.82rem; font-weight: 600; color: var(--color-text-muted); margin-bottom: 0.25rem; }
+    .alert-desc { font-size: 0.88rem; color: var(--color-text); line-height: 1.7; margin: 0; }
+
+    /* TFDA 上限檢查條 */
+    .tfda-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .tfda-card {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+    }
+    .tfda-card--over { background: #FFF4F3; border-color: #F0B8B3; }
+    .tfda-card--near { background: #FFFBF0; border-color: #F0D29B; }
+    .tfda-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .tfda-name { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .tfda-val { font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; }
+    .tfda-bar {
+      height: 7px;
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+    .tfda-fill { height: 100%; border-radius: var(--radius-full); }
+    .tfda-meta { font-size: 0.76rem; color: var(--color-text-muted); line-height: 1.5; }
+
+    /* 📱 截圖專用「不打架時間表」卡片 */
+    .timetable-capture {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin: 1.5rem 0;
+      box-shadow: var(--shadow-md);
+    }
+    .tt-header {
+      background: var(--pine);
+      color: #fff;
+      padding: 1.15rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tt-header h3 {
+      font-family: var(--font-serif-tc);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+    }
+    .tt-brand {
+      font-size: 0.78rem;
+      color: var(--brass-light);
+      letter-spacing: 0.06em;
+    }
+    .tt-body { padding: 1.15rem 1.4rem; }
+    .tt-slot {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 0.85rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px dashed var(--line);
+      align-items: start;
+    }
+    .tt-slot:last-child { border-bottom: none; padding-bottom: 0.2rem; }
+    .tt-time-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .tt-time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .tt-time-badge i { color: var(--brass); width: 1rem; text-align: center; }
+    .tt-time-sub { font-size: 0.74rem; color: var(--color-text-muted); margin-top: 0.15rem; }
+    .tt-items { display: grid; gap: 0.45rem; }
+    .tt-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+      background: var(--mist);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.75rem;
+      font-size: 0.86rem;
+    }
+    .tt-pill-row--med {
+      background: #FDF2F0;
+      border-left: 3px solid #A63329;
+    }
+    .tt-pill-row--sup {
+      background: #F3F7F4;
+      border-left: 3px solid var(--pine);
+    }
+    .tt-kind {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.08rem 0.45rem;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+    .tt-pill-row--med .tt-kind { background: #A63329; color: #fff; }
+    .tt-pill-row--sup .tt-kind { background: var(--pine); color: #fff; }
+    .tt-pill-name { font-weight: 700; color: var(--ink); }
+    .tt-pill-note { font-size: 0.78rem; color: var(--color-text-muted); }
+
+    .tt-blocked {
+      background: #FFF4F3;
+      border-top: 1px solid #F0B8B3;
+      padding: 0.9rem 1.4rem;
+      font-size: 0.86rem;
+      color: #8F251E;
+    }
+    .tt-footer {
+      background: var(--mist);
+      border-top: 1px solid var(--line);
+      padding: 0.65rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* 聰明補缺推薦 */
+    .smart-rec-card {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--brass);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 0.65rem;
+    }
+
+    @media (max-width: 991px) {
+      .sp-check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sp-check-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tfda-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .sp-check-grid,
+      .sp-check-grid--4 { grid-template-columns: 1fr; }
+      .tt-slot { grid-template-columns: 1fr; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 導航欄 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Kidson<span style="font-family:var(--font-serif-tc);font-weight:700;font-size:.82em;letter-spacing:.08em;margin-left:.35rem">營養師</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="開啟選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="supplementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">保健食品</a>
+            <ul class="dropdown-menu" aria-labelledby="supplementDropdown">
+              <li><a class="dropdown-item" href="quiz.html">保健食品推薦</a></li>
+              <li><a class="dropdown-item active" href="supplement-planner.html" aria-current="page">保健品防護與規劃員</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a>
+            <ul class="dropdown-menu" aria-labelledby="assessmentDropdown">
+              <li><a class="dropdown-item" href="tdee.html">TDEE 與我的餐盤份量</a></li>
+              <li><a class="dropdown-item" href="growth.html">生長曲線</a></li>
+              <li><a class="dropdown-item" href="eat10.html">吞嚥困難評估 (EAT-10)</a></li>
+              <li><a class="dropdown-item" href="mna.html">迷你營養評估 (MNA)</a></li>
+              <li><a class="dropdown-item" href="sarcf.html">肌少症風險快篩 (SARC-F)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁面標頭 -->
+  <header class="assessment-header">
+    <div class="container">
+      <span class="hero-badge"><i class="fas fa-shield-halved"></i> 藥食交互作用 × 台灣 TFDA 上限檢查</span>
+      <h1>保健品防護與規劃員</h1>
+      <p class="lead">買了一堆保健品，卻不確定能不能同吃，或怕跟慢性病處方藥起衝突？<br>勾選您正在吃的藥物與保健品，一鍵產出<strong>紅燈禁忌、TFDA 上限重疊檢查</strong>與好截圖的<strong>「早／中／晚／睡前不打架吃法時間表」</strong>。</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+          <!-- ========== 輸入區塊 ========== -->
+          <div class="assess-card">
+            <div class="assess-stage-head">
+              <h2>勾選用藥與保健食品</h2>
+              <button type="button" id="load-demo-btn" class="btn btn-sm btn-ghost no-print">
+                <i class="fas fa-wand-magic-sparkles me-1"></i>帶入長輩常見範例試看
+              </button>
+            </div>
+
+            <form id="sp-form" novalidate>
+              <!-- 步驟一：慢性病處方藥 -->
+              <div class="mb-4">
+                <div class="sp-step-title">
+                  <span><span class="sp-step-num">1</span>目前有在吃的慢性病處方藥（沒吃藥可跳過）</span>
+                  <span class="sp-count-badge" id="med-count">已選 0 項</span>
+                </div>
+                <div class="sp-check-grid" id="med-grid"></div>
+              </div>
+
+              <!-- 步驟二：特殊狀態 -->
+              <div class="mb-4">
+                <div class="sp-step-title">
+                  <span><span class="sp-step-num">2</span>特殊生理狀態（選填）</span>
+                </div>
+                <div class="sp-check-grid sp-check-grid--4" id="cond-grid"></div>
+              </div>
+
+              <!-- 步驟三：Kidson 嚴選保健品（Dr. Nutri 芯漾生醫） -->
+              <div class="mb-4">
+                <div class="sp-step-title">
+                  <span><span class="sp-step-num">3</span>勾選正在吃或想搭配的保健品（Kidson 嚴選系列）</span>
+                  <span class="sp-count-badge" id="sup-count">已選 0 瓶</span>
+                </div>
+                <div class="sp-cat-bar" id="sup-cat-bar"></div>
+                <div class="sp-check-grid" id="kidson-sup-grid"></div>
+              </div>
+
+              <!-- 步驟四：家中他牌疊吃 -->
+              <div class="mb-4">
+                <div class="sp-step-title">
+                  <span><span class="sp-step-num" style="background:var(--brass);">+</span>家裡手邊還有其他品牌的常見保健品？（一起檢查是否疊吃超標）</span>
+                </div>
+                <div class="sp-check-grid" id="other-sup-grid"></div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 pt-3 border-top no-print">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="fas fa-shield-heart me-2"></i>產生安全檢查與不打架時間表
+                </button>
+                <button type="button" id="sp-reset" class="btn btn-ghost">
+                  <i class="fas fa-rotate-left me-1"></i>全部清除
+                </button>
+              </div>
+              <p id="sp-error" class="text-danger mt-2 mb-0 small" style="display:none;"></p>
+            </form>
+          </div>
+
+          <!-- ========== 檢查結果與截圖時間表 ========== -->
+          <section id="sp-result" class="assess-result" aria-live="polite">
+            <div class="result-banner">
+              <!-- A. 紅燈禁忌 & 黃燈注意 -->
+              <h3 class="h5 fw-bold mb-3" style="font-family:var(--font-serif-tc);color:var(--ink);">
+                <i class="fas fa-traffic-light me-2" style="color:var(--pine-2);"></i>一、藥食交互作用與禁忌防護檢查
+              </h3>
+              <div class="alert-stack" id="alerts-wrap"></div>
+
+              <!-- B. 台灣 TFDA / DRIs 上限重疊 -->
+              <div id="tfda-section" style="display:none;">
+                <h3 class="h5 fw-bold mb-1" style="font-family:var(--font-serif-tc);color:var(--ink);">
+                  <i class="fas fa-scale-balanced me-2" style="color:var(--pine-2);"></i>二、台灣 TFDA 法定限量 &amp; DRIs 上限重疊檢查
+                </h3>
+                <p class="small text-muted mb-3">自動加總所選品項之關鍵成分（單份估算值），對比台灣 TFDA 食品上限與國健署 DRIs 上限（UL）：</p>
+                <div class="tfda-grid" id="tfda-grid"></div>
+              </div>
+
+              <!-- C. 好截圖的「早／中／晚／睡前不打架吃法時間表」 -->
+              <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mt-2 mb-1">
+                <h3 class="h5 fw-bold m-0" style="font-family:var(--font-serif-tc);color:var(--ink);">
+                  <i class="fas fa-calendar-day me-2" style="color:var(--pine-2);"></i>三、專屬「早／中／晚／睡前」不打架吃法時間表
+                </h3>
+                <span class="small text-muted no-print"><i class="fas fa-camera me-1"></i>下方整張卡片專為手機截圖保存設計</span>
+              </div>
+
+              <div class="timetable-capture" id="timetable-card">
+                <div class="tt-header">
+                  <h3>每日用藥與保健品不打架時間表</h3>
+                  <span class="tt-brand">Kidson 營養師 · 保健品防護規劃</span>
+                </div>
+                <div class="tt-body" id="tt-body"></div>
+                <div class="tt-blocked" id="tt-blocked" style="display:none;"></div>
+                <div class="tt-footer">
+                  <span>＊處方藥時間請一律以主治醫師／藥袋醫囑為優先</span>
+                  <span id="tt-date"></span>
+                </div>
+              </div>
+
+              <!-- D. 針對用藥族群的聰明補缺提醒 -->
+              <div id="smart-rec-section" style="display:none;" class="mt-4">
+                <h3 class="h6 fw-bold mb-2" style="color:var(--ink);">
+                  <i class="fas fa-lightbulb me-2" style="color:var(--brass);"></i>營養師針對您用藥族群的「精準補缺」提醒
+                </h3>
+                <div id="smart-rec-list"></div>
+              </div>
+
+              <div class="assess-disclaimer">
+                <i class="fas fa-info-circle me-1"></i>
+                <strong>臨床聲明：</strong>本工具依據台灣 TFDA 食品原料限量公告、國健署第八版 DRIs 與臨床藥食交互作用指引建置，各品項含量以標準單份估算，實際請以產品瓶身標示為準。本結果僅供衛教與安全檢核參考，<strong>不可自行停用或更改醫師處方藥</strong>；若出現紅燈警示，請攜帶時間表與藥袋諮詢醫師、藥師或預約營養師一對一評估。
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 no-print">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約 1:1 保健品健檢諮詢</a>
+                <a href="https://drnutrii.1shop.tw/HUG" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary"><i class="fas fa-bag-shopping me-2"></i>查看 Kidson 嚴選保健品</a>
+                <a href="quiz.html" class="btn btn-outline-primary"><i class="fas fa-clipboard-list me-2"></i>做 7 題保健食品推薦檢測</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <p class="footer-brand">Kidson 營養師</p>
+          <p>國家認證營養師 · 糖尿病衛教師。提供線上個人化飲食規劃、體重管理與慢性病營養諮詢。</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="services_info.html">服務</a></li>
+            <li><a href="quiz.html">保健食品推薦</a></li>
+            <li><a href="supplement-planner.html">保健品防護規劃員</a></li>
+            <li><a href="tdee.html">TDEE 與我的餐盤</a></li>
+            <li><a href="articles.html">衛教文章</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled">
+            <li><a href="contact.html">預約諮詢</a></li>
+            <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+            <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" height="36" loading="lazy"></a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5>Follow</h5>
+          <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x"></i></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p>© 2026 Kidson營養師. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/supplement-planner.js"></script>
+  <script>
+    (function () {
+      const { MEDICATIONS, CONDITIONS, SUPPLEMENTS, SHOP_URL, analyze } = window.SupplementPlanner;
+
+      // 1. 渲染處方藥
+      document.getElementById('med-grid').innerHTML = MEDICATIONS.map(m => `
+        <div class="sp-item sp-item--med">
+          <input type="checkbox" name="med" id="med_${m.id}" value="${m.id}">
+          <label for="med_${m.id}">
+            <div class="sp-item-top">
+              <span class="sp-item-name">${m.name}</span>
+              <span class="sp-item-cat">${m.cat}</span>
+            </div>
+          </label>
+        </div>
+      `).join('');
+
+      // 2. 渲染特殊生理狀態
+      document.getElementById('cond-grid').innerHTML = CONDITIONS.map(c => `
+        <div class="sp-item sp-item--med">
+          <input type="checkbox" name="cond" id="cond_${c.id}" value="${c.id}">
+          <label for="cond_${c.id}">
+            <span class="sp-item-name">${c.name}</span>
+          </label>
+        </div>
+      `).join('');
+
+      // 3. 渲染 Kidson 嚴選保健品 + 分類篩選
+      const kidsonSups = SUPPLEMENTS.filter(s => s.brand === 'kidson');
+      const otherSups = SUPPLEMENTS.filter(s => s.brand === 'other');
+      const cats = ['全部', ...Array.from(new Set(kidsonSups.map(s => s.cat)))];
+
+      const catBar = document.getElementById('sup-cat-bar');
+      catBar.innerHTML = cats.map((c, idx) => `
+        <button type="button" class="sp-cat-btn ${idx === 0 ? 'active' : ''}" data-cat="${c}">${c}</button>
+      `).join('');
+
+      const renderSupCard = (s) => `
+        <div class="sp-item" data-sup-cat="${s.cat}">
+          <input type="checkbox" name="sup" id="sup_${s.id}" value="${s.id}">
+          <label for="sup_${s.id}">
+            <div class="sp-item-top">
+              <span class="sp-item-name">${s.name}</span>
+              <span class="sp-item-cat">${s.cat}</span>
+            </div>
+            <span class="sp-item-sub">${s.sub}</span>
+          </label>
+        </div>
+      `;
+
+      document.getElementById('kidson-sup-grid').innerHTML = kidsonSups.map(renderSupCard).join('');
+      document.getElementById('other-sup-grid').innerHTML = otherSups.map(renderSupCard).join('');
+
+      catBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sp-cat-btn');
+        if (!btn) return;
+        catBar.querySelectorAll('.sp-cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const sel = btn.dataset.cat;
+        document.querySelectorAll('#kidson-sup-grid .sp-item').forEach(el => {
+          el.style.display = (sel === '全部' || el.dataset.supCat === sel) ? '' : 'none';
+        });
+      });
+
+      const form = document.getElementById('sp-form');
+      const errEl = document.getElementById('sp-error');
+      const resultEl = document.getElementById('sp-result');
+
+      function updateCounts() {
+        const mCount = form.querySelectorAll('input[name="med"]:checked').length;
+        const sCount = form.querySelectorAll('input[name="sup"]:checked').length;
+        document.getElementById('med-count').textContent = `已選 ${mCount} 項`;
+        document.getElementById('sup-count').textContent = `已選 ${sCount} 瓶`;
+        if (sCount > 0) errEl.style.display = 'none';
+      }
+      form.addEventListener('change', updateCounts);
+
+      function runAnalysis(shouldScroll) {
+        const medIds = Array.from(form.querySelectorAll('input[name="med"]:checked')).map(i => i.value);
+        const condIds = Array.from(form.querySelectorAll('input[name="cond"]:checked')).map(i => i.value);
+        const supIds = Array.from(form.querySelectorAll('input[name="sup"]:checked')).map(i => i.value);
+
+        if (supIds.length === 0) {
+          errEl.textContent = '請至少勾選 1 款保健食品（步驟 3 或下方他牌），即可進行安全檢查與時間表排程。';
+          errEl.style.display = 'block';
+          return;
+        }
+        errEl.style.display = 'none';
+
+        const res = analyze({ medIds, condIds, supIds });
+
+        // A. 渲染紅燈 / 黃燈警示
+        const alertsWrap = document.getElementById('alerts-wrap');
+        const alertHtml = [];
+        res.redAlerts.forEach(a => {
+          alertHtml.push(`
+            <div class="alert-box alert-box--red">
+              <div class="alert-box-head">
+                <span class="alert-tag"><i class="fas fa-ban me-1"></i>紅燈禁忌</span>
+                <span class="alert-title">${a.title}</span>
+              </div>
+              <div class="alert-pair">${a.pair}</div>
+              <p class="alert-desc">${a.desc}</p>
+            </div>
+          `);
+        });
+        res.yellowAlerts.forEach(a => {
+          alertHtml.push(`
+            <div class="alert-box alert-box--yellow">
+              <div class="alert-box-head">
+                <span class="alert-tag"><i class="fas fa-triangle-exclamation me-1"></i>黃燈需錯開</span>
+                <span class="alert-title">${a.title}</span>
+              </div>
+              <div class="alert-pair">${a.pair}</div>
+              <p class="alert-desc">${a.desc}</p>
+            </div>
+          `);
+        });
+        if (alertHtml.length === 0) {
+          alertHtml.push(`
+            <div class="alert-box alert-box--green">
+              <div class="alert-box-head">
+                <span class="alert-tag"><i class="fas fa-check me-1"></i>安全通過</span>
+                <span class="alert-title">目前勾選的組合未偵測到紅燈藥食禁忌或明顯吸收互撞</span>
+              </div>
+              <p class="alert-desc">您可放心依照下方「早／中／晚／睡前」時間表補充，發揮最佳吸收率。</p>
+            </div>
+          `);
+        }
+        alertsWrap.innerHTML = alertHtml.join('');
+
+        // B. 渲染 TFDA 上限重疊檢查
+        const tfdaSec = document.getElementById('tfda-section');
+        if (res.limitChecks.length > 0) {
+          tfdaSec.style.display = 'block';
+          document.getElementById('tfda-grid').innerHTML = res.limitChecks.map(c => {
+            const cls = c.status === 'over' ? 'tfda-card--over' : c.status === 'near' ? 'tfda-card--near' : '';
+            const barColor = c.status === 'over' ? '#C0392B' : c.status === 'near' ? '#D48806' : '#2B6150';
+            const badge = c.status === 'over'
+              ? '<span style="color:#C0392B;font-weight:700;">⚠ 已超過上限！</span>'
+              : c.status === 'near'
+              ? '<span style="color:#9A5B13;font-weight:700;">接近上限，勿再疊加</span>'
+              : '<span style="color:#1E6B47;">符合台灣上限</span>';
+            return `
+              <div class="tfda-card ${cls}">
+                <div class="tfda-top">
+                  <span class="tfda-name">${c.name}</span>
+                  <span class="tfda-val" style="color:${barColor};">${c.total} / ${c.limit} ${c.unit}（${c.pct}%）</span>
+                </div>
+                <div class="tfda-bar"><div class="tfda-fill" style="width:${Math.min(100, c.pct)}%;background:${barColor};"></div></div>
+                <div class="tfda-meta">
+                  ${badge} · ${c.source}<br>
+                  來源加總：${c.contributors.join(' ＋ ')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          tfdaSec.style.display = 'none';
+        }
+
+        // C. 渲染不打架時間表
+        const ttBody = document.getElementById('tt-body');
+        const activeSlots = res.SLOTS.filter(sl => res.schedule[sl.id].length > 0);
+        if (activeSlots.length > 0) {
+          ttBody.innerHTML = activeSlots.map(sl => {
+            const rows = res.schedule[sl.id].map(item => `
+              <div class="tt-pill-row ${item.type === 'med' ? 'tt-pill-row--med' : 'tt-pill-row--sup'}">
+                <span class="tt-kind">${item.type === 'med' ? '處方藥' : (item.brand === 'kidson' ? 'Kidson 嚴選' : '保健品')}</span>
+                <span class="tt-pill-name">${item.name}</span>
+                <span class="tt-pill-note">— ${item.note}</span>
+              </div>
+            `).join('');
+            return `
+              <div class="tt-slot">
+                <div class="tt-time-col">
+                  <span class="tt-time-badge"><i class="fas ${sl.icon}"></i>${sl.time}</span>
+                  <span class="tt-time-sub">${sl.sub}</span>
+                </div>
+                <div class="tt-items">${rows}</div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          ttBody.innerHTML = '<p class="text-muted small mb-0">所選保健品皆觸發紅燈禁忌警示，已先移出時間表，請先與主治醫師討論再安排補充。</p>';
+        }
+
+        const blockedEl = document.getElementById('tt-blocked');
+        if (res.blockedSups.length > 0) {
+          blockedEl.style.display = 'block';
+          blockedEl.innerHTML = `<strong><i class="fas fa-circle-stop me-1"></i>紅燈暫停項目（未排入時間表，請先詢問醫師）：</strong>${res.blockedSups.map(s => s.name).join('、')}`;
+        } else {
+          blockedEl.style.display = 'none';
+        }
+
+        const today = new Date();
+        document.getElementById('tt-date').textContent = `規劃日期：${today.getFullYear()}/${today.getMonth() + 1}/${today.getDate()}`;
+
+        // D. 營養師針對用藥的聰明補缺提醒
+        const smartSec = document.getElementById('smart-rec-section');
+        if (res.smartSuggestions.length > 0) {
+          smartSec.style.display = 'block';
+          document.getElementById('smart-rec-list').innerHTML = res.smartSuggestions.map(r => `
+            <div class="smart-rec-card">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                <strong style="color:var(--ink);font-size:0.94rem;">${r.title}</strong>
+                <a href="${SHOP_URL}" target="_blank" rel="noopener noreferrer" class="small fw-bold" style="color:var(--pine);">了解「${r.product}」 →</a>
+              </div>
+              <p class="small text-muted mb-0" style="line-height:1.7;">${r.reason}</p>
+            </div>
+          `).join('');
+        } else {
+          smartSec.style.display = 'none';
+        }
+
+        resultEl.classList.add('show');
+        if (shouldScroll) {
+          resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runAnalysis(true);
+      });
+
+      // 帶入常見範例（Statin + 甲狀腺藥 + 紅麴 + 魚油 + 雙效鐵 + 海藻鈣 + 晚安膠囊 + 他牌葉黃素 + 黃金葉黃素）
+      document.getElementById('load-demo-btn').addEventListener('click', () => {
+        form.reset();
+        ['med_statin', 'med_thyroid', 'sup_dr_redyeast', 'sup_dr_epa', 'sup_dr_iron', 'sup_dr_ca', 'sup_dr_sleep', 'sup_dr_lutein', 'sup_ext_lutein'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.checked = true;
+        });
+        updateCounts();
+        runAnalysis(true);
+      });
+
+      if (new URLSearchParams(window.location.search).get('demo') === '1') {
+        document.getElementById('load-demo-btn').click();
+      }
+
+      document.getElementById('sp-reset').addEventListener('click', () => {
+        form.reset();
+        errEl.style.display = 'none';
+        resultEl.classList.remove('show');
+        updateCounts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
