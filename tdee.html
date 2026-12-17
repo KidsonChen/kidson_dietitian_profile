@@ -42,6 +42,73 @@
       gap: 0.4rem;
     }
 
+    .tdee-workspace {
+      display: grid;
+      grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .tdee-input-column {
+      position: sticky;
+      top: calc(var(--nav-h, 72px) + 1rem);
+      max-height: calc(100vh - var(--nav-h, 72px) - 2rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--sage) transparent;
+      padding-right: 0.15rem;
+    }
+    .tdee-input-column::-webkit-scrollbar { width: 6px; }
+    .tdee-input-column::-webkit-scrollbar-thumb {
+      background: var(--sage);
+      border-radius: var(--radius-full);
+    }
+    .tdee-output-column {
+      min-width: 0;
+    }
+    .tdee-input-column .assess-card {
+      padding: 1.25rem;
+    }
+    .tdee-input-column .assess-stage-head {
+      display: block;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+    }
+    .tdee-input-column .assess-stage-head h2 {
+      font-size: 1.15rem;
+      line-height: 1.45;
+    }
+    .tdee-input-column .assess-stage-badge {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+    }
+    .tdee-input-column .tdee-section-label {
+      margin-bottom: 0.5rem;
+      font-size: 0.78rem;
+    }
+    .tdee-input-column .form-label {
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+    .tdee-input-column .form-select,
+    .tdee-input-column .form-control {
+      min-height: 44px;
+      border-color: var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+    .tdee-input-column .form-select:focus,
+    .tdee-input-column .form-control:focus {
+      border-color: var(--pine-2);
+      box-shadow: 0 0 0 0.2rem rgba(43, 97, 80, 0.12);
+    }
+    .tdee-input-column .btn {
+      width: 100%;
+    }
+    .tdee-output-column .assess-result {
+      margin-top: 0;
+    }
+
     .seg-grid {
       display: grid;
       gap: 0.55rem;
@@ -353,6 +420,18 @@
     }
 
     @media (max-width: 991px) {
+      .tdee-workspace {
+        grid-template-columns: 1fr;
+      }
+      .tdee-input-column {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+      }
+      .tdee-output-column .assess-result {
+        margin-top: 1.25rem;
+      }
       .tdee-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .seg-grid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .seg-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -408,8 +487,8 @@
 
   <main class="section">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
+      <div class="tdee-workspace">
+        <div class="tdee-input-column">
 
           <!-- ========== 輸入表單卡片 ========== -->
           <div class="assess-card">
@@ -422,44 +501,44 @@
               <!-- 1. 基本資料 -->
               <div class="tdee-section-label"><i class="fas fa-user"></i>一、基本資料</div>
               <div class="row g-3 mb-4">
-                <div class="col-md-3">
-                  <label class="form-label small mb-1">生理性別</label>
-                  <div class="seg-grid seg-grid--2">
-                    <div class="seg-opt">
-                      <input type="radio" name="sex" id="t-female" value="female" checked>
-                      <label for="t-female" class="text-center"><strong>女性</strong></label>
-                    </div>
-                    <div class="seg-opt">
-                      <input type="radio" name="sex" id="t-male" value="male">
-                      <label for="t-male" class="text-center"><strong>男性</strong></label>
-                    </div>
-                  </div>
+                <div class="col-12">
+                  <label for="t-sex" class="form-label small mb-1">生理性別</label>
+                  <select class="form-select" id="t-sex">
+                    <option value="female" selected>女性</option>
+                    <option value="male">男性</option>
+                  </select>
                 </div>
-                <div class="col-4 col-md-3">
+                <div class="col-12 col-sm-4 col-lg-12">
                   <label for="t-age" class="form-label small mb-1">年齡（歲）</label>
-                  <input type="number" class="form-control" id="t-age" min="18" max="99" placeholder="例如 32" required>
+                  <input type="number" class="form-control" id="t-age" min="18" max="99" value="32" placeholder="例如 32" required>
                 </div>
-                <div class="col-4 col-md-3">
+                <div class="col-12 col-sm-4 col-lg-12">
                   <label for="t-height" class="form-label small mb-1">身高（cm）</label>
-                  <input type="number" class="form-control" id="t-height" min="120" max="220" step="0.5" placeholder="例如 162" required>
+                  <input type="number" class="form-control" id="t-height" min="120" max="220" step="0.5" value="162" placeholder="例如 162" required>
                 </div>
-                <div class="col-4 col-md-3">
+                <div class="col-12 col-sm-4 col-lg-12">
                   <label for="t-weight" class="form-label small mb-1">體重（kg）</label>
-                  <input type="number" class="form-control" id="t-weight" min="30" max="200" step="0.5" placeholder="例如 58" required>
+                  <input type="number" class="form-control" id="t-weight" min="30" max="200" step="0.5" value="58" placeholder="例如 58" required>
                 </div>
               </div>
 
               <!-- 2. 日常活動量 -->
               <div class="tdee-section-label"><i class="fas fa-person-running"></i>二、日常活動量（決定 TDEE 係數）</div>
-              <div class="seg-grid seg-grid--5 mb-4" id="activity-grid"></div>
+              <div class="mb-4">
+                <select class="form-select" id="t-activity" aria-label="日常活動量"></select>
+              </div>
 
               <!-- 3. 體重目標 -->
               <div class="tdee-section-label"><i class="fas fa-bullseye"></i>三、體重與體態目標</div>
-              <div class="seg-grid seg-grid--4 mb-4" id="goal-grid"></div>
+              <div class="mb-4">
+                <select class="form-select" id="t-goal" aria-label="體重與體態目標"></select>
+              </div>
 
               <!-- 4. 蛋白質需求係數 -->
               <div class="tdee-section-label"><i class="fas fa-dumbbell"></i>四、蛋白質需求係數（依族群與目標切換）</div>
-              <div class="seg-grid seg-grid--5 mb-4" id="protein-grid"></div>
+              <div class="mb-4">
+                <select class="form-select" id="t-protein" aria-label="蛋白質需求係數"></select>
+              </div>
 
               <div class="d-flex flex-wrap gap-2 pt-3 border-top no-print">
                 <button type="submit" class="btn btn-primary btn-lg">
@@ -469,7 +548,9 @@
               <p id="tdee-error" class="text-danger mt-2 mb-0 small" style="display:none;"></p>
             </form>
           </div>
+        </div>
 
+        <div class="tdee-output-column">
           <!-- ========== 計算結果與互動飲食法切換 ========== -->
           <section id="tdee-result" class="assess-result" aria-live="polite">
             <div class="result-banner">
@@ -631,35 +712,17 @@
       let currentDiet = 'myplate';
       let hasCalculated = false;
 
-      // 渲染表單選項
-      document.getElementById('activity-grid').innerHTML = ACTIVITY_LEVELS.map((a, idx) => `
-        <div class="seg-opt">
-          <input type="radio" name="activity" id="act_${idx}" value="${a.mult}" ${idx === 1 ? 'checked' : ''}>
-          <label for="act_${idx}">
-            <strong>${a.label}（×${a.mult}）</strong>
-            <small>${a.desc}</small>
-          </label>
-        </div>
+      // 渲染表單下拉選項
+      document.getElementById('t-activity').innerHTML = ACTIVITY_LEVELS.map((a, idx) => `
+        <option value="${a.mult}" ${idx === 1 ? 'selected' : ''}>${a.label}（×${a.mult}）—${a.desc}</option>
       `).join('');
 
-      document.getElementById('goal-grid').innerHTML = Object.values(GOALS).map((g, idx) => `
-        <div class="seg-opt">
-          <input type="radio" name="goal" id="goal_${g.id}" value="${g.id}" ${idx === 0 ? 'checked' : ''}>
-          <label for="goal_${g.id}">
-            <strong>${g.label}</strong>
-            <small>${g.sub}</small>
-          </label>
-        </div>
+      document.getElementById('t-goal').innerHTML = Object.values(GOALS).map((g, idx) => `
+        <option value="${g.id}" ${idx === 0 ? 'selected' : ''}>${g.label} — ${g.sub}</option>
       `).join('');
 
-      document.getElementById('protein-grid').innerHTML = Object.values(PROTEIN_MODES).map((p) => `
-        <div class="seg-opt">
-          <input type="radio" name="protein" id="pro_${p.id}" value="${p.id}" ${p.id === 'cut' ? 'checked' : ''}>
-          <label for="pro_${p.id}">
-            <strong>${p.label}</strong>
-            <small>${p.range} · ${p.desc}</small>
-          </label>
-        </div>
+      document.getElementById('t-protein').innerHTML = Object.values(PROTEIN_MODES).map((p) => `
+        <option value="${p.id}" ${p.id === 'cut' ? 'selected' : ''}>${p.label} — ${p.range} · ${p.desc}</option>
       `).join('');
 
       // 渲染飲食法切換器（依指定順序，避免 '211' 數字鍵被自動提前）
@@ -676,20 +739,29 @@
         btn.type = 'button';
         btn.className = 'live-pro-btn';
         btn.dataset.pro = p.id;
-        btn.textContent = `${p.label} (${p.range})`;
+        btn.textContent = `${p.label}（${p.range}）`;
         liveProBar.appendChild(btn);
       });
 
       // 切換體重目標時智慧同步預設蛋白係數
-      document.getElementById('goal-grid').addEventListener('change', (e) => {
-        if (e.target.name === 'goal') {
-          const g = GOALS[e.target.value];
-          if (g && g.defaultPro) {
-            const radio = document.getElementById(`pro_${g.defaultPro}`);
-            if (radio) radio.checked = true;
-          }
-          if (hasCalculated) renderResult(false);
+      document.getElementById('t-goal').addEventListener('change', (e) => {
+        const g = GOALS[e.target.value];
+        if (g && g.defaultPro) {
+          document.getElementById('t-protein').value = g.defaultPro;
         }
+        if (hasCalculated) renderResult(false);
+      });
+
+      ['t-sex', 't-activity', 't-protein'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', () => {
+          if (hasCalculated) renderResult(false);
+        });
+      });
+
+      ['t-age', 't-height', 't-weight'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          if (hasCalculated) renderResult(false);
+        });
       });
 
       // 繪製 SVG 餐盤圖
@@ -724,13 +796,13 @@
       }
 
       function readInputs() {
-        const sex = document.querySelector('input[name="sex"]:checked').value;
+        const sex = document.getElementById('t-sex').value;
         const age = parseFloat(document.getElementById('t-age').value);
         const height = parseFloat(document.getElementById('t-height').value);
         const weight = parseFloat(document.getElementById('t-weight').value);
-        const activityMult = parseFloat(document.querySelector('input[name="activity"]:checked').value);
-        const goalId = document.querySelector('input[name="goal"]:checked').value;
-        const proteinId = document.querySelector('input[name="protein"]:checked').value;
+        const activityMult = parseFloat(document.getElementById('t-activity').value);
+        const goalId = document.getElementById('t-goal').value;
+        const proteinId = document.getElementById('t-protein').value;
         return { sex, age, height, weight, activityMult, goalId, proteinId, dietId: currentDiet };
       }
 
@@ -776,7 +848,6 @@
         // 同步按鈕 active 狀態
         dietSwitcher.querySelectorAll('.diet-pill').forEach(b => b.classList.toggle('active', b.dataset.diet === currentDiet));
         liveProBar.querySelectorAll('.live-pro-btn').forEach(b => b.classList.toggle('active', b.dataset.pro === inp.proteinId));
-
         // 餐盤與三大營養素
         renderPlateSVG(res.plan.plateSlices);
         document.getElementById('r-plan-name').textContent = res.plan.name;
@@ -840,12 +911,12 @@
       liveProBar.addEventListener('click', (e) => {
         const btn = e.target.closest('.live-pro-btn');
         if (!btn) return;
-        const radio = document.getElementById(`pro_${btn.dataset.pro}`);
-        if (radio) radio.checked = true;
+        document.getElementById('t-protein').value = btn.dataset.pro;
         renderResult(false);
       });
 
-      // 預設不預先顯示結果，待使用者輸入數值並點擊按鈕後再顯示
+      // 載入時以預設數值預先呈現結果；使用者仍可在左側調整並即時更新。
+      renderResult(false);
     })();
   </script>
 </body>
