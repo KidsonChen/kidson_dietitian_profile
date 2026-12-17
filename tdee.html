@@ -651,9 +651,19 @@
               </div>
 
               <div class="d-flex flex-wrap gap-2 mt-4 no-print">
-                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約一對一客製菜單</a>
-                <a href="article-2-eating-out.html" class="btn btn-outline-primary"><i class="fas fa-book-open me-2"></i>看外食減重攻略文章</a>
-                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+                <a href="https://lin.ee/ZDUOvpG" target="_blank" rel="noopener noreferrer"
+                   class="btn btn-primary" data-ga-cta="line" data-ga-placement="result_banner">
+                  <i class="fab fa-line me-2"></i>加 LINE@ 領客製飲食建議
+                </a>
+                <a href="contact.html" class="btn btn-outline-primary"
+                   data-ga-cta="booking" data-ga-placement="result_banner">
+                  <i class="fas fa-calendar-check me-2"></i>預約一對一客製菜單
+                </a>
+                <button type="button" id="tdee-copy-result" class="btn btn-outline-primary" data-ga-handled="1">
+                  <i class="fas fa-copy me-1"></i>複製餐盤份量結果
+                </button>
+                <a href="article-2-eating-out.html" class="btn btn-ghost"><i class="fas fa-book-open me-2"></i>看外食減重攻略文章</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost" data-ga-share="print_pdf"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
               </div>
             </div>
           </section>
@@ -705,12 +715,17 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ga4-tools.js"></script>
   <script src="js/tdee.js"></script>
   <script>
     (function () {
       const { ACTIVITY_LEVELS, GOALS, PROTEIN_MODES, DIET_PLANS, DIET_PLAN_ORDER, calculate, formatSixGroups } = window.TDEEApp;
+      const tracker = window.KidsonGA4
+        ? window.KidsonGA4.createToolTracker({ toolId: 't03_tdee_myplate', toolName: '我的餐盤 TDEE 計算機' })
+        : null;
       let currentDiet = 'myplate';
       let hasCalculated = false;
+      let lastResult = null;
 
       // 渲染表單下拉選項
       document.getElementById('t-activity').innerHTML = ACTIVITY_LEVELS.map((a, idx) => `
@@ -745,22 +760,25 @@
 
       // 切換體重目標時智慧同步預設蛋白係數
       document.getElementById('t-goal').addEventListener('change', (e) => {
+        if (tracker) tracker.trackStart({ trigger_field: 'goal' });
         const g = GOALS[e.target.value];
         if (g && g.defaultPro) {
           document.getElementById('t-protein').value = g.defaultPro;
         }
-        if (hasCalculated) renderResult(false);
+        if (hasCalculated) renderResult(false, { track: false });
       });
 
       ['t-sex', 't-activity', 't-protein'].forEach((id) => {
         document.getElementById(id).addEventListener('change', () => {
-          if (hasCalculated) renderResult(false);
+          if (tracker) tracker.trackStart({ trigger_field: id });
+          if (hasCalculated) renderResult(false, { track: false });
         });
       });
 
       ['t-age', 't-height', 't-weight'].forEach((id) => {
         document.getElementById(id).addEventListener('input', () => {
-          if (hasCalculated) renderResult(false);
+          if (tracker) tracker.trackStart({ trigger_field: id });
+          if (hasCalculated) renderResult(false, { track: false });
         });
       });
 
@@ -806,7 +824,7 @@
         return { sex, age, height, weight, activityMult, goalId, proteinId, dietId: currentDiet };
       }
 
-      function renderResult(shouldScroll) {
+      function renderResult(shouldScroll, opts) {
         const inp = readInputs();
         const errEl = document.getElementById('tdee-error');
 
@@ -820,6 +838,7 @@
         errEl.style.display = 'none';
 
         const res = calculate(inp);
+        lastResult = res;
         hasCalculated = true;
 
         // KPI
@@ -889,6 +908,16 @@
 
         const resultEl = document.getElementById('tdee-result');
         resultEl.classList.add('show');
+        if (tracker && opts && opts.track) {
+          tracker.trackStart({ trigger_field: opts.trigger || 'submit' });
+          tracker.trackComplete({
+            goal_id: res.goal.id,
+            diet_plan: res.plan.id,
+            protein_mode: res.proMode.id,
+            target_kcal: res.targetKcal,
+            tdee_kcal: res.tdee
+          });
+        }
         if (shouldScroll) {
           resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -896,7 +925,7 @@
 
       document.getElementById('tdee-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        renderResult(true);
+        renderResult(true, { track: true, trigger: 'submit' });
       });
 
       // 結果區自由切換飲食法
@@ -904,7 +933,7 @@
         const btn = e.target.closest('.diet-pill');
         if (!btn) return;
         currentDiet = btn.dataset.diet;
-        renderResult(false);
+        renderResult(false, { track: true, trigger: 'diet_switch' });
       });
 
       // 結果區即時快切蛋白質係數
@@ -912,11 +941,52 @@
         const btn = e.target.closest('.live-pro-btn');
         if (!btn) return;
         document.getElementById('t-protein').value = btn.dataset.pro;
-        renderResult(false);
+        renderResult(false, { track: true, trigger: 'protein_switch' });
       });
 
-      // 載入時以預設數值預先呈現結果；使用者仍可在左側調整並即時更新。
-      renderResult(false);
+      // 複製 TDEE 與六大類份量結果 + GA4 result_share 事件
+      const copyTdeeBtn = document.getElementById('tdee-copy-result');
+      if (copyTdeeBtn) {
+        copyTdeeBtn.addEventListener('click', async () => {
+          if (!lastResult) return;
+          const six = formatSixGroups(lastResult.portions);
+          const lines = [
+            `【Kidson 營養師｜我的餐盤 TDEE 結果】`,
+            `目標飲食法：${lastResult.plan.name}（${lastResult.goal.label}）`,
+            `每日建議熱量：${lastResult.targetKcal} 大卡（TDEE ${lastResult.tdee}／BMR ${lastResult.bmr}）`,
+            `三大營養素：碳水 ${lastResult.macros.c}g・蛋白質 ${lastResult.macros.p}g・油脂 ${lastResult.macros.f}g`,
+            `建議飲水量：${lastResult.water.min}–${lastResult.water.max} ml`,
+            `六大類每日份量：`
+          ];
+          six.forEach(g => lines.push(`- ${g.name}：${g.exchanges}（${g.visual}）`));
+          lines.push('工具連結：' + window.location.href.split('?')[0]);
+          const text = lines.join('\n');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            const origHtml = copyTdeeBtn.innerHTML;
+            copyTdeeBtn.innerHTML = '<i class="fas fa-check me-1"></i>已複製份量結果';
+            setTimeout(() => { copyTdeeBtn.innerHTML = origHtml; }, 2200);
+          } catch (_) { /* 忽略 */ }
+          if (tracker) {
+            tracker.trackShare('copy_text', {
+              diet_plan: lastResult.plan.id,
+              target_kcal: lastResult.targetKcal
+            });
+          }
+        });
+      }
+
+      // 載入時以預設數值預先呈現結果（不觸發 tool_start / tool_complete，確保完測率準確）
+      renderResult(false, { track: false });
     })();
   </script>
 </body>

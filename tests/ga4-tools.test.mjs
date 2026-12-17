@@ -1,0 +1,130 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import test from "node:test";
+import vm from "node:vm";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+
+async function loadGa4Module(sandboxOverrides = {}) {
+  const code = await readFile(path.join(ROOT, "js", "ga4-tools.js"), "utf8");
+  const storage = new Map();
+  const calls = [];
+  const dataLayer = [];
+
+  const sandbox = {
+    URL,
+    URLSearchParams,
+    location: {
+      pathname: "/supplement-planner.html",
+      search: "?utm_source=threads&utm_medium=social&utm_campaign=t01_launch",
+    },
+    document: {
+      title: "保健品防護與規劃員 | Kidson營養師",
+      readyState: "complete",
+      addEventListener() {},
+    },
+    sessionStorage: {
+      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+    },
+    dataLayer,
+    gtag: (...args) => calls.push(args),
+    ...sandboxOverrides,
+  };
+  sandbox.window = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(code, sandbox);
+  return { api: sandbox.KidsonGA4, calls, dataLayer, storage };
+}
+
+test("tracks tool_start once per session, resets cleanly, and preserves UTM params", async () => {
+  const { api, calls } = await loadGa4Module();
+  const tracker = api.createToolTracker({
+    toolId: "t01_supplement_planner",
+    toolName: "保健品防護與規劃員",
+  });
+
+  tracker.trackStart({ trigger_group: "sup" });
+  tracker.trackStart({ trigger_group: "med" }); // should be ignored until reset
+  assert.equal(calls.filter((c) => c[1] === "tool_start").length, 1);
+
+  const startPayload = calls[0][2];
+  assert.equal(startPayload.tool_id, "t01_supplement_planner");
+  assert.equal(startPayload.utm_source, "threads");
+  assert.equal(startPayload.utm_medium, "social");
+  assert.equal(startPayload.utm_campaign, "t01_launch");
+
+  tracker.trackComplete({ sup_count: 3, red_alert_count: 1 });
+  tracker.trackShare("copy_text", { sup_count: 3 });
+  tracker.trackLineCta("result_banner", "https://lin.ee/ZDUOvpG");
+
+  assert.deepEqual(
+    calls.map((c) => c[1]),
+    ["tool_start", "tool_complete", "result_share", "cta_line_click"]
+  );
+
+  tracker.resetStart();
+  tracker.trackStart({ trigger_group: "sup" });
+  assert.equal(calls.filter((c) => c[1] === "tool_start").length, 2);
+});
+
+test("falls back to GTM dataLayer push when gtag is absent and builds clean UTM URLs", async () => {
+  const { api, dataLayer } = await loadGa4Module({ gtag: undefined });
+  api.sendEvent("tool_complete", { tool_id: "t03_tdee_myplate", target_kcal: 1650 });
+  assert.equal(dataLayer.length, 1);
+  assert.equal(dataLayer[0].event, "tool_complete");
+  assert.equal(dataLayer[0].tool_id, "t03_tdee_myplate");
+  assert.equal(dataLayer[0].utm_source, "threads");
+
+  const utmUrl = api.buildUtmUrl("https://kidsondietitian.com/supplement-planner.html", {
+    source: "threads",
+    medium: "social",
+    campaign: "t01_launch",
+  });
+  assert.equal(
+    utmUrl,
+    "https://kidsondietitian.com/supplement-planner.html?utm_source=threads&utm_medium=social&utm_campaign=t01_launch"
+  );
+});
+
+test("verifies all active site pages and tool pages include GA4 G-0JX194EGE5 and ga4-tools.js", async () => {
+  const pages = [
+    "index.html",
+    "about.html",
+    "contact.html",
+    "services.html",
+    "services_info.html",
+    "service_1.html",
+    "service_2.html",
+    "service_3.html",
+    "service_4.html",
+    "supplement-planner.html",
+    "tdee.html",
+    "growth.html",
+    "quiz.html",
+    "eat10.html",
+    "mna.html",
+    "sarcf.html",
+    "blog-templates/index.html",
+    "blog-templates/article.html",
+  ];
+
+  for (const rel of pages) {
+    const html = await readFile(path.join(ROOT, rel), "utf8");
+    assert.match(html, /G-0JX194EGE5/, `${rel} missing GA4 measurement ID`);
+    assert.match(html, /ga4-tools\.js/, `${rel} missing ga4-tools.js`);
+  }
+
+  const spHtml = await readFile(path.join(ROOT, "supplement-planner.html"), "utf8");
+  assert.match(spHtml, /trackStart/);
+  assert.match(spHtml, /trackComplete/);
+  assert.match(spHtml, /trackShare\('copy_text'/);
+  assert.match(spHtml, /data-ga-cta="line"/);
+
+  const tdeeHtml = await readFile(path.join(ROOT, "tdee.html"), "utf8");
+  assert.match(tdeeHtml, /trackStart/);
+  assert.match(tdeeHtml, /trackComplete/);
+  assert.match(tdeeHtml, /trackShare\('copy_text'/);
+  assert.match(tdeeHtml, /data-ga-cta="line"/);
+});

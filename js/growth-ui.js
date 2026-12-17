@@ -10,8 +10,18 @@
   var form = document.getElementById('growth-form');
   var errEl = document.getElementById('form-error');
   var resultSection = document.getElementById('result-section');
+  var tracker = window.KidsonGA4
+    ? window.KidsonGA4.createToolTracker({ toolId: 't02_growth_chart', toolName: '孩童生長曲線評估' })
+    : null;
 
   var state = { sex: 'male', ageMonths: 96, metric: 'bmi', result: null };
+
+  form.addEventListener('input', function () {
+    if (tracker) tracker.trackStart({ trigger: 'input' });
+  });
+  form.addEventListener('change', function () {
+    if (tracker) tracker.trackStart({ trigger: 'change' });
+  });
 
   /* ---------- 表單送出 ---------- */
   form.addEventListener('submit', function (e) {
@@ -35,6 +45,14 @@
     state.sex = sex; state.ageMonths = ageMonths; state.result = res;
     renderResult(res);
     resultSection.classList.add('show');
+    if (tracker) {
+      tracker.trackStart({ trigger: 'submit' });
+      tracker.trackComplete({
+        sex: sex,
+        age_months: ageMonths,
+        bmi_percentile: Math.round(res.percentiles.bmi)
+      });
+    }
     resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 

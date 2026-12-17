@@ -406,6 +406,15 @@
           btn.style.background = answers[q.id] === opt.value ? '#e8f5ee' : '#fff';
           btn.addEventListener('click', function () {
             answers[q.id] = opt.value;
+            if (window.KidsonGA4 && !answers.__gaStarted) {
+              answers.__gaStarted = true;
+              window.KidsonGA4.sendEvent('tool_start', {
+                event_category: 'nutrition_tool',
+                tool_id: 't04_supplement_quiz',
+                tool_name: '營養需求檢測',
+                first_question: q.id
+              });
+            }
             render();
           });
           opts.appendChild(btn);
@@ -460,6 +469,16 @@
     function showResult() {
       container.innerHTML = '';
       const rec = getRecommendation(answers);
+      if (window.KidsonGA4) {
+        window.KidsonGA4.sendEvent('tool_complete', {
+          event_category: 'nutrition_tool',
+          tool_id: 't04_supplement_quiz',
+          tool_name: '營養需求檢測',
+          goal: answers.goal || '',
+          age_group: answers.ageGroup || '',
+          group: answers.group || ''
+        });
+      }
 
       const wrap = document.createElement('div');
       wrap.style.maxWidth = '720px';

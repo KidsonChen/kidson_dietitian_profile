@@ -252,8 +252,8 @@
                 <button type="button" id="open-full-mna-btn" class="btn btn-primary">
                   <i class="fas fa-arrow-down me-2"></i>繼續填寫第二階段：完整評估（12 題）
                 </button>
-                <a href="contact.html" class="btn btn-outline-primary"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
-                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+                <a href="contact.html" class="btn btn-outline-primary" data-ga-cta="booking" data-ga-placement="screen_result"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost" data-ga-share="print_pdf"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
               </div>
             </div>
           </section>
@@ -441,9 +441,9 @@
               </div>
 
               <div class="d-flex flex-wrap gap-2 mt-4 no-print">
-                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
+                <a href="contact.html" class="btn btn-primary" data-ga-cta="booking" data-ga-placement="full_result"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
                 <a href="eat10.html" class="btn btn-outline-primary"><i class="fas fa-clipboard-check me-2"></i>同時評估吞嚥功能 (EAT-10)</a>
-                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+                <button type="button" onclick="window.print()" class="btn btn-ghost" data-ga-share="print_pdf"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
               </div>
             </div>
           </section>
@@ -494,8 +494,12 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ga4-tools.js"></script>
   <script>
     (function () {
+      const tracker = window.KidsonGA4
+        ? window.KidsonGA4.createToolTracker({ toolId: 't06_mna', toolName: 'MNA 迷你營養評估' })
+        : null;
       let fMode = 'bmi'; // 'bmi' or 'cc'
       let screenScoreVal = null;
       let fullOpen = false;
@@ -599,8 +603,14 @@
         }
       }
 
-      screenForm.addEventListener('change', updateProgress);
-      fullForm.addEventListener('change', updateProgress);
+      screenForm.addEventListener('change', function () {
+        updateProgress();
+        if (tracker) tracker.trackStart({ stage: 'screen' });
+      });
+      fullForm.addEventListener('change', function () {
+        updateProgress();
+        if (tracker) tracker.trackStart({ stage: 'full' });
+      });
 
       // 計算第一階段篩檢分數
       function evaluateScreen() {
@@ -667,6 +677,10 @@
         }
 
         screenResult.classList.add('show');
+        if (tracker) {
+          tracker.trackStart({ stage: 'screen' });
+          tracker.trackComplete({ stage: 'screen', score: sum });
+        }
         screenResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
@@ -762,10 +776,15 @@
 
         adviceList.innerHTML = advices.map(a => `<li>${a}</li>`).join('');
         fullResult.classList.add('show');
+        if (tracker) {
+          tracker.trackStart({ stage: 'full' });
+          tracker.trackComplete({ stage: 'full', score: Number(scoreEl.textContent) || 0 });
+        }
         fullResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
       document.getElementById('mna-reset-all').addEventListener('click', function () {
+        if (tracker) tracker.resetStart();
         screenForm.reset();
         fullForm.reset();
         hInput.value = '';

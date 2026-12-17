@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GA4 預約轉換設定步驟 | Kidson營養師 內部參考</title>
+    <meta name="robots" content="noindex, nofollow">
+    <title>GA4 流量追蹤、關鍵事件與 UTM 產生器 | Kidson營養師 內部手冊</title>
     <style>
         :root{
             --green:#2D6A4F; --green-dark:#1B4332; --green-light:#40916C;
@@ -13,119 +14,297 @@
         *{box-sizing:border-box;}
         body{margin:0;font-family:'Noto Sans TC',-apple-system,'Segoe UI',sans-serif;
             background:var(--bg);color:var(--ink);line-height:1.7;}
-        .wrap{max-width:840px;margin:0 auto;padding:48px 20px 80px;}
-        h1{font-family:'Noto Serif TC',serif;color:var(--green-dark);font-size:1.9rem;margin:0 0 .3rem;}
+        .wrap{max-width:900px;margin:0 auto;padding:48px 20px 80px;}
+        h1{font-family:'Noto Serif TC',serif;color:var(--green-dark);font-size:1.9rem;margin:0 0 .35rem;}
+        h2{font-family:'Noto Serif TC',serif;color:var(--green-dark);font-size:1.3rem;margin:2rem 0 .85rem;}
         .sub{color:var(--muted);margin:0 0 1.5rem;}
         .note{background:var(--amber-bg);border:1px solid #F0E2B8;border-left:4px solid var(--amber);
-            border-radius:8px;padding:14px 18px;font-size:.92rem;margin-bottom:2rem;}
+            border-radius:10px;padding:14px 18px;font-size:.92rem;margin-bottom:1.8rem;}
         .step{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:14px;
-            padding:22px 24px;margin-bottom:1.1rem;box-shadow:0 1px 3px rgba(27,67,50,.05);}
-        .step .num{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--green);
-            color:#fff;font-weight:700;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+            padding:20px 22px;margin-bottom:1rem;box-shadow:0 1px 3px rgba(27,67,50,.05);}
+        .step .num{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--green);
+            color:#fff;font-weight:700;font-size:1.1rem;display:flex;align-items:center;justify-content:center;
             font-family:'Noto Serif TC',serif;}
-        .step h3{margin:.1rem 0 .4rem;font-size:1.1rem;color:var(--green-dark);}
-        .step p{margin:.2rem 0;font-size:.95rem;color:var(--ink);}
-        .step code{background:var(--green-soft);color:var(--green-dark);padding:1px 7px;border-radius:5px;
-            font-size:.86rem;font-family:'SFMono-Regular',Consolas,monospace;}
+        .step h3{margin:.05rem 0 .35rem;font-size:1.06rem;color:var(--green-dark);}
+        .step p,.step li{margin:.2rem 0;font-size:.93rem;color:var(--ink);}
+        .step ul{margin:.4rem 0 0;padding-left:1.25rem;}
+        code{background:var(--green-soft);color:var(--green-dark);padding:1px 7px;border-radius:5px;
+            font-size:.85rem;font-family:'SFMono-Regular',Consolas,monospace;}
         .path{display:inline-block;background:#eef2f0;border:1px solid var(--line);border-radius:6px;
-            padding:2px 9px;font-size:.85rem;color:var(--green-dark);margin:.2rem 0;}
-        .events{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 0;margin-top:2rem;overflow:hidden;}
-        .events h2{font-family:'Noto Serif TC',serif;color:var(--green-dark);padding:14px 24px 4px;margin:0;font-size:1.25rem;}
-        .erow{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-top:1px solid var(--line);}
-        .erow.head{background:var(--green-soft);font-weight:700;color:var(--green-dark);font-size:.85rem;}
+            padding:2px 9px;font-size:.84rem;color:var(--green-dark);margin:.2rem 0;}
+        .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;
+            margin-top:1.4rem;box-shadow:0 1px 3px rgba(27,67,50,.05);}
+        .events{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 0 0;margin-top:1rem;overflow:hidden;}
+        .erow{display:grid;grid-template-columns:1.35fr 1.3fr 1fr;border-top:1px solid var(--line);}
+        .erow.head{background:var(--green-soft);font-weight:700;color:var(--green-dark);font-size:.85rem;border-top:none;}
         .erow > div{padding:11px 16px;font-size:.88rem;}
         .erow:not(.head) > div:first-child{font-family:'SFMono-Regular',Consolas,monospace;color:var(--green-dark);font-size:.82rem;}
-        .tag{display:inline-block;background:var(--green);color:#fff;border-radius:20px;padding:1px 10px;font-size:.74rem;margin-left:6px;}
+        .tag{display:inline-block;background:var(--green);color:#fff;border-radius:20px;padding:1px 9px;font-size:.72rem;margin-left:6px;vertical-align:middle;}
+        .tag--sub{background:#6B7280;}
+        .utm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;}
+        .utm-field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:4px;}
+        .utm-field input,.utm-field select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
+            font-size:.9rem;font-family:inherit;background:#FAFDFB;}
+        .utm-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+        .utm-presets button,.btn-copy{cursor:pointer;border-radius:8px;font-family:inherit;font-weight:700;transition:.15s;}
+        .utm-presets button{border:1px solid var(--line);background:#F4F7F5;color:var(--green-dark);padding:6px 12px;font-size:.82rem;}
+        .utm-presets button:hover{background:var(--green-soft);border-color:var(--green-light);}
+        .utm-out{margin-top:14px;background:#1B4332;color:#E9F5EE;padding:12px 14px;border-radius:10px;
+            font-family:'SFMono-Regular',Consolas,monospace;font-size:.84rem;word-break:break-all;}
+        .btn-copy{margin-top:10px;border:none;background:var(--green);color:#fff;padding:9px 18px;font-size:.9rem;}
+        .btn-copy:hover{background:var(--green-dark);}
         footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.82rem;}
         a{color:var(--green-light);}
-        @media(max-width:600px){.step{flex-direction:column;gap:10px;}.erow{grid-template-columns:1fr;}.erow > div{border-top:1px solid var(--line);}}
+        @media(max-width:640px){
+            .step{flex-direction:column;gap:10px;}
+            .erow{grid-template-columns:1fr;}
+            .utm-grid{grid-template-columns:1fr;}
+        }
     </style>
 </head>
 <body>
 <div class="wrap">
-    <h1>GA4 預約轉換事件設定步驟</h1>
-    <p class="sub">適用對象：Kidson營養師網站 · 預約頁 <code>contact.html</code> 已埋 3 個 GA4 事件</p>
+    <h1>GA4 流量追蹤與工具轉換設定手冊</h1>
+    <p class="sub">Kidson 營養師網站 · GA4 測量 ID：<code>G-0JX194EGE5</code> · 共用追蹤模組：<code>js/ga4-tools.js</code></p>
 
     <div class="note">
-        <strong>⚠️ 重要：</strong> 網站程式碼已經埋好事件，但 GA4 <strong>預設不會</strong>把這些事件當成「轉換」顯示在報表。
-        你必須在 GA4 後台手動「標記為轉換」才看得到預約漏斗數據。以下步驟照做即可。
+        <strong>✅ 程式碼已完成埋設：</strong>全站頁面與所有互動工具（T01 保健品規劃員、T03 我的餐盤 TDEE、生長曲線、營養檢測、EAT-10、MNA、SARC-F、預約頁）均已埋入 <code>G-0JX194EGE5</code> 與 <code>js/ga4-tools.js</code>，並支援自動跨頁保留 UTM 參數。以下為 GA4 後台只需做一次的設定步驟。
     </div>
 
-    <!-- 流程圖 -->
+    <h2>一、GA4 後台必做設定（4 步驟）</h2>
+
     <div class="step">
         <div class="num">1</div>
         <div>
-            <h3>進入 GA4 後台</h3>
-            <p>開啟 <a href="https://analytics.google.com" target="_blank" rel="noopener">analytics.google.com</a> → 選擇網站資源（測量 ID：<code>G-0JX194EGE5</code>）。</p>
+            <h3>將 4 個工具事件標記為「關鍵事件（Key Events）」</h3>
+            <p>開啟 <a href="https://analytics.google.com" target="_blank" rel="noopener">analytics.google.com</a> → 選擇資源 <code>G-0JX194EGE5</code> → <span class="path">管理 ▸ 資料顯示 ▸ 事件</span>（或 <span class="path">關鍵事件</span>）。</p>
+            <p>開啟以下事件的<strong>「標記為關鍵事件」</strong>開關（事件首次觸發後約 24 小時內會出現在列表，亦可在「關鍵事件」頁面點「新增關鍵事件」直接輸入名稱）：</p>
+            <ul>
+                <li><code>tool_start</code>（開始使用工具）</li>
+                <li><code>tool_complete</code>（完成計算／產出排程 → 用於計算完測率）</li>
+                <li><code>result_share</code>（複製結果／列印 PDF）</li>
+                <li><code>cta_line_click</code>（點擊加 LINE@ 或預約營養師諮詢）</li>
+                <li>（既有預約頁事件）<code>click_line_booking</code>、<code>interact_booking_calendar</code></li>
+            </ul>
         </div>
     </div>
 
     <div class="step">
         <div class="num">2</div>
         <div>
-            <h3>開啟「事件」報表</h3>
-            <p>左側選單 <span class="path">報表 ▸ 互動度 ▸ 事件</span>（或搜尋「事件」）。</p>
-            <p>這裡會列出網站收集到的所有事件，包含我們埋的 <code>click_line_booking</code>、<code>interact_booking_calendar</code>、<code>view_booking_calendar</code>。</p>
+            <h3>同步串接 Google Search Console（GSC）</h3>
+            <p><span class="path">管理 ▸ 產品連結 ▸ Search Console 連結</span> → 點「連結」→ 選取你的網站資源並完成綁定。</p>
+            <p>綁定後，即可在 GA4 同時看<strong>進站前</strong>（Google 搜尋關鍵字、排名、點擊率）與<strong>進站後</strong>（完測率、加 LINE@ 轉換）。</p>
         </div>
     </div>
 
     <div class="step">
         <div class="num">3</div>
         <div>
-            <h3>標記為轉換（關鍵事件）</h3>
-            <p>在事件列表中找到 <code>click_line_booking</code> 與 <code>interact_booking_calendar</code>，
-               把右側的開關 <strong>「標記為轉換」打開</strong>。</p>
-            <p>建議把這兩個設成轉換；<code>view_booking_calendar</code> 僅作曝光參考，可不設。</p>
+            <h3>（建議）在 GA4 註冊自訂維度以區分每支工具</h3>
+            <p><span class="path">管理 ▸ 資料顯示 ▸ 自訂定義 ▸ 建立自訂維度</span>，建議新增事件範圍維度：</p>
+            <ul>
+                <li><code>tool_id</code>（例如 <code>t01_supplement_planner</code>、<code>t03_tdee_myplate</code>）</li>
+                <li><code>tool_name</code>（中文工具名稱）</li>
+                <li><code>share_method</code>（<code>copy_text</code>／<code>print_pdf</code>）</li>
+                <li><code>cta_placement</code>（<code>result_banner</code>／<code>footer</code>）</li>
+            </ul>
         </div>
     </div>
 
     <div class="step">
         <div class="num">4</div>
         <div>
-            <h3>等待資料累積</h3>
-            <p>轉換事件啟用後約 <strong>24–48 小時</strong>才會出現在「轉換」報表與探索分析裡。這段時間線上已經在收集，不用重跑。</p>
+            <h3>（選用）未來改用 GTM 時無縫銜接</h3>
+            <p><code>js/ga4-tools.js</code> 會優先呼叫 <code>gtag('event', ...)</code>；若未來將網站改由 Google Tag Manager 容器載入，只要移除內嵌 <code>gtag</code> 並放上 GTM snippet，模組會自動透過 <code>window.dataLayer.push({ event, ... })</code> 觸發同名事件，無需重寫各工具頁程式碼。</p>
         </div>
     </div>
 
-    <div class="step">
-        <div class="num">5</div>
-        <div>
-            <h3>（選用）匯入 Google Ads</h3>
-            <p>若有投放 Google Ads：<span class="path">GA4 ▸ 廣告偏好設定 ▸ 已連結的產品 ▸ Google Ads</span>
-               → 把上述事件匯入為 Ads 轉換，可做「預約」為目標的投廣優化。</p>
-        </div>
-    </div>
-
-    <div class="step">
-        <div class="num">6</div>
-        <div>
-            <h3>（選用）建立探索報表看漏斗</h3>
-            <p><span class="path">探索 ▸ 空白 ▸ 漏斗探索</span>：步驟1 <code>view_booking_calendar</code> → 步驟2 <code>interact_booking_calendar</code> → 步驟3 <code>click_line_booking</code>，
-               即可看「看到日曆 → 互動 → 加 LINE」的流失率。</p>
-        </div>
-    </div>
-
-    <!-- 事件清單 -->
+    <h2>二、已埋設事件一覽</h2>
     <div class="events">
-        <h2>已埋事件一覽</h2>
         <div class="erow head">
-            <div>事件名稱</div><div>觸發時機</div><div>建議設定</div>
+            <div>事件名稱</div><div>觸發時機與涵蓋頁面</div><div>建議設定</div>
         </div>
         <div class="erow">
-            <div>view_booking_calendar</div><div>日曆區塊滾動進視窗</div><div>曝光參考</div>
+            <div>tool_start<span class="tag">關鍵事件</span></div>
+            <div>開始勾選處方藥／保健品、輸入 TDEE 數值或開始填答量表（T01、T03、生長曲線、營養檢測、EAT-10、MNA、SARC-F；單次測驗不重複計算）</div>
+            <div>標記為關鍵事件</div>
         </div>
         <div class="erow">
-            <div>interact_booking_calendar<span class="tag">轉換</span></div><div>點擊 / 聚焦日曆</div><div>標記為轉換</div>
+            <div>tool_complete<span class="tag">關鍵事件</span></div>
+            <div>按下「檢查並產出時間表」「換算六大類餐盤份量」或完成評估看到結果（附帶 <code>tool_id</code>、分數／熱量／警示數）</div>
+            <div>標記為關鍵事件（算完測率）</div>
         </div>
         <div class="erow">
-            <div>click_line_booking<span class="tag">轉換</span></div><div>點「加 LINE 直接預約」</div><div>標記為轉換</div>
+            <div>result_share<span class="tag">關鍵事件</span></div>
+            <div>點擊「複製時間表結果」「複製餐盤份量結果」或「列印 / 存為 PDF」</div>
+            <div>標記為關鍵事件</div>
+        </div>
+        <div class="erow">
+            <div>cta_line_click<span class="tag">關鍵事件</span></div>
+            <div>全站點擊任何 <code>lin.ee</code> 加 LINE@ 按鈕或工具結果頁「預約諮詢」按鈕（自動附帶落地 UTM）</div>
+            <div>標記為關鍵事件（核心轉換）</div>
+        </div>
+        <div class="erow">
+            <div>click_line_booking<span class="tag">關鍵事件</span></div>
+            <div><code>contact.html</code> 點擊「加 LINE 直接預約」</div>
+            <div>標記為關鍵事件</div>
+        </div>
+        <div class="erow">
+            <div>interact_booking_calendar<span class="tag">關鍵事件</span></div>
+            <div><code>contact.html</code> 點擊／聚焦 Google 預約日曆</div>
+            <div>標記為關鍵事件</div>
+        </div>
+        <div class="erow">
+            <div>view_booking_calendar<span class="tag tag--sub">參考</span></div>
+            <div><code>contact.html</code> 預約日曆滾動進視窗</div>
+            <div>曝光參考，可不設轉換</div>
+        </div>
+    </div>
+
+    <h2>三、社群導流 UTM 網址產生器</h2>
+    <div class="card">
+        <p style="margin-top:0;font-size:.92rem;color:var(--muted);">貼在 IG 個人檔案、Threads 貼文或 LINE 推播的網址一律使用下方產生的 UTM 連結，避免被歸類為 <code>Direct（直接流量）</code>。</p>
+        <div class="utm-presets">
+            <button type="button" data-preset="threads">Threads 貼文</button>
+            <button type="button" data-preset="ig_bio">IG 個人檔案</button>
+            <button type="button" data-preset="ig_story">IG 限時動態</button>
+            <button type="button" data-preset="line_push">LINE 官方帳號推播</button>
+            <button type="button" data-preset="fb_post">Facebook 貼文</button>
+        </div>
+        <div class="utm-grid">
+            <div class="utm-field">
+                <label for="u-domain">網站網域（含 https://）</label>
+                <input id="u-domain" type="url" value="">
+            </div>
+            <div class="utm-field">
+                <label for="u-page">導流目標頁面</label>
+                <select id="u-page">
+                    <option value="/supplement-planner.html">T01 保健品防護與規劃員 (/supplement-planner.html)</option>
+                    <option value="/tdee.html">T03 我的餐盤 TDEE 計算機 (/tdee.html)</option>
+                    <option value="/growth.html">T02 孩童生長曲線 (/growth.html)</option>
+                    <option value="/quiz.html">T04 營養需求檢測 (/quiz.html)</option>
+                    <option value="/contact.html">一對一預約諮詢頁 (/contact.html)</option>
+                    <option value="/index.html">網站首頁 (/index.html)</option>
+                </select>
+            </div>
+            <div class="utm-field">
+                <label for="u-source">utm_source（來源平台）</label>
+                <input id="u-source" type="text" value="threads">
+            </div>
+            <div class="utm-field">
+                <label for="u-medium">utm_medium（媒介）</label>
+                <input id="u-medium" type="text" value="social">
+            </div>
+            <div class="utm-field">
+                <label for="u-campaign">utm_campaign（活動名稱）</label>
+                <input id="u-campaign" type="text" value="t01_launch">
+            </div>
+            <div class="utm-field">
+                <label for="u-content">utm_content（選填：貼文版本／位置）</label>
+                <input id="u-content" type="text" placeholder="例如：bio_link 或 reel_01">
+            </div>
+        </div>
+        <div class="utm-out" id="utm-output"></div>
+        <button type="button" class="btn-copy" id="utm-copy-btn">複製 UTM 推廣網址</button>
+    </div>
+
+    <h2>四、每週固定看 3 張 GA4 報表</h2>
+    <div class="step">
+        <div class="num">1</div>
+        <div>
+            <h3>流量開發（Traffic Acquisition）</h3>
+            <p><span class="path">報表 ▸ 獲客 ▸ 流量開發</span>：觀察流量是來自 Google 自然搜尋（Organic Search）、Threads／IG（Social）還是 LINE 推播。</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="num">2</div>
+        <div>
+            <h3>網頁與畫面互動率</h3>
+            <p><span class="path">報表 ▸ 參與度 ▸ 網頁與畫面</span>：檢視每支工具頁的<strong>互動率</strong>（工具頁健康標準建議 <strong>&gt; 60%</strong>）與平均參與時間。</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="num">3</div>
+        <div>
+            <h3>工具轉換漏斗探索（Funnel Exploration）</h3>
+            <p><span class="path">探索 ▸ 漏斗探索</span>：建立 4 步驟漏斗 <code>page_view</code> → <code>tool_start</code> → <code>tool_complete</code> → <code>cta_line_click</code>，並以 <code>tool_id</code> 作為細分維度，一眼找出使用者在哪一步流失。</p>
         </div>
     </div>
 
     <footer>
-        內部參考文件 · 對應程式碼見 <code>contact.html</code> 內聯 script 的 <code>trackBookingEvent()</code><br>
-        更新日期：2026-07-27
+        Kidson 營養師內部參考文件 · 對應共用模組見 <code>js/ga4-tools.js</code>
     </footer>
 </div>
+
+<script src="js/ga4-tools.js"></script>
+<script>
+  (function () {
+    const domainEl = document.getElementById('u-domain');
+    const pageEl = document.getElementById('u-page');
+    const sourceEl = document.getElementById('u-source');
+    const mediumEl = document.getElementById('u-medium');
+    const campaignEl = document.getElementById('u-campaign');
+    const contentEl = document.getElementById('u-content');
+    const outEl = document.getElementById('utm-output');
+    const copyBtn = document.getElementById('utm-copy-btn');
+
+    const defaultOrigin = (window.location.origin && /^https?:/.test(window.location.origin))
+      ? window.location.origin
+      : 'https://kidsondietitian.com';
+    domainEl.value = defaultOrigin;
+
+    const PRESETS = {
+      threads: { source: 'threads', medium: 'social', campaign: 't01_launch', content: 'post' },
+      ig_bio: { source: 'instagram', medium: 'social', campaign: 'profile_bio', content: 'bio_link' },
+      ig_story: { source: 'instagram', medium: 'social', campaign: 'story_promo', content: 'story_link' },
+      line_push: { source: 'line', medium: 'messaging', campaign: 'line_broadcast', content: 'richmenu' },
+      fb_post: { source: 'facebook', medium: 'social', campaign: 'fb_post', content: 'feed' }
+    };
+
+    function renderUtm() {
+      const base = (domainEl.value || defaultOrigin).replace(/\/+$/, '') + pageEl.value;
+      try {
+        outEl.textContent = window.KidsonGA4.buildUtmUrl(base, {
+          source: sourceEl.value,
+          medium: mediumEl.value,
+          campaign: campaignEl.value,
+          content: contentEl.value
+        });
+      } catch (_) {
+        outEl.textContent = '請輸入有效網址（需包含 https://）';
+      }
+    }
+
+    document.querySelectorAll('.utm-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        sourceEl.value = p.source;
+        mediumEl.value = p.medium;
+        campaignEl.value = p.campaign;
+        contentEl.value = p.content;
+        renderUtm();
+      });
+    });
+
+    [domainEl, pageEl, sourceEl, mediumEl, campaignEl, contentEl].forEach(el => {
+      el.addEventListener('input', renderUtm);
+      el.addEventListener('change', renderUtm);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const txt = outEl.textContent;
+      if (!txt || !txt.startsWith('http')) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        copyBtn.textContent = '✓ 已複製 UTM 推廣網址';
+        setTimeout(() => { copyBtn.textContent = '複製 UTM 推廣網址'; }, 2000);
+      } catch (_) {}
+    });
+
+    renderUtm();
+  })();
+</script>
 </body>
 </html>

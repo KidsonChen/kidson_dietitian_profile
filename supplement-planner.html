@@ -522,10 +522,20 @@
               </div>
 
               <div class="d-flex flex-wrap gap-2 mt-4 no-print">
-                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約 1:1 保健品健檢諮詢</a>
-                <a href="https://drnutrii.1shop.tw/HUG" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary"><i class="fas fa-bag-shopping me-2"></i>查看 Kidson 嚴選保健品</a>
-                <a href="quiz.html" class="btn btn-outline-primary"><i class="fas fa-clipboard-list me-2"></i>做 7 題保健食品推薦檢測</a>
-                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+                <a href="https://lin.ee/ZDUOvpG" target="_blank" rel="noopener noreferrer"
+                   class="btn btn-primary" data-ga-cta="line" data-ga-placement="result_banner">
+                  <i class="fab fa-line me-2"></i>加 LINE@ 領完整健檢建議
+                </a>
+                <a href="contact.html" class="btn btn-outline-primary"
+                   data-ga-cta="booking" data-ga-placement="result_banner">
+                  <i class="fas fa-calendar-check me-2"></i>預約 1:1 保健品健檢諮詢
+                </a>
+                <button type="button" id="sp-copy-result" class="btn btn-outline-primary" data-ga-handled="1">
+                  <i class="fas fa-copy me-1"></i>複製時間表結果
+                </button>
+                <a href="https://drnutrii.1shop.tw/HUG" target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><i class="fas fa-bag-shopping me-2"></i>查看 Kidson 嚴選保健品</a>
+                <a href="quiz.html" class="btn btn-ghost"><i class="fas fa-clipboard-list me-2"></i>做 7 題保健食品推薦檢測</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost" data-ga-share="print_pdf"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
               </div>
             </div>
           </section>
@@ -575,10 +585,15 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ga4-tools.js"></script>
   <script src="js/supplement-planner.js"></script>
   <script>
     (function () {
       const { MEDICATIONS, CONDITIONS, SUPPLEMENTS, SHOP_URL, analyze } = window.SupplementPlanner;
+      const tracker = window.KidsonGA4
+        ? window.KidsonGA4.createToolTracker({ toolId: 't01_supplement_planner', toolName: '保健品防護與規劃員' })
+        : null;
+      let lastAnalysis = null;
 
       // 1. 渲染處方藥
       document.getElementById('med-grid').innerHTML = MEDICATIONS.map(m => `
@@ -651,9 +666,14 @@
         document.getElementById('sup-count').textContent = `已選 ${sCount} 瓶`;
         if (sCount > 0) errEl.style.display = 'none';
       }
-      form.addEventListener('change', updateCounts);
+      form.addEventListener('change', (e) => {
+        updateCounts();
+        if (tracker && e && e.target && e.target.matches('input[type="checkbox"]')) {
+          tracker.trackStart({ trigger_group: e.target.name || 'checkbox' });
+        }
+      });
 
-      function runAnalysis(shouldScroll) {
+      function runAnalysis(shouldScroll, meta) {
         const medIds = Array.from(form.querySelectorAll('input[name="med"]:checked')).map(i => i.value);
         const condIds = Array.from(form.querySelectorAll('input[name="cond"]:checked')).map(i => i.value);
         const supIds = Array.from(form.querySelectorAll('input[name="sup"]:checked')).map(i => i.value);
@@ -666,6 +686,7 @@
         errEl.style.display = 'none';
 
         const res = analyze({ medIds, condIds, supIds });
+        lastAnalysis = res;
 
         // A. 渲染紅燈 / 黃燈警示
         const alertsWrap = document.getElementById('alerts-wrap');
@@ -792,6 +813,17 @@
         }
 
         resultEl.classList.add('show');
+        if (tracker && !(meta && meta.silent)) {
+          tracker.trackStart({ trigger_group: (meta && meta.isDemo) ? 'demo' : 'submit' });
+          tracker.trackComplete({
+            med_count: medIds.length,
+            cond_count: condIds.length,
+            sup_count: supIds.length,
+            red_alert_count: res.redAlerts.length,
+            yellow_alert_count: res.yellowAlerts.length,
+            is_demo: Boolean(meta && meta.isDemo)
+          });
+        }
         if (shouldScroll) {
           resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -799,18 +831,62 @@
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        runAnalysis(true);
+        runAnalysis(true, { isDemo: false });
       });
 
+      // 複製時間表文字結果 + GA4 result_share 事件
+      const copyBtn = document.getElementById('sp-copy-result');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          if (!lastAnalysis) return;
+          const lines = ['【Kidson 營養師｜保健品不打架時間表】'];
+          if (lastAnalysis.redAlerts.length > 0) {
+            lines.push(`⚠️ 紅燈禁忌 ${lastAnalysis.redAlerts.length} 項：` + lastAnalysis.redAlerts.map(a => a.title).join('、'));
+          }
+          if (lastAnalysis.yellowAlerts.length > 0) {
+            lines.push(`⚡ 黃燈需錯開 ${lastAnalysis.yellowAlerts.length} 項：` + lastAnalysis.yellowAlerts.map(a => a.title).join('、'));
+          }
+          lastAnalysis.SLOTS.forEach(sl => {
+            const list = lastAnalysis.schedule[sl.id];
+            if (list && list.length > 0) {
+              lines.push(`${sl.time}（${sl.sub}）：${list.map(it => it.name).join('、')}`);
+            }
+          });
+          lines.push('工具連結：' + window.location.href.split('?')[0]);
+          const text = lines.join('\n');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            const origHtml = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check me-1"></i>已複製時間表';
+            setTimeout(() => { copyBtn.innerHTML = origHtml; }, 2200);
+          } catch (_) { /* 忽略不支援剪貼簿環境 */ }
+          if (tracker) {
+            tracker.trackShare('copy_text', {
+              sup_count: lastAnalysis.sups.length,
+              red_alert_count: lastAnalysis.redAlerts.length
+            });
+          }
+        });
+      }
+
       // 帶入常見範例（Statin + 甲狀腺藥 + 紅麴 + 魚油 + 雙效鐵 + 海藻鈣 + 晚安膠囊 + 他牌葉黃素 + 黃金葉黃素）
-      document.getElementById('load-demo-btn').addEventListener('click', () => {
+      document.getElementById('load-demo-btn').addEventListener('click', (e) => {
         form.reset();
         ['med_statin', 'med_thyroid', 'sup_dr_redyeast', 'sup_dr_epa', 'sup_dr_iron', 'sup_dr_ca', 'sup_dr_sleep', 'sup_dr_lutein', 'sup_ext_lutein'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.checked = true;
         });
         updateCounts();
-        runAnalysis(true);
+        runAnalysis(true, { isDemo: true, silent: !e.isTrusted });
       });
 
       if (new URLSearchParams(window.location.search).get('demo') === '1') {
@@ -819,9 +895,11 @@
 
       document.getElementById('sp-reset').addEventListener('click', () => {
         form.reset();
+        lastAnalysis = null;
         errEl.style.display = 'none';
         resultEl.classList.remove('show');
         updateCounts();
+        if (tracker) tracker.resetStart();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     })();

@@ -156,10 +156,10 @@
               </div>
 
               <div class="d-flex flex-wrap gap-2 mt-4 no-print">
-                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
+                <a href="contact.html" class="btn btn-primary" data-ga-cta="booking" data-ga-placement="result_banner"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
                 <a href="article-7-iddsi.html" class="btn btn-outline-primary"><i class="fas fa-book-open me-2"></i>閱讀 IDDSI 完整衛教指南</a>
                 <a href="mna.html" class="btn btn-outline-primary"><i class="fas fa-clipboard-list me-2"></i>接著做迷你營養評估 (MNA)</a>
-                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+                <button type="button" onclick="window.print()" class="btn btn-ghost" data-ga-share="print_pdf"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
               </div>
             </div>
           </section>
@@ -209,9 +209,13 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ga4-tools.js"></script>
   <script src="js/iddsi.js"></script>
   <script>
     (function () {
+      const tracker = window.KidsonGA4
+        ? window.KidsonGA4.createToolTracker({ toolId: 't05_eat10', toolName: 'EAT-10 吞嚥困難評估' })
+        : null;
       const QUESTIONS = [
         { id: 1, text: '吞嚥問題是否導致我的體重下降', short: '體重下降' },
         { id: 2, text: '吞嚥問題是否干擾我外出用餐', short: '干擾外出用餐' },
@@ -270,7 +274,10 @@
         if (answered === QUESTIONS.length) errEl.style.display = 'none';
       }
 
-      form.addEventListener('change', updateProgress);
+      form.addEventListener('change', function () {
+        updateProgress();
+        if (tracker) tracker.trackStart({ trigger: 'answer' });
+      });
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -360,6 +367,10 @@
         adviceList.innerHTML = advices.map(a => `<li>${a}</li>`).join('');
 
         resultEl.classList.add('show');
+        if (tracker) {
+          tracker.trackStart({ trigger: 'submit' });
+          tracker.trackComplete({ score: total, risk_level: total < 3 ? 'low' : total < 15 ? 'moderate' : 'high' });
+        }
         resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
@@ -369,6 +380,7 @@
         resultEl.classList.remove('show');
         container.querySelectorAll('.eat-item').forEach(el => el.classList.remove('is-unanswered'));
         updateProgress();
+        if (tracker) tracker.resetStart();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     })();
