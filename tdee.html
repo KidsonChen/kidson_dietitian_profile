@@ -102,6 +102,119 @@
       border-color: var(--pine-2);
       box-shadow: 0 0 0 0.2rem rgba(43, 97, 80, 0.12);
     }
+    .tdee-choice {
+      position: relative;
+      margin-bottom: 0.15rem;
+    }
+    .tdee-choice-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.62rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #FBFCFA;
+      color: var(--ink);
+      text-align: left;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .tdee-choice-trigger:hover,
+    .tdee-choice-trigger[aria-expanded="true"] {
+      border-color: var(--pine-2);
+      background: var(--mist);
+      box-shadow: 0 0 0 0.2rem rgba(43, 97, 80, 0.08);
+    }
+    .tdee-choice-current {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      line-height: 1.35;
+    }
+    .tdee-choice-current strong {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .tdee-choice-current small {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+    }
+    .tdee-choice-trigger i {
+      flex: 0 0 auto;
+      color: var(--pine-2);
+      transition: transform 0.22s var(--ease);
+    }
+    .tdee-choice-trigger[aria-expanded="true"] i {
+      transform: rotate(180deg);
+    }
+    .tdee-choice-menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      max-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: max-height 0.28s var(--ease), margin-top 0.28s var(--ease), opacity 0.18s ease, transform 0.28s var(--ease);
+      pointer-events: none;
+    }
+    .tdee-choice.open .tdee-choice-menu {
+      max-height: 520px;
+      margin-top: 0.55rem;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .tdee-choice-option {
+      min-width: 0;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.15rem;
+      padding: 0.55rem 0.62rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--color-text);
+      text-align: left;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s var(--ease);
+    }
+    .tdee-choice-option:hover,
+    .tdee-choice-option:focus-visible {
+      border-color: var(--brass);
+      background: var(--mist);
+      transform: translateY(-1px);
+    }
+    .tdee-choice-option.active {
+      border-color: var(--pine);
+      background: var(--pine);
+      color: #fff;
+    }
+    .tdee-choice-option strong {
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    .tdee-choice-option small {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      color: var(--color-text-muted);
+    }
+    .tdee-choice-option.active small {
+      color: rgba(255, 255, 255, 0.78);
+    }
     .tdee-input-column .btn {
       width: 100%;
     }
@@ -524,20 +637,35 @@
 
               <!-- 2. 日常活動量 -->
               <div class="tdee-section-label"><i class="fas fa-person-running"></i>二、日常活動量（決定 TDEE 係數）</div>
-              <div class="mb-4">
-                <select class="form-select" id="t-activity" aria-label="日常活動量"></select>
+              <div class="tdee-choice mb-4" id="choice-activity">
+                <button type="button" class="tdee-choice-trigger" id="t-activity-trigger" aria-expanded="false" aria-controls="t-activity-menu">
+                  <span class="tdee-choice-current" id="t-activity-current"></span>
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="tdee-choice-menu" id="t-activity-menu" role="listbox" aria-label="日常活動量"></div>
+                <select class="d-none" id="t-activity" aria-hidden="true" tabindex="-1"></select>
               </div>
 
               <!-- 3. 體重目標 -->
               <div class="tdee-section-label"><i class="fas fa-bullseye"></i>三、體重與體態目標</div>
-              <div class="mb-4">
-                <select class="form-select" id="t-goal" aria-label="體重與體態目標"></select>
+              <div class="tdee-choice mb-4" id="choice-goal">
+                <button type="button" class="tdee-choice-trigger" id="t-goal-trigger" aria-expanded="false" aria-controls="t-goal-menu">
+                  <span class="tdee-choice-current" id="t-goal-current"></span>
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="tdee-choice-menu" id="t-goal-menu" role="listbox" aria-label="體重與體態目標"></div>
+                <select class="d-none" id="t-goal" aria-hidden="true" tabindex="-1"></select>
               </div>
 
               <!-- 4. 蛋白質需求係數 -->
               <div class="tdee-section-label"><i class="fas fa-dumbbell"></i>四、蛋白質需求係數（依族群與目標切換）</div>
-              <div class="mb-4">
-                <select class="form-select" id="t-protein" aria-label="蛋白質需求係數"></select>
+              <div class="tdee-choice mb-4" id="choice-protein">
+                <button type="button" class="tdee-choice-trigger" id="t-protein-trigger" aria-expanded="false" aria-controls="t-protein-menu">
+                  <span class="tdee-choice-current" id="t-protein-current"></span>
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="tdee-choice-menu" id="t-protein-menu" role="listbox" aria-label="蛋白質需求係數"></div>
+                <select class="d-none" id="t-protein" aria-hidden="true" tabindex="-1"></select>
               </div>
 
               <div class="d-flex flex-wrap gap-2 pt-3 border-top no-print">
@@ -740,6 +868,129 @@
         <option value="${p.id}" ${p.id === 'cut' ? 'selected' : ''}>${p.label} — ${p.range} · ${p.desc}</option>
       `).join('');
 
+      function setupChoice(selectId, choiceId, currentId, menuId, getOptions) {
+        const select = document.getElementById(selectId);
+        const choice = document.getElementById(choiceId);
+        const trigger = choice.querySelector('.tdee-choice-trigger');
+        const current = document.getElementById(currentId);
+        const menu = document.getElementById(menuId);
+
+        const options = getOptions();
+        menu.innerHTML = options.map((option) => `
+          <button type="button"
+            class="tdee-choice-option"
+            role="option"
+            data-value="${option.value}"
+            aria-selected="${option.value === select.value}">
+            <strong>${option.title}</strong>
+            <small>${option.detail}</small>
+          </button>
+        `).join('');
+
+        function syncChoice() {
+          const selected = options.find((option) => option.value === select.value) || options[0];
+          current.innerHTML = `<strong>${selected.title}</strong><small>${selected.detail}</small>`;
+          menu.querySelectorAll('.tdee-choice-option').forEach((button) => {
+            const active = button.dataset.value === select.value;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        }
+
+        function closeChoice() {
+          choice.classList.remove('open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        trigger.addEventListener('click', () => {
+          const willOpen = !choice.classList.contains('open');
+          document.querySelectorAll('.tdee-choice.open').forEach((openChoice) => {
+            if (openChoice !== choice) {
+              openChoice.classList.remove('open');
+              openChoice.querySelector('.tdee-choice-trigger').setAttribute('aria-expanded', 'false');
+            }
+          });
+          choice.classList.toggle('open', willOpen);
+          trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (willOpen) {
+            menu.querySelector('.tdee-choice-option.active')?.focus();
+          }
+        });
+
+        trigger.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            trigger.click();
+          }
+          if (event.key === 'Escape') {
+            closeChoice();
+          }
+        });
+
+        menu.addEventListener('click', (event) => {
+          const button = event.target.closest('.tdee-choice-option');
+          if (!button) return;
+          select.value = button.dataset.value;
+          syncChoice();
+          closeChoice();
+          trigger.focus();
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+
+        menu.addEventListener('keydown', (event) => {
+          const buttons = [...menu.querySelectorAll('.tdee-choice-option')];
+          const index = buttons.indexOf(document.activeElement);
+          if (event.key === 'Escape') {
+            closeChoice();
+            trigger.focus();
+          }
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+            event.preventDefault();
+            buttons[Math.min(index + 1, buttons.length - 1)]?.focus();
+          }
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            buttons[Math.max(index - 1, 0)]?.focus();
+          }
+        });
+
+        select.addEventListener('change', syncChoice);
+        syncChoice();
+        return { syncChoice, closeChoice };
+      }
+
+      setupChoice('t-activity', 'choice-activity', 't-activity-current', 't-activity-menu', () =>
+        ACTIVITY_LEVELS.map((a) => ({
+          value: String(a.mult),
+          title: `${a.label}（×${a.mult}）`,
+          detail: a.desc
+        }))
+      );
+
+      setupChoice('t-goal', 'choice-goal', 't-goal-current', 't-goal-menu', () =>
+        Object.values(GOALS).map((g) => ({
+          value: g.id,
+          title: g.label,
+          detail: g.sub
+        }))
+      );
+
+      setupChoice('t-protein', 'choice-protein', 't-protein-current', 't-protein-menu', () =>
+        Object.values(PROTEIN_MODES).map((p) => ({
+          value: p.id,
+          title: p.label,
+          detail: `${p.range} · ${p.desc}`
+        }))
+      );
+
+      document.addEventListener('click', (event) => {
+        if (event.target.closest('.tdee-choice')) return;
+        document.querySelectorAll('.tdee-choice.open').forEach((choice) => {
+          choice.classList.remove('open');
+          choice.querySelector('.tdee-choice-trigger').setAttribute('aria-expanded', 'false');
+        });
+      });
+
       // 渲染飲食法切換器（依指定順序，避免 '211' 數字鍵被自動提前）
       const dietSwitcher = document.getElementById('diet-switcher');
       dietSwitcher.innerHTML = DIET_PLAN_ORDER.map(id => {
@@ -763,7 +1014,9 @@
         if (tracker) tracker.trackStart({ trigger_field: 'goal' });
         const g = GOALS[e.target.value];
         if (g && g.defaultPro) {
-          document.getElementById('t-protein').value = g.defaultPro;
+          const proteinSelect = document.getElementById('t-protein');
+          proteinSelect.value = g.defaultPro;
+          proteinSelect.dispatchEvent(new Event('change', { bubbles: true }));
         }
         if (hasCalculated) renderResult(false, { track: false });
       });
@@ -940,7 +1193,9 @@
       liveProBar.addEventListener('click', (e) => {
         const btn = e.target.closest('.live-pro-btn');
         if (!btn) return;
-        document.getElementById('t-protein').value = btn.dataset.pro;
+        const proteinSelect = document.getElementById('t-protein');
+        proteinSelect.value = btn.dataset.pro;
+        proteinSelect.dispatchEvent(new Event('change', { bubbles: true }));
         renderResult(false, { track: true, trigger: 'protein_switch' });
       });
 
