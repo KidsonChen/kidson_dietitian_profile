@@ -1,0 +1,642 @@
+/* ============================================================
+   餐點分析（食物營養計算器）— Clinical Botanical 整合樣式
+   完全封裝於 .meal-analyzer 下，不與 Bootstrap 或全站 style.css 衝突
+   ============================================================ */
+
+#error-banner {
+  display: none;
+  background: #B83A31;
+  color: #fff;
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 0.92rem;
+  position: relative;
+  z-index: 25;
+}
+
+.ma-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.32rem 0.95rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.84rem;
+}
+
+.ma-status-pill.warning {
+  background: rgba(212, 136, 6, 0.28);
+  border-color: rgba(253, 230, 138, 0.55);
+  color: #FEF3C7;
+}
+
+/* ---- 頁面標頭精簡高度，讓雙欄滑動工作區更容易滿版檢視 ---- */
+.meal-header {
+  min-height: 230px;
+  padding: calc(var(--nav-h, 72px) + 32px) 1.5rem 36px;
+}
+
+.meal-analyzer.section {
+  padding: 28px 0 56px;
+}
+
+/* ---- 雙欄獨立滑動容器 ---- */
+.meal-analyzer .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 992px) {
+  .meal-analyzer .col-left,
+  .meal-analyzer .col-right {
+    height: calc(100vh - var(--nav-h, 72px) - 48px);
+    min-height: 560px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sage) transparent;
+  }
+
+  .meal-analyzer .col-left::-webkit-scrollbar,
+  .meal-analyzer .col-right::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .meal-analyzer .col-left::-webkit-scrollbar-track,
+  .meal-analyzer .col-right::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .meal-analyzer .col-left::-webkit-scrollbar-thumb,
+  .meal-analyzer .col-right::-webkit-scrollbar-thumb {
+    background: var(--sage);
+    border-radius: 999px;
+  }
+
+  .meal-analyzer .col-left::-webkit-scrollbar-thumb:hover,
+  .meal-analyzer .col-right::-webkit-scrollbar-thumb:hover {
+    background: var(--pine-2);
+  }
+}
+
+.meal-analyzer .ma-card {
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.meal-analyzer .ma-card + .ma-card {
+  margin-top: 1.25rem;
+}
+
+.meal-analyzer .ma-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.meal-analyzer .ma-card-head h2 {
+  font-family: var(--font-serif-tc);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+.meal-analyzer .ma-card-head small {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+/* ---- 搜尋框與下拉 ---- */
+.meal-analyzer .search-wrapper {
+  position: relative;
+}
+
+.meal-analyzer #search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.65rem;
+  border: 1.5px solid #CCD5CD;
+  border-radius: var(--radius-sm);
+  background: #FBFCFA;
+  color: var(--ink);
+  font-size: 0.98rem;
+  min-height: 46px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.meal-analyzer #search-input:focus {
+  border-color: var(--pine-2);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(43, 97, 80, 0.12);
+}
+
+.meal-analyzer .search-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.meal-analyzer .quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.meal-analyzer .quick-chip {
+  border: 1px solid var(--line);
+  background: var(--mist);
+  color: var(--pine);
+  border-radius: var(--radius-full);
+  padding: 0.2rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.meal-analyzer .quick-chip:hover {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #fff;
+}
+
+.meal-analyzer #search-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 120;
+  list-style: none;
+  padding: 0.35rem;
+  margin: 0;
+}
+
+.meal-analyzer .search-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  gap: 0.5rem;
+  min-height: 44px;
+  transition: background 0.15s ease;
+}
+
+.meal-analyzer .search-result-item:hover {
+  background: var(--mist);
+}
+
+.meal-analyzer .search-result-item .food-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  flex: 1;
+}
+
+.meal-analyzer .search-result-item .food-category {
+  font-size: 0.74rem;
+  color: var(--pine);
+  background: var(--mist-2);
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.meal-analyzer .search-no-result,
+.meal-analyzer .search-hint,
+.meal-analyzer .search-error {
+  padding: 0.75rem 0.9rem;
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+}
+
+.meal-analyzer .search-error { color: #B83A31; }
+.meal-analyzer .search-hint {
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+}
+
+/* ---- 食物清單 ---- */
+.meal-analyzer #food-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.meal-analyzer .food-list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+}
+
+.meal-analyzer .food-info {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.meal-analyzer .food-info .food-name {
+  display: block;
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.meal-analyzer .food-info .food-category {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.meal-analyzer .serving-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.meal-analyzer .serving-visual-select {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #CCD5CD;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  min-height: 38px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  max-width: 155px;
+}
+
+.meal-analyzer .serving-input {
+  width: 74px;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #CCD5CD;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  text-align: right;
+  min-height: 38px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.meal-analyzer .serving-input.input-error {
+  border-color: #B83A31;
+}
+
+.meal-analyzer .serving-unit {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.meal-analyzer .field-error {
+  display: block;
+  font-size: 0.75rem;
+  color: #B83A31;
+  width: 100%;
+}
+
+.meal-analyzer .btn-remove {
+  border: 1px solid #F0B8B3;
+  background: #FFF4F3;
+  color: #A62B23;
+  border-radius: var(--radius-full);
+  padding: 0.32rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.meal-analyzer .btn-remove:hover {
+  background: #B83A31;
+  border-color: #B83A31;
+  color: #fff;
+}
+
+.meal-analyzer #food-list-empty,
+.meal-analyzer #nutrition-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 2rem 1rem;
+  font-size: 0.94rem;
+  background: var(--mist);
+  border: 1px dashed var(--sage);
+  border-radius: var(--radius-md);
+  margin: 0;
+}
+
+.meal-analyzer .food-list-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.9rem;
+}
+
+.meal-analyzer .ma-btn-danger {
+  border: 1px solid #F0B8B3;
+  background: #FFF4F3;
+  color: #A62B23;
+  border-radius: var(--radius-full);
+  padding: 0.4rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.meal-analyzer .ma-btn-danger:hover:not(:disabled) {
+  background: #B83A31;
+  border-color: #B83A31;
+  color: #fff;
+}
+
+.meal-analyzer .ma-btn-danger:disabled,
+.meal-analyzer button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---- 總熱量 + 三大營養素摘要 ---- */
+.meal-analyzer .calories-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--pine);
+  border-radius: var(--radius-md);
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.meal-analyzer .calories-label {
+  font-size: 0.88rem;
+  color: var(--brass-light);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.meal-analyzer #total-calories {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.ma-macro-bar {
+  display: flex;
+  height: 10px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--line);
+  margin-bottom: 0.75rem;
+}
+
+.ma-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.ma-macro-item {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+}
+
+.ma-macro-item small {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+.ma-macro-item small i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ma-macro-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+.ma-macro-item strong span {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-left: 0.25rem;
+}
+
+/* ---- 控制列 ---- */
+.meal-analyzer .display-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.meal-analyzer .toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--mist);
+  border: 1px solid var(--line);
+}
+
+.meal-analyzer .toggle-label input[type="checkbox"] {
+  accent-color: var(--pine);
+  width: 16px;
+  height: 16px;
+}
+
+/* ---- 營養素分組表格 ---- */
+.meal-analyzer .nutrient-group {
+  margin-bottom: 1.35rem;
+}
+
+.meal-analyzer .group-label {
+  font-family: var(--font-serif-tc);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--pine);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.meal-analyzer .nutrient-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.meal-analyzer .nutrient-table tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.meal-analyzer .nutrient-table tr:last-child {
+  border-bottom: none;
+}
+
+.meal-analyzer .nutrient-table tr:hover {
+  background: var(--mist);
+}
+
+.meal-analyzer .nutrient-label {
+  padding: 0.52rem 0.35rem;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.meal-analyzer .nutrient-value {
+  padding: 0.52rem 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.meal-analyzer .missing-data {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* 胺基酸專區 */
+.meal-analyzer .amino-acids-section {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brass);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+/* 個別食物明細 */
+.meal-analyzer #food-details {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+
+.meal-analyzer .food-detail-item {
+  margin-bottom: 0.85rem;
+  padding: 0.95rem 1.1rem;
+  background: var(--mist);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+.meal-analyzer .food-detail-title {
+  font-family: var(--font-serif-tc);
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--pine);
+}
+
+.meal-analyzer .detail-table td {
+  padding: 0.32rem 0.25rem;
+  font-size: 0.85rem;
+}
+
+.meal-analyzer .detail-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 9998;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 991px) {
+  .meal-analyzer .layout {
+    grid-template-columns: 1fr;
+  }
+  .meal-analyzer .col-left {
+    position: static;
+  }
+}
+
+@media (max-width: 576px) {
+  .ma-macro-grid {
+    grid-template-columns: 1fr;
+  }
+}
