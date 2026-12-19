@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-0JX194EGE5');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>產孕婦飲食建議（熱量・孕期增重・妊娠糖尿病 GDM） | Kidson營養師</title>
+  <meta name="description" content="依台灣第八版 DRIs、IOM 孕期增重標準與妊娠糖尿病（GDM）指引，輸入身高、孕前體重與孕期／哺乳期，自動計算每日建議熱量、三大營養素、建議總增重與每週增重速度，並提供 GDM 醣份分配與血糖目標。">
+  <meta name="keywords" content="孕婦飲食建議,孕期熱量計算,孕期增重標準,每週增重,哺乳期熱量,妊娠糖尿病飲食,GDM醣份分配,台灣DRIs孕婦">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/maternal.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="產孕婦飲食建議與 GDM 控糖規劃 | Kidson營養師">
+  <meta property="og:description" content="自動計算孕期／哺乳期每日熱量、三大營養素、建議增重與每週增重速度，勾選 GDM 即刻產出 3 正餐＋3 點心控糖醣份表。">
+  <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/assessment.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    /* ---- 產孕婦飲食建議專用樣式 ---- */
+    .mat-sec-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--pine);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mat-seg { display: grid; gap: 0.55rem; }
+    .mat-seg--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mat-seg--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mat-seg--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .mat-opt { position: relative; }
+    .mat-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .mat-opt label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #FBFCFA;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .mat-opt label strong { font-size: 0.92rem; color: var(--ink); line-height: 1.35; }
+    .mat-opt label small { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.15rem; line-height: 1.4; }
+    .mat-opt label:hover { border-color: var(--pine-2); background: var(--mist); }
+    .mat-opt input:checked + label {
+      background: var(--pine);
+      border-color: var(--pine);
+      box-shadow: 0 4px 12px rgba(16, 38, 29, 0.14);
+    }
+    .mat-opt input:checked + label strong { color: #fff; }
+    .mat-opt input:checked + label small { color: rgba(255, 255, 255, 0.82); }
+    .mat-opt input:focus-visible + label { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+    .mat-choice {
+      position: relative;
+    }
+    .mat-choice-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.62rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #FBFCFA;
+      color: var(--ink);
+      text-align: left;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .mat-choice-trigger:hover,
+    .mat-choice-trigger[aria-expanded="true"] {
+      border-color: var(--pine-2);
+      background: var(--mist);
+      box-shadow: 0 0 0 0.2rem rgba(43, 97, 80, 0.08);
+    }
+    .mat-choice-current {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      line-height: 1.35;
+    }
+    .mat-choice-current strong { font-size: 0.9rem; color: var(--ink); }
+    .mat-choice-current small {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+    }
+    .mat-choice-trigger i {
+      flex: 0 0 auto;
+      color: var(--pine-2);
+      transition: transform 0.22s var(--ease);
+    }
+    .mat-choice-trigger[aria-expanded="true"] i { transform: rotate(180deg); }
+    .mat-choice-menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      max-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: max-height 0.28s var(--ease), margin-top 0.28s var(--ease), opacity 0.18s ease, transform 0.28s var(--ease);
+      pointer-events: none;
+    }
+    .mat-choice.open .mat-choice-menu {
+      max-height: 520px;
+      margin-top: 0.55rem;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .mat-choice-option {
+      min-width: 0;
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.15rem;
+      padding: 0.55rem 0.62rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--color-text);
+      text-align: left;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s var(--ease);
+    }
+    .mat-choice-option:hover,
+    .mat-choice-option:focus-visible {
+      border-color: var(--brass);
+      background: var(--mist);
+      transform: translateY(-1px);
+    }
+    .mat-choice-option.active {
+      border-color: var(--pine);
+      background: var(--pine);
+      color: #fff;
+    }
+    .mat-choice-option strong { font-size: 0.82rem; line-height: 1.35; }
+    .mat-choice-option small {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      color: var(--color-text-muted);
+    }
+    .mat-choice-option.active small { color: rgba(255, 255, 255, 0.78); }
+
+    .maternal-workspace {
+      display: grid;
+      grid-template-columns: minmax(300px, 350px) minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .maternal-input-column {
+      position: sticky;
+      top: calc(var(--nav-h, 72px) + 1rem);
+      max-height: calc(100vh - var(--nav-h, 72px) - 2rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--sage) transparent;
+      padding-right: 0.15rem;
+    }
+    .maternal-input-column::-webkit-scrollbar { width: 6px; }
+    .maternal-input-column::-webkit-scrollbar-thumb {
+      background: var(--sage);
+      border-radius: var(--radius-full);
+    }
+    .maternal-input-column .assess-card { padding: 1.25rem; }
+    .maternal-input-column .assess-stage-head {
+      display: block;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+    }
+    .maternal-input-column .assess-stage-head h2 {
+      font-size: 1.15rem;
+      line-height: 1.45;
+    }
+    .maternal-input-column .assess-stage-badge {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+    }
+    .maternal-input-column .mat-sec-label {
+      margin-bottom: 0.5rem;
+      font-size: 0.78rem;
+    }
+    .maternal-input-column .form-control {
+      min-height: 44px;
+      border-color: var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+    .maternal-input-column .row > [class*="col-"] {
+      width: 100%;
+    }
+    .maternal-input-column .btn { width: 100%; }
+    .maternal-output-column { min-width: 0; }
+    .maternal-output-column .assess-result { margin-top: 0; }
+
+    /* GDM 勾選醒目卡片 */
+    .gdm-toggle-card {
+      position: relative;
+      margin-top: 0.25rem;
+    }
+    .gdm-toggle-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .gdm-toggle-card label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 1rem 1.2rem;
+      border: 1.5px solid #E5D4B3;
+      border-radius: var(--radius-md);
+      background: #FFFBF2;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .gdm-checkbox-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--brass);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      margin-top: 0.1rem;
+      color: transparent;
+      transition: all 0.2s ease;
+    }
+    .gdm-toggle-card input:checked + label {
+      background: #FDF2E2;
+      border-color: #C77D0A;
+      box-shadow: 0 4px 14px rgba(199, 125, 10, 0.14);
+    }
+    .gdm-toggle-card input:checked + label .gdm-checkbox-box {
+      background: #C77D0A;
+      border-color: #C77D0A;
+      color: #fff;
+    }
+
+    /* 結果 KPI */
+    .mat-kpi-grid {
+      display: grid;
+      grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+    .mat-kpi {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+    }
+    .mat-kpi--primary {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fff;
+    }
+    .mat-kpi-label { font-size: 0.78rem; color: var(--color-text-muted); margin-bottom: 0.25rem; }
+    .mat-kpi--primary .mat-kpi-label { color: var(--brass-light); }
+    .mat-kpi-val {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .mat-kpi--primary .mat-kpi-val { color: #fff; }
+    .mat-kpi-unit { font-family: var(--font-body); font-size: 0.78rem; font-weight: 400; margin-left: 0.2rem; opacity: 0.82; }
+    .mat-kpi-sub { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 0.3rem; line-height: 1.45; }
+    .mat-kpi--primary .mat-kpi-sub { color: rgba(255, 255, 255, 0.82); }
+
+    /* 三大營養素 */
+    .mat-macro-card {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.3rem;
+      margin-bottom: 1.4rem;
+    }
+    .mat-macro-bar {
+      display: flex;
+      height: 12px;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      background: var(--line);
+      margin: 0.65rem 0 1rem;
+    }
+    .mat-macro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    .mat-macro-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+    }
+    .mat-macro-item small {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      color: var(--color-text-muted);
+    }
+    .mat-macro-item small i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .mat-macro-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin-top: 0.15rem;
+    }
+
+    /* 六大類食物份量卡片（雙欄右側用 2 欄呈現最舒適） */
+    .mat-six-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .mat-six-card {
+      background: var(--six-bg, #fff);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--six-c, var(--pine));
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .mat-six-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .mat-six-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .mat-six-title i { color: var(--six-c, var(--pine)); }
+    .mat-six-ex {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--six-c, var(--pine));
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 0.1rem 0.5rem;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+    .mat-six-visual {
+      font-family: var(--font-serif-tc);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+    .mat-six-detail {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* 關鍵微量營養素 */
+    .micro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+    .micro-card {
+      background: #FBFCFA;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+    }
+    .micro-card small { display: block; font-size: 0.76rem; color: var(--color-text-muted); }
+    .micro-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--pine);
+      margin: 0.15rem 0;
+    }
+    .micro-card span { font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.45; display: block; }
+
+    /* 尚未計算前的結果區引導預覽卡 */
+    .result-placeholder {
+      background: var(--color-surface);
+      border: 1.5px dashed var(--sage);
+      border-radius: var(--radius-lg);
+      padding: clamp(2.25rem, 5vw, 3.75rem) 1.5rem;
+      text-align: center;
+    }
+    .result-placeholder-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--mist-2);
+      color: var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 0.9rem;
+    }
+    .result-placeholder h3 {
+      font-family: var(--font-serif-tc);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .result-placeholder p {
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+      max-width: 30em;
+      margin: 0 auto 1.25rem;
+      line-height: 1.75;
+    }
+    .placeholder-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    .placeholder-chips span {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      color: var(--pine);
+      border-radius: var(--radius-full);
+      padding: 0.28rem 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .trimester-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+      padding: 0.22rem 0.72rem;
+      border-radius: var(--radius-full);
+      background: var(--mist-2);
+      color: var(--pine);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .ama-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+      padding: 0.22rem 0.72rem;
+      border-radius: var(--radius-full);
+      background: #F6EEF7;
+      color: #6E3473;
+      border: 1px solid #DEC9E1;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* 高齡產婦專屬照護面板 */
+    .ama-panel {
+      background: #FAF7FB;
+      border: 1.5px solid #DBC7DF;
+      border-left: 5px solid #7C4482;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 1.85rem);
+      margin: 1.5rem 0;
+    }
+    .ama-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(124, 68, 130, 0.22);
+    }
+    .ama-panel-head h3 {
+      font-family: var(--font-serif-tc);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #5C2E61;
+      margin: 0;
+    }
+    .ama-risk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .ama-risk-card {
+      background: #fff;
+      border: 1px solid #E3D3E6;
+      border-radius: var(--radius-sm);
+      padding: 0.78rem 0.9rem;
+    }
+    .ama-risk-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #5C2E61;
+      margin-bottom: 0.25rem;
+    }
+    .ama-risk-card p {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .ama-dual-alert {
+      background: #FFF4F3;
+      border: 1px solid #F0B8B3;
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.95rem;
+      font-size: 0.84rem;
+      color: #8F251E;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    /* GDM 專屬面板 */
+    .gdm-panel {
+      background: #FFFBF2;
+      border: 1.5px solid #E5C78E;
+      border-left: 5px solid #C77D0A;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 1.85rem);
+      margin: 1.5rem 0;
+    }
+    .gdm-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(199, 125, 10, 0.25);
+    }
+    .gdm-panel-head h3 {
+      font-family: var(--font-serif-tc);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #8A4F08;
+      margin: 0;
+    }
+    .gdm-bg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.15rem;
+    }
+    .gdm-bg-card {
+      background: #fff;
+      border: 1px solid #EBD6AE;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      text-align: center;
+    }
+    .gdm-bg-card small { display: block; font-size: 0.76rem; color: var(--color-text-muted); }
+    .gdm-bg-card strong {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: #9A5B13;
+      display: block;
+      margin-top: 0.15rem;
+    }
+    .gdm-meal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .gdm-meal-item {
+      background: #fff;
+      border: 1px solid #EBD6AE;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+    }
+    .gdm-meal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+    .gdm-meal-top strong { font-size: 0.9rem; color: var(--ink); }
+    .gdm-meal-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #FDF2E2;
+      color: #9A5B13;
+      border: 1px solid #EBD6AE;
+      padding: 0.1rem 0.55rem;
+      border-radius: var(--radius-full);
+    }
+    .gdm-meal-item p { font-size: 0.8rem; color: var(--color-text-muted); line-height: 1.55; margin: 0; }
+
+    @media (max-width: 991px) {
+      .maternal-workspace { grid-template-columns: 1fr; }
+      .maternal-input-column {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+      }
+      .maternal-output-column .assess-result { margin-top: 1.25rem; }
+      .mat-seg--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mat-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .micro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .mat-choice-menu { grid-template-columns: 1fr; }
+      .mat-seg--3,
+      .mat-kpi-grid,
+      .mat-macro-grid,
+      .gdm-bg-grid,
+      .gdm-meal-grid,
+      .ama-risk-grid,
+      .mat-six-grid,
+      .micro-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 導航欄 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Kidson<span style="font-family:var(--font-serif-tc);font-weight:700;font-size:.82em;letter-spacing:.08em;margin-left:.35rem">營養師</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="開啟選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="supplementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">保健食品</a>
+            <ul class="dropdown-menu" aria-labelledby="supplementDropdown">
+              <li><a class="dropdown-item" href="quiz.html">保健食品推薦</a></li>
+              <li><a class="dropdown-item" href="supplement-planner.html">保健品防護與規劃員</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a>
+            <ul class="dropdown-menu" aria-labelledby="assessmentDropdown">
+              <li><a class="dropdown-item" href="tdee.html">TDEE 與我的餐盤份量</a></li>
+              <li><a class="dropdown-item active" href="maternal.html" aria-current="page">產孕婦飲食建議</a></li>
+              <li><a class="dropdown-item" href="growth.html">生長曲線</a></li>
+              <li><a class="dropdown-item" href="eat10.html">吞嚥困難評估 (EAT-10)</a></li>
+              <li><a class="dropdown-item" href="mna.html">迷你營養評估 (MNA)</a></li>
+              <li><a class="dropdown-item" href="sarcf.html">肌少症風險快篩 (SARC-F)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="meal-analysis.html">餐點分析</a></li>
+          <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">預約諮詢</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 頁面標頭 -->
+  <header class="assessment-header">
+    <div class="container">
+      <span class="hero-badge"><i class="fas fa-baby-carriage"></i> 台灣 DRIs 第八版 × IOM 孕期增重 × GDM 照護</span>
+      <h1>產孕婦飲食建議</h1>
+      <p class="lead">輸入孕前身高體重與孕期／哺乳期階段，自動計算每日建議熱量、三大營養素、<strong>建議總增重與每週增重速度</strong>；若勾選 <strong>妊娠糖尿病（GDM）</strong>，同步產出專屬控糖醣份分配與血糖目標。</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="maternal-workspace">
+        <div class="maternal-input-column">
+
+          <!-- ========== 輸入表單 ========== -->
+          <div class="assess-card">
+            <div class="assess-stage-head">
+              <h2>輸入身體基本數值與孕哺階段</h2>
+              <span class="assess-stage-badge">養胎不養肉 · 科學精算</span>
+            </div>
+
+            <form id="maternal-form" novalidate>
+              <!-- 1. 生理狀態選擇 -->
+              <div class="mat-sec-label"><i class="fas fa-calendar-check"></i>一、目前生理狀態</div>
+              <div class="mat-choice mb-4" id="choice-stage">
+                <button type="button" class="mat-choice-trigger" id="stage-trigger" aria-expanded="false" aria-controls="stage-menu">
+                  <span class="mat-choice-current" id="stage-current"></span>
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="mat-choice-menu" id="stage-menu" role="listbox" aria-label="目前生理狀態"></div>
+                <div class="d-none">
+                  <input type="radio" name="stage" id="st-preg" value="pregnant" checked>
+                  <input type="radio" name="stage" id="st-lact" value="lactation">
+                </div>
+              </div>
+
+              <!-- 2. 胎數（懷孕期顯示） -->
+              <div id="twin-wrap" class="mb-4">
+                <div class="mat-sec-label"><i class="fas fa-baby"></i>二、胎數</div>
+                <div class="mat-choice" id="choice-fetus">
+                  <button type="button" class="mat-choice-trigger" id="fetus-trigger" aria-expanded="false" aria-controls="fetus-menu">
+                    <span class="mat-choice-current" id="fetus-current"></span>
+                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="mat-choice-menu" id="fetus-menu" role="listbox" aria-label="胎數"></div>
+                  <div class="d-none">
+                    <input type="radio" name="fetus" id="fet-1" value="single" checked>
+                    <input type="radio" name="fetus" id="fet-2" value="twin">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. 身體數值 -->
+              <div class="mat-sec-label"><i class="fas fa-ruler-vertical"></i>三、身體基本數值</div>
+              <div class="row g-3 mb-4">
+                <div class="col-12" id="week-col">
+                  <label for="m-week" class="form-label small mb-1">目前懷孕週數（1–42 週）*</label>
+                  <input type="number" class="form-control" id="m-week" min="1" max="42" step="1" placeholder="輸入週數，系統自動判斷第 1／2／3 孕期（例如 22）" required>
+                  <div id="trimester-badge" class="trimester-live-pill" style="display:none;"></div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label for="m-age" class="form-label small mb-1">年齡（歲）*</label>
+                  <input type="number" class="form-control" id="m-age" min="18" max="55" placeholder="例如 31" required>
+                  <div id="ama-live-badge" class="ama-live-pill" style="display:none;"></div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label for="m-height" class="form-label small mb-1">身高（cm）*</label>
+                  <input type="number" class="form-control" id="m-height" min="135" max="200" step="0.5" placeholder="例如 160" required>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label for="m-prew" class="form-label small mb-1">孕前體重（kg）*</label>
+                  <input type="number" class="form-control" id="m-prew" min="32" max="160" step="0.1" placeholder="例如 54" required>
+                </div>
+                <div class="col-6 col-md-6" id="curw-col">
+                  <label for="m-curw" class="form-label small mb-1">目前體重（kg，選填）</label>
+                  <input type="number" class="form-control" id="m-curw" min="32" max="180" step="0.1" placeholder="填寫可評估目前增重進度">
+                </div>
+              </div>
+
+              <!-- 4. 日常活動量 -->
+              <div class="mat-sec-label"><i class="fas fa-person-walking"></i>四、日常活動量</div>
+              <div class="mat-choice mb-4" id="choice-activity">
+                <button type="button" class="mat-choice-trigger" id="activity-trigger" aria-expanded="false" aria-controls="activity-menu">
+                  <span class="mat-choice-current" id="activity-current"></span>
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div class="mat-choice-menu" id="activity-menu" role="listbox" aria-label="日常活動量"></div>
+                <div class="d-none">
+                  <input type="radio" name="activity" id="m-act1" value="1.2" checked>
+                  <input type="radio" name="activity" id="m-act2" value="1.375">
+                  <input type="radio" name="activity" id="m-act3" value="1.55">
+                </div>
+              </div>
+
+              <!-- 5. GDM 妊娠糖尿病選項 -->
+              <div class="mat-sec-label"><i class="fas fa-droplet"></i>五、血糖管理需求（選填）</div>
+              <div class="gdm-toggle-card mb-4">
+                <input type="checkbox" id="m-gdm" value="1">
+                <label for="m-gdm">
+                  <span class="gdm-checkbox-box"><i class="fas fa-check fa-xs"></i></span>
+                  <span>
+                    <strong style="color:#8A4F08;font-size:0.96rem;">我有妊娠糖尿病（GDM）或產檢喝糖水（OGTT）血糖偏高</strong>
+                    <span class="d-block small text-muted mt-1">勾選後將自動切換為 GDM 控糖三大營養素比例（確保碳水 ≥ 175g 防酮體），並產出「3 正餐 ＋ 3 點心」醣份分配表與台灣血糖監測目標值。</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 pt-3 border-top no-print">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="fas fa-calculator me-2"></i>計算我的孕哺飲食建議
+                </button>
+                <button type="button" id="maternal-reset" class="btn btn-ghost">
+                  <i class="fas fa-rotate-left me-1"></i>清除重填
+                </button>
+              </div>
+              <p id="maternal-error" class="text-danger mt-2 mb-0 small" style="display:none;"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="maternal-output-column">
+          <!-- ========== 尚未計算前的引導空狀態 ========== -->
+          <section id="maternal-placeholder" class="result-placeholder" aria-live="polite">
+            <div class="result-placeholder-icon"><i class="fas fa-clipboard-list"></i></div>
+            <h3>輸入左側基本資料後，將在此顯示結果</h3>
+            <p>填寫懷孕週數（或選擇產後哺乳期）、年齡、身高與孕前體重，點擊「計算我的孕哺飲食建議」後，立即產出您的專屬飲食報告：</p>
+            <div class="placeholder-chips">
+              <span><i class="fas fa-fire me-1"></i>每日建議熱量與三大營養素</span>
+              <span><i class="fas fa-bowl-food me-1"></i>六大類食物份量（碗／掌心／拳頭）</span>
+              <span><i class="fas fa-weight-scale me-1"></i>建議總增重與每週增重速度</span>
+              <span><i class="fas fa-seedling me-1"></i>台灣 DRIs 6 大關鍵微量營養素</span>
+              <span><i class="fas fa-droplet me-1"></i>GDM 控糖 3 正餐＋3 點心醣份表</span>
+              <span><i class="fas fa-user-shield me-1"></i>高齡產婦（≥34 歲）自動判斷與照護</span>
+            </div>
+          </section>
+
+          <!-- ========== 計算結果區 ========== -->
+          <section id="maternal-result" class="assess-result" aria-live="polite">
+            <div class="result-banner">
+
+              <!-- KPI 總覽 -->
+              <div class="mat-kpi-grid">
+                <div class="mat-kpi mat-kpi--primary">
+                  <div class="mat-kpi-label" id="r-stage-badge">每日建議熱量</div>
+                  <div class="mat-kpi-val"><span id="r-kcal">0</span><span class="mat-kpi-unit">大卡</span></div>
+                  <div class="mat-kpi-sub" id="r-kcal-note"></div>
+                </div>
+                <div class="mat-kpi">
+                  <div class="mat-kpi-label" id="r-gain-title">全孕期建議總增重</div>
+                  <div class="mat-kpi-val" id="r-gain-total">–</div>
+                  <div class="mat-kpi-sub" id="r-bmi-sub"></div>
+                </div>
+                <div class="mat-kpi">
+                  <div class="mat-kpi-label" id="r-wk-title">中後期每週建議增重速度</div>
+                  <div class="mat-kpi-val" id="r-gain-wk">–</div>
+                  <div class="mat-kpi-sub" id="r-gain-wk-sub"></div>
+                </div>
+                <div class="mat-kpi">
+                  <div class="mat-kpi-label">每日建議飲水量</div>
+                  <div class="mat-kpi-val" id="r-water">–</div>
+                  <div class="mat-kpi-sub">有助羊水／乳汁與緩解便秘</div>
+                </div>
+              </div>
+
+              <!-- 目前增重進度評估（有填目前體重時顯示） -->
+              <div id="r-progress-box" class="result-summary-text" style="display:none;"></div>
+
+              <!-- 三大營養素分配 -->
+              <div class="mat-macro-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                  <h3 class="h6 fw-bold m-0" style="color:var(--ink);">
+                    <i class="fas fa-chart-pie me-2" style="color:var(--pine-2);"></i>每日三大營養素建議量
+                  </h3>
+                  <span class="small text-muted" id="r-macro-mode"></span>
+                </div>
+                <div class="mat-macro-bar" aria-hidden="true">
+                  <div id="mb-c" style="background:#C8A96E;"></div>
+                  <div id="mb-p" style="background:#D97B59;"></div>
+                  <div id="mb-f" style="background:#5B8C70;"></div>
+                </div>
+                <div class="mat-macro-grid">
+                  <div class="mat-macro-item">
+                    <small><i style="background:#C8A96E;"></i>碳水化合物（醣類）</small>
+                    <strong id="r-carb">0 g</strong>
+                  </div>
+                  <div class="mat-macro-item">
+                    <small><i style="background:#D97B59;"></i>蛋白質（DRIs 加成）</small>
+                    <strong id="r-pro">0 g</strong>
+                  </div>
+                  <div class="mat-macro-item">
+                    <small><i style="background:#5B8C70;"></i>優質油脂</small>
+                    <strong id="r-fat">0 g</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 每日六大類建議食物份量 -->
+              <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-2 mb-2">
+                <h3 class="h6 fw-bold m-0" style="color:var(--ink);">
+                  <i class="fas fa-bowl-food me-2" style="color:var(--pine-2);"></i>每日六大類建議食物份量（台灣日常量具版）
+                </h3>
+                <span class="small text-muted" id="r-six-kcal-note"></span>
+              </div>
+              <div class="mat-six-grid" id="mat-six-grid"></div>
+
+              <!-- 高齡產婦專屬照護面板（年齡 ≥ 34 歲自動顯示） -->
+              <div id="ama-section" class="ama-panel" style="display:none;">
+                <div class="ama-panel-head">
+                  <h3><i class="fas fa-user-shield me-2"></i>高齡產婦專屬風險評估與飲食強化建議</h3>
+                  <span class="small fw-bold" style="color:#6E3473;" id="ama-badge-text"></span>
+                </div>
+                <div id="ama-dual-note" class="ama-dual-alert" style="display:none;"></div>
+                <div class="small fw-bold mb-2" style="color:#5C2E61;">一、高齡孕哺期須重點留意的臨床風險</div>
+                <div class="ama-risk-grid" id="ama-risk-grid"></div>
+                <div class="small fw-bold mb-1" style="color:#5C2E61;">二、營養師給高齡媽咪的專屬飲食策略</div>
+                <ul class="result-advice-list" id="ama-tips-list"></ul>
+              </div>
+
+              <!-- GDM 專屬控糖建議面板（勾選 GDM 時展開） -->
+              <div id="gdm-section" class="gdm-panel" style="display:none;">
+                <div class="gdm-panel-head">
+                  <h3><i class="fas fa-shield-heart me-2"></i>妊娠糖尿病（GDM）專屬控糖飲食計畫</h3>
+                  <span class="small fw-bold" style="color:#9A5B13;" id="gdm-total-ex"></span>
+                </div>
+
+                <div class="small fw-bold mb-2" style="color:#8A4F08;">一、台灣妊娠糖尿病自我血糖監測（SMBG）目標值</div>
+                <div class="gdm-bg-grid">
+                  <div class="gdm-bg-card"><small>早晨空腹血糖</small><strong>&lt; 95 mg/dL</strong></div>
+                  <div class="gdm-bg-card"><small>餐後 1 小時（第一口起算）</small><strong>&lt; 140 mg/dL</strong></div>
+                  <div class="gdm-bg-card"><small>餐後 2 小時（第一口起算）</small><strong>&lt; 120 mg/dL</strong></div>
+                </div>
+
+                <div id="gdm-meals-wrap">
+                  <div class="small fw-bold mb-2" style="color:#8A4F08;">二、每日醣類份數分配建議（1 份醣 ＝ 15g 碳水 ＝ 1/4 碗飯 ＝ 1 拳頭水果 ＝ 1 杯鮮奶）</div>
+                  <div class="gdm-meal-grid" id="gdm-meal-grid"></div>
+                </div>
+
+                <div class="small fw-bold mb-1" style="color:#8A4F08;">三、GDM 營養師 5 大核心控糖原則</div>
+                <ul class="result-advice-list" id="gdm-tips-list"></ul>
+              </div>
+
+              <!-- 台灣第八版 DRIs 關鍵微量營養素 -->
+              <h3 class="h6 fw-bold mt-4 mb-2" style="color:var(--ink);">
+                <i class="fas fa-seedling me-2" style="color:var(--pine-2);"></i>本階段 6 大關鍵微量營養素（台灣第八版 DRIs）
+              </h3>
+              <div class="micro-grid" id="micro-grid"></div>
+
+              <!-- 本階段營養師實用提醒 -->
+              <h3 class="h6 fw-bold mt-3 mb-2" style="color:var(--ink);">
+                <i class="fas fa-utensils me-2" style="color:var(--pine-2);"></i>本階段飲食與生活重點
+              </h3>
+              <ul class="result-advice-list" id="stage-tips"></ul>
+
+              <div class="assess-disclaimer">
+                <i class="fas fa-info-circle me-1"></i>
+                <strong>臨床說明：</strong>本計算結果依據衛生福利部國健署《國人膳食營養素參考攝取量（DRIs）第八版》、IOM 孕期體重增加指引及中華民國糖尿病學會 GDM 照護共識建置，僅供孕哺期衛教與飲食規劃參考。每位孕媽咪的胎兒成長曲線、血糖波動與合併症皆不同，若有妊娠高血壓、子癇前症或 GDM 需胰島素治療，請配合產科醫師並預約臨床營養師一對一調整。
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mt-4 no-print">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約孕期／GDM 一對一諮詢</a>
+                <a href="supplement-planner.html" class="btn btn-outline-primary"><i class="fas fa-shield-halved me-2"></i>檢查孕哺期保健品禁忌</a>
+                <a href="meal-analysis.html" class="btn btn-outline-primary"><i class="fas fa-magnifying-glass-chart me-2"></i>去「餐點分析」算今日醣量</a>
+                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <p class="footer-brand">Kidson 營養師</p>
+          <p>國家認證營養師 · 糖尿病衛教師。提供線上個人化飲食規劃、體重管理與慢性病營養諮詢。</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="services_info.html">服務</a></li>
+            <li><a href="maternal.html">產孕婦飲食建議</a></li>
+            <li><a href="tdee.html">TDEE 與我的餐盤</a></li>
+            <li><a href="meal-analysis.html">餐點分析</a></li>
+            <li><a href="articles.html">衛教文章</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled">
+            <li><a href="contact.html">預約諮詢</a></li>
+            <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+            <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" height="36" loading="lazy"></a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5>Follow</h5>
+          <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x"></i></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p>© 2026 Kidson營養師. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/maternal.js"></script>
+  <script>
+    (function () {
+      const { calculate } = window.MaternalApp;
+      const form = document.getElementById('maternal-form');
+      const twinWrap = document.getElementById('twin-wrap');
+      const curwCol = document.getElementById('curw-col');
+      const weekCol = document.getElementById('week-col');
+      const errEl = document.getElementById('maternal-error');
+      const resultEl = document.getElementById('maternal-result');
+      const placeholderEl = document.getElementById('maternal-placeholder');
+      const weekInput = document.getElementById('m-week');
+      const trimesterBadge = document.getElementById('trimester-badge');
+      const ageInput = document.getElementById('m-age');
+      const amaLiveBadge = document.getElementById('ama-live-badge');
+
+      function updateAmaBadge() {
+        const a = parseFloat(ageInput.value);
+        if (!isNaN(a) && a >= 34 && a <= 55) {
+          amaLiveBadge.innerHTML = `<i class="fas fa-user-shield"></i> 高齡產婦（≥34歲）`;
+          amaLiveBadge.style.display = 'inline-flex';
+        } else {
+          amaLiveBadge.style.display = 'none';
+        }
+      }
+      ageInput.addEventListener('input', updateAmaBadge);
+
+      // 依懷孕週數自動判斷第幾孕期
+      function detectTrimester(week) {
+        if (isNaN(week) || week < 1 || week > 42) return null;
+        if (week <= 12) return { id: 't1', label: '懷孕第 1 孕期（1–12 週 · 熱量 +0）' };
+        if (week <= 28) return { id: 't2', label: '懷孕第 2 孕期（13–28 週 · 熱量 +300）' };
+        return { id: 't3', label: '懷孕第 3 孕期（29 週以上 · 熱量 +300、鐵 45mg）' };
+      }
+
+      function updateTrimesterBadge() {
+        const w = parseInt(weekInput.value, 10);
+        const tri = detectTrimester(w);
+        if (tri) {
+          trimesterBadge.innerHTML = `<i class="fas fa-check-circle"></i> 自動判定：${tri.label}`;
+          trimesterBadge.style.display = 'inline-flex';
+        } else {
+          trimesterBadge.style.display = 'none';
+        }
+      }
+      weekInput.addEventListener('input', updateTrimesterBadge);
+
+      function setupChoice(choiceId, currentId, menuId, radioName, options) {
+        const choice = document.getElementById(choiceId);
+        const trigger = choice.querySelector('.mat-choice-trigger');
+        const current = document.getElementById(currentId);
+        const menu = document.getElementById(menuId);
+
+        menu.innerHTML = options.map((option) => `
+          <button type="button"
+            class="mat-choice-option"
+            role="option"
+            data-value="${option.value}"
+            aria-selected="false">
+            <strong>${option.title}</strong>
+            <small>${option.detail}</small>
+          </button>
+        `).join('');
+
+        function syncChoice() {
+          const radio = form.querySelector(`input[name="${radioName}"]:checked`);
+          const selected = options.find((option) => option.value === radio?.value) || options[0];
+          current.innerHTML = `<strong>${selected.title}</strong><small>${selected.detail}</small>`;
+          menu.querySelectorAll('.mat-choice-option').forEach((button) => {
+            const active = button.dataset.value === selected.value;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        }
+
+        function closeChoice() {
+          choice.classList.remove('open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        trigger.addEventListener('click', () => {
+          const willOpen = !choice.classList.contains('open');
+          document.querySelectorAll('.mat-choice.open').forEach((openChoice) => {
+            if (openChoice !== choice) {
+              openChoice.classList.remove('open');
+              openChoice.querySelector('.mat-choice-trigger').setAttribute('aria-expanded', 'false');
+            }
+          });
+          choice.classList.toggle('open', willOpen);
+          trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          if (willOpen) {
+            menu.querySelector('.mat-choice-option.active')?.focus();
+          }
+        });
+
+        trigger.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            trigger.click();
+          }
+          if (event.key === 'Escape') closeChoice();
+        });
+
+        menu.addEventListener('click', (event) => {
+          const button = event.target.closest('.mat-choice-option');
+          if (!button) return;
+          const radio = form.querySelector(`input[name="${radioName}"][value="${button.dataset.value}"]`);
+          if (radio) {
+            radio.checked = true;
+            radio.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          syncChoice();
+          closeChoice();
+          trigger.focus();
+        });
+
+        menu.addEventListener('keydown', (event) => {
+          const buttons = [...menu.querySelectorAll('.mat-choice-option')];
+          const index = buttons.indexOf(document.activeElement);
+          if (event.key === 'Escape') {
+            closeChoice();
+            trigger.focus();
+          }
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+            event.preventDefault();
+            buttons[Math.min(index + 1, buttons.length - 1)]?.focus();
+          }
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            buttons[Math.max(index - 1, 0)]?.focus();
+          }
+        });
+
+        form.querySelectorAll(`input[name="${radioName}"]`).forEach((radio) => {
+          radio.addEventListener('change', syncChoice);
+        });
+        syncChoice();
+        return syncChoice;
+      }
+
+      const stageChoiceSync = setupChoice('choice-stage', 'stage-current', 'stage-menu', 'stage', [
+        { value: 'pregnant', title: '懷孕中', detail: '依輸入的懷孕週數自動判斷第 1／2／3 孕期' },
+        { value: 'lactation', title: '產後哺乳期', detail: '親餵／瓶餵（每日熱量 +500 大卡）' }
+      ]);
+      const fetusChoiceSync = setupChoice('choice-fetus', 'fetus-current', 'fetus-menu', 'fetus', [
+        { value: 'single', title: '單胞胎', detail: '標準 IOM 增重指引' },
+        { value: 'twin', title: '雙胞胎', detail: '雙胞胎專屬增重與熱量' }
+      ]);
+      const activityChoiceSync = setupChoice('choice-activity', 'activity-current', 'activity-menu', 'activity', [
+        { value: '1.2', title: '久坐安胎／辦公室為主（×1.2）', detail: '多數時間坐臥、日常步數少' },
+        { value: '1.375', title: '輕度活動（×1.375）', detail: '日常家務、散步或孕婦瑜珈 1–3 次/週' },
+        { value: '1.55', title: '中度活動（×1.55）', detail: '規律快走、游泳或站立工作' }
+      ]);
+
+      document.addEventListener('click', (event) => {
+        if (event.target.closest('.mat-choice')) return;
+        document.querySelectorAll('.mat-choice.open').forEach((choice) => {
+          choice.classList.remove('open');
+          choice.querySelector('.mat-choice-trigger').setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      function togglePregFields() {
+        const st = form.querySelector('input[name="stage"]:checked').value;
+        const isPreg = st !== 'lactation';
+        twinWrap.style.display = isPreg ? 'block' : 'none';
+        curwCol.style.display = isPreg ? 'block' : 'none';
+        weekCol.style.display = isPreg ? 'block' : 'none';
+        weekInput.required = isPreg;
+        if (!isPreg) trimesterBadge.style.display = 'none';
+        else updateTrimesterBadge();
+      }
+
+      form.querySelectorAll('input[name="stage"]').forEach(r => r.addEventListener('change', togglePregFields));
+      togglePregFields();
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const status = form.querySelector('input[name="stage"]:checked').value;
+        const isPreg = status !== 'lactation';
+        const isTwin = form.querySelector('input[name="fetus"]:checked').value === 'twin';
+        const age = parseFloat(document.getElementById('m-age').value);
+        const height = parseFloat(document.getElementById('m-height').value);
+        const preWeight = parseFloat(document.getElementById('m-prew').value);
+        const curWeight = parseFloat(document.getElementById('m-curw').value);
+        const week = parseInt(weekInput.value, 10);
+        const activityMult = parseFloat(form.querySelector('input[name="activity"]:checked').value);
+        const hasGDM = document.getElementById('m-gdm').checked;
+
+        let stageId = 'lactation';
+        if (isPreg) {
+          const tri = detectTrimester(week);
+          if (!tri) {
+            errEl.textContent = '請填寫正確的目前懷孕週數（1–42 週），系統將自動判斷第 1／2／3 孕期。';
+            errEl.style.display = 'block';
+            weekInput.focus();
+            return;
+          }
+          stageId = tri.id;
+        }
+
+        if (isNaN(age) || age < 18 || age > 55 ||
+            isNaN(height) || height < 135 || height > 200 ||
+            isNaN(preWeight) || preWeight < 32 || preWeight > 160) {
+          errEl.textContent = '請填寫正確的年齡（18–55 歲）、身高（135–200 cm）與孕前體重（32–160 kg）。';
+          errEl.style.display = 'block';
+          return;
+        }
+        errEl.style.display = 'none';
+
+        const res = calculate({ stageId, isTwin, age, height, preWeight, curWeight, week, activityMult, hasGDM });
+
+        // KPI
+        document.getElementById('r-stage-badge').textContent = `${res.stage.label}${res.isTwin ? '（雙胞胎）' : ''} · 每日建議熱量`;
+        document.getElementById('r-kcal').textContent = res.targetKcal.toLocaleString();
+        document.getElementById('r-kcal-note').textContent = res.kcalNote;
+        document.getElementById('r-water').innerHTML = `${res.waterText}<span class="mat-kpi-unit">ml</span>`;
+
+        if (res.stage.isPreg) {
+          document.getElementById('r-gain-title').textContent = `全孕期建議總增重${res.isTwin ? '（雙胞胎）' : ''}`;
+          document.getElementById('r-gain-total').innerHTML = `${res.weightGuide.totalMin} – ${res.weightGuide.totalMax}<span class="mat-kpi-unit">kg</span>`;
+          document.getElementById('r-bmi-sub').textContent = `孕前 BMI ${res.preBmi.toFixed(1)} · ${res.weightGuide.bmiLabel}`;
+
+          document.getElementById('r-wk-title').textContent = '第 2、3 孕期每週增重速度';
+          document.getElementById('r-gain-wk').innerHTML = `${res.weightGuide.wkMin} – ${res.weightGuide.wkMax}<span class="mat-kpi-unit">kg/週</span>`;
+          document.getElementById('r-gain-wk-sub').textContent = res.stage.id === 't1'
+            ? '第 1 孕期共增 0.5–2 kg 即可，中後期再依此速度前進'
+            : `平均約 ${res.weightGuide.wkAvg} kg／週（穩健養胎）`;
+        } else {
+          document.getElementById('r-gain-title').textContent = '產後體重恢復目標';
+          document.getElementById('r-gain-total').innerHTML = `6 – 12<span class="mat-kpi-unit">個月</span>`;
+          document.getElementById('r-bmi-sub').textContent = `孕前 BMI ${res.preBmi.toFixed(1)}，循序漸進恢復最不傷身`;
+
+          document.getElementById('r-wk-title').textContent = '哺乳期安全減重速度上限';
+          document.getElementById('r-gain-wk').innerHTML = `≤ 0.5<span class="mat-kpi-unit">kg/週</span>`;
+          document.getElementById('r-gain-wk-sub').textContent = '減重過快或熱量低於 1,800 大卡易影響泌乳量';
+        }
+
+        // 目前增重進度盒
+        const progBox = document.getElementById('r-progress-box');
+        if (res.progressEval) {
+          progBox.style.display = 'block';
+          progBox.innerHTML = `<strong><i class="fas fa-weight-scale me-1"></i>目前增重進度評估：</strong>${res.progressEval.msg}`;
+        } else {
+          progBox.style.display = 'none';
+        }
+
+        // 三大營養素
+        document.getElementById('r-macro-mode').textContent = (res.hasGDM && res.stage.isPreg)
+          ? '已套用 GDM 妊娠糖尿病控糖比例（碳水 ≥ 175g 防酮體）'
+          : '依台灣 DRIs 第八版孕哺期均衡比例';
+        document.getElementById('mb-c').style.width = `${res.macros.pctC}%`;
+        document.getElementById('mb-p').style.width = `${res.macros.pctP}%`;
+        document.getElementById('mb-f').style.width = `${res.macros.pctF}%`;
+        document.getElementById('r-carb').textContent = `${res.macros.carbG} g（${res.macros.pctC}%）`;
+        document.getElementById('r-pro').textContent = `${res.macros.proteinG} g（${res.macros.pctP}%）`;
+        document.getElementById('r-fat').textContent = `${res.macros.fatG} g（${res.macros.pctF}%）`;
+
+        // 六大類食物份量卡片
+        document.getElementById('r-six-kcal-note').textContent = `六大類換算合計約 ${res.sixKcal.toLocaleString()} 大卡`;
+        document.getElementById('mat-six-grid').innerHTML = res.sixGroups.map(g => `
+          <div class="mat-six-card" style="--six-c:${g.color};--six-bg:${g.bg};">
+            <div class="mat-six-head">
+              <span class="mat-six-title"><i class="fas ${g.icon}"></i>${g.name}</span>
+              <span class="mat-six-ex">${g.exchanges}</span>
+            </div>
+            <div class="mat-six-visual">${g.visual}</div>
+            <p class="mat-six-detail">${g.detail}</p>
+          </div>
+        `).join('');
+
+        // 高齡產婦區塊（年齡 ≥ 34 歲自動顯示）
+        const amaSec = document.getElementById('ama-section');
+        if (res.isAMA && res.amaInfo) {
+          amaSec.style.display = 'block';
+          document.getElementById('ama-badge-text').textContent = res.amaInfo.badge;
+          const dualNote = document.getElementById('ama-dual-note');
+          if (res.hasGDM && res.stage.isPreg) {
+            dualNote.style.display = 'block';
+            dualNote.innerHTML = '<strong><i class="fas fa-triangle-exclamation me-1"></i>高齡產婦合併妊娠糖尿病（GDM）雙重提醒：</strong>請同步落實下方的 GDM 醣份分配與每日血糖監測，並定期量測血壓，建議優先預約臨床營養師進行一對一餐盤與體重追蹤。';
+          } else {
+            dualNote.style.display = 'none';
+          }
+          document.getElementById('ama-risk-grid').innerHTML = res.amaInfo.risks.map(r => `
+            <div class="ama-risk-card">
+              <strong>${r.title}</strong>
+              <p>${r.desc}</p>
+            </div>
+          `).join('');
+          document.getElementById('ama-tips-list').innerHTML = res.amaInfo.dietTips.map(t => `<li>${t}</li>`).join('');
+        } else {
+          amaSec.style.display = 'none';
+        }
+
+        // GDM 區塊
+        const gdmSec = document.getElementById('gdm-section');
+        if (res.hasGDM && res.gdmPlan) {
+          gdmSec.style.display = 'block';
+          document.getElementById('gdm-total-ex').textContent = `每日建議醣量：約 ${res.gdmPlan.totalCarbEx} 份醣（${res.macros.carbG} g）`;
+          document.getElementById('gdm-meals-wrap').style.display = res.stage.isPreg ? 'block' : 'none';
+          document.getElementById('gdm-meal-grid').innerHTML = res.gdmPlan.meals.map(m => `
+            <div class="gdm-meal-item">
+              <div class="gdm-meal-top">
+                <strong>${m.time}</strong>
+                <span class="gdm-meal-badge">${m.ex} 份醣</span>
+              </div>
+              <p>${m.tip}</p>
+            </div>
+          `).join('');
+
+          const gdmTips = res.stage.isPreg ? [
+            '<strong>定時定量、少量多餐（3 正餐＋3 點心）</strong>：把醣類分散開來，既避免單餐血糖飆升，也避免空腹太久產生「飢餓酮體」影響胎兒。',
+            '<strong>進食順序「菜 → 肉 → 飯」</strong>：先吃一碗蔬菜與豆魚蛋肉類墊胃，最後再吃全穀雜糧（糙米、五穀飯、地瓜、燕麥），餐後血糖曲線更平穩。',
+            '<strong>嚴格避開液態糖與勾芡</strong>：手搖飲、果汁、甜湯、羹湯、勾芡、麵包糕點吸收太快，容易讓餐後 1 小時血糖破表；水果每次 1 個拳頭且放在餐間點心吃。',
+            '<strong>絕對不可刻意節食或生酮</strong>：孕期控糖不是減肥，碳水須維持在 175g 以上以支援胎兒腦部發育。',
+            '<strong>餐後溫和散步 15–20 分鐘</strong>：若無安胎限制，飯後輕度散步能明顯幫助肌肉消耗血糖；產後 6–12 週務必回診完成 75g 糖水追蹤（OGTT）。'
+          ] : [
+            '<strong>產後 6–12 週務必回診做 75g 口服葡萄糖耐受試驗（OGTT）</strong>：曾患妊娠糖尿病者，未來罹患第二型糖尿病風險較高，產後追蹤極為關鍵。',
+            '<strong>哺餵母乳有助於改善胰島素敏感度</strong>：哺乳本身能消耗熱量並幫助產後血糖回穩，維持低 GI 均衡飲食即可，勿刻意過度節食。',
+            '<strong>長期維持每 1–3 年追蹤空腹血糖與糖化血色素（HbA1c）</strong>，並持續以全穀雜糧、足量蔬菜與規律運動保養代謝。'
+          ];
+          document.getElementById('gdm-tips-list').innerHTML = gdmTips.map(t => `<li>${t}</li>`).join('');
+        } else {
+          gdmSec.style.display = 'none';
+        }
+
+        // 6 大關鍵微量營養素
+        const s = res.stage;
+        const micros = [
+          { name: '葉酸（Folate）', val: s.folate, note: '深綠葉菜、肝臟、豆類；預防胎兒神經管缺陷' },
+          { name: '鐵（Iron）', val: s.iron, note: '紅肉、鴨血、紫菜、蛋黃；配維生素 C 吸收更佳' },
+          { name: '鈣（Calcium）', val: s.calcium, note: '鮮奶、板豆腐、小魚乾、黑芝麻；防骨質流失與抽筋' },
+          { name: '碘（Iodine）', val: s.iodine, note: '日常用加碘鹽，適量海帶紫菜；助胎兒腦部發育' },
+          { name: '維生素 D', val: s.vitD, note: '鮭魚、蛋黃、日曬菇類與適度日曬；助鈣吸收' },
+          { name: 'Omega-3 (DHA)', val: s.dha, note: '每週 2 次低汞小型深海魚（鮭魚、鯖魚）或植物藻油' }
+        ];
+        document.getElementById('micro-grid').innerHTML = micros.map(m => `
+          <div class="micro-card">
+            <small>${m.name}</small>
+            <strong>${m.val}</strong>
+            <span>${m.note}</span>
+          </div>
+        `).join('');
+
+        // 本階段專屬建議
+        const stageAdviceMap = {
+          t1: [
+            '孕吐不適時改採「乾濕分離、少量多餐」：起床前先吃 2–3 片蘇打餅乾，湯水留到餐間再喝，避開油膩與強烈氣味食物。',
+            '每日葉酸務必達 600 μg，且完全避免生食（生魚片、生蛋、未殺菌起司）與酒精，咖啡因每日不超過 200 mg。',
+            '此階段不需「一人吃兩人補」，體重微增 0.5–2 公斤即屬理想。'
+          ],
+          t2: [
+            '進入胎兒快速發育期，每日增加的 300 大卡可從「1 杯鮮奶＋1 顆蛋＋半碗飯＋1 份蔬菜」輕鬆補足，避免變成高糖高油零食。',
+            '開始留意鈣與鎂攝取（預防夜間小腿抽筋），並確保每日足夠膳食纖維與飲水改善孕期便秘。',
+            '每週固定時間量測體重，檢視增重速度是否落在建議範圍（' + res.weightGuide.wkMin + '–' + res.weightGuide.wkMax + ' kg/週）。'
+          ],
+          t3: [
+            '第三孕期鐵質需求暴增至 45 mg／天！單靠飲食較難達標，建議可於產檢確認血紅素後，搭配吸收率佳之鐵劑（並與鈣片間隔 2 小時）。',
+            '子宮頂到胃容易胃食道逆流，建議少量多餐、晚餐別吃太飽，餐後 2 小時內避免平躺。',
+            '持續補充優質蛋白質與 DHA，避開大型掠食性高汞魚類（如鯊魚、旗魚、大型鮪魚）。'
+          ],
+          lactation: [
+            '泌乳最需要「水分 ＋ 優質蛋白質 ＋ 適度熱量」：每次親餵或擠奶前喝一杯溫開水或無糖豆漿，每日總液體量建議達 2,500–3,000 ml。',
+            '坐月子避開過度油膩的麻油湯與酒精（酒精會進入母乳影響寶寶），改以清燉魚湯、去皮雞湯、豆蛋魚肉補營養。',
+            '哺乳期體內碘與鈣流失快，建議持續使用加碘鹽、每日 1.5–2 杯乳品，並注意卵磷脂與好油脂攝取以防塞奶。'
+          ]
+        };
+        document.getElementById('stage-tips').innerHTML = stageAdviceMap[res.stage.id].map(t => `<li>${t}</li>`).join('');
+
+        placeholderEl.style.display = 'none';
+        resultEl.classList.add('show');
+        if (window.innerWidth < 992) {
+          resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      document.getElementById('maternal-reset').addEventListener('click', () => {
+        form.reset();
+        errEl.style.display = 'none';
+        resultEl.classList.remove('show');
+        placeholderEl.style.display = 'block';
+        amaLiveBadge.style.display = 'none';
+        togglePregFields();
+        setTimeout(() => {
+          stageChoiceSync();
+          fetusChoiceSync();
+          activityChoiceSync();
+        }, 0);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      if (new URLSearchParams(window.location.search).get('demo') === 'gdm') {
+        document.getElementById('m-age').value = '36';
+        updateAmaBadge();
+        document.getElementById('m-height').value = '160';
+        document.getElementById('m-prew').value = '56';
+        document.getElementById('m-curw').value = '61.5';
+        document.getElementById('m-week').value = '24';
+        updateTrimesterBadge();
+        document.getElementById('m-act2').checked = true;
+        activityChoiceSync();
+        document.getElementById('m-gdm').checked = true;
+        form.dispatchEvent(new Event('submit', { cancelable: true }));
+      }
+    })();
+  </script>
+</body>
+</html>
