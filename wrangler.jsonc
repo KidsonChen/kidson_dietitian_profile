@@ -9,7 +9,14 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": [
+      "/articles.html",
+      "/articles/*",
+      "/article-*.html",
+      "/sitemap.xml",
+      "/robots.txt",
+      "/blog-templates/*"
+    ]
   },
   "d1_databases": [
     {

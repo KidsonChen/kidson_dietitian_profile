@@ -28,14 +28,24 @@
   <meta name="twitter:description" content="{{DESCRIPTION}}">
   <meta name="twitter:image" content="{{COVER_IMAGE}}">
   <link rel="canonical" href="{{CANONICAL_URL}}">
-  <link rel="icon" href="/img/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  </noscript>
+  <link rel="preload" as="image" href="{{COVER_IMAGE}}" fetchpriority="high">
   <style>{{EXTRA_CSS}}</style>
   <script type="application/ld+json">{{SCHEMA_JSON}}</script>
 </head>
@@ -63,16 +73,16 @@
 
   <section class="contact-header">
     <div class="container">
-      <span class="section-label" data-aos="fade-up">Health Article · {{CATEGORY}}</span>
-      <h1 data-aos="fade-up">衛教文章</h1>
-      <p class="lead" data-aos="fade-up" data-aos-delay="100">實證營養 × 照護指南，讓每一餐吃得安全又均衡</p>
+      <span class="section-label">Health Article · {{CATEGORY}}</span>
+      <p class="contact-header-title">衛教文章</p>
+      <p class="lead">實證營養 × 照護指南，讓每一餐吃得安全又均衡</p>
     </div>
   </section>
 
   <section class="section bg-light">
     <div class="container">
       <div class="row g-5">
-        <div class="col-lg-8" data-aos="fade-up">
+        <div class="col-lg-8">
           <article class="article-detail">
             <nav aria-label="breadcrumb">
               <ol class="breadcrumb-k">
@@ -81,7 +91,7 @@
                 <li aria-current="page">{{TITLE}}</li>
               </ol>
             </nav>
-            <img class="article-hero" src="{{COVER_IMAGE}}" alt="{{TITLE}}" loading="lazy">
+            <img class="article-hero" src="{{COVER_IMAGE}}" alt="{{TITLE}}" fetchpriority="high" decoding="async">
             <div class="article-byline">
               <span class="cat-tag">{{CATEGORY}}</span>
               <span><i class="far fa-calendar me-1"></i>{{PUBLISHED_AT}}</span>
@@ -98,7 +108,7 @@
             </div>
           </article>
         </div>
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-lg-4">
           <div class="side-card">
             <h4>相關文章</h4>
             {{RELATED_ARTICLES}}
@@ -119,7 +129,7 @@
         <div class="col-md-4 mb-3">
           <h5>聯絡資訊</h5>
           <ul class="list-unstyled">
-            <li><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入好友" height="36" loading="lazy"></a></li>
+            <li><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入好友" width="116" height="36" loading="lazy" decoding="async"></a></li>
             <li><a href="mailto:kidson7911@gmail.com">kidson7911@gmail.com</a></li>
           </ul>
         </div>
@@ -146,10 +156,9 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="https://kit.fontawesome.com/031b362d26.js" crossorigin="anonymous"></script>
-  <script>AOS.init({ duration: 800, once: true });</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+  <script>window.addEventListener('DOMContentLoaded', function () { if (window.AOS) { AOS.init({ duration: 800, once: true }); } });</script>
   {{CUSTOM_JS}}
 </body>
 </html>

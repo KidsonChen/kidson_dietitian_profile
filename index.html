@@ -44,7 +44,7 @@
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/index.html">
+  <meta property="og:url" content="https://kidson-dietitian-profile.kidson7911.workers.dev/">
   <meta property="og:title" content="Kidson營養師 | 專業體重管理與慢性病營養諮詢">
   <meta property="og:description" content="由擁有10年臨床經驗的專業營養師提供個人化飲食規劃和健康諮詢服務，幫助您達成健康目標。國家認證營養師、糖尿病衛教師資格。">
   <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
@@ -60,34 +60,35 @@
   <meta name="twitter:creator" content="@kidsonnutritionist">
   
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/">
+  <link rel="canonical" href="https://kidson-dietitian-profile.kidson7911.workers.dev/">
   
   <!-- Alternate Language -->
-  <link rel="alternate" href="https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/index.html" hreflang="zh-TW">
+  <link rel="alternate" href="https://kidson-dietitian-profile.kidson7911.workers.dev/" hreflang="zh-TW">
   
-  <!-- Favicon -->
-  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
-  <link rel="manifest" href="site.webmanifest">
-  
-  <!-- Preconnect for Performance -->
+  <!-- Favicon (inline SVG to avoid 404 requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
+
+  <!-- Preconnect & LCP Preload for Performance -->
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="preconnect" href="https://unpkg.com">
-  
-  <!-- Bootstrap CSS -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preload" as="image" href="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_900,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg" imagesrcset="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 480w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_720,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 720w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_960,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 960w" imagesizes="(max-width: 610px) 86vw, 460px" fetchpriority="high">
+
+  <!-- Critical CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- AOS CSS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.css">
-  <!-- Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Non-blocking Fonts, Icons & Scroll Animation CSS -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  </noscript>
  
   <!-- Schema.org 結構化數據 -->
   <script type="application/ld+json">
@@ -96,7 +97,7 @@
     "@type": "Nutritionist",
     "name": "Kidson營養師",
     "image": "https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo",
-    "url": "https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/index.html",
+    "url": "https://kidson-dietitian-profile.kidson7911.workers.dev/",
     "telephone": "+886912345678",
     "email": "kidson7911@gmail.com",
     "address": {
@@ -202,7 +203,7 @@
       "latitude": "25.0330",
       "longitude": "121.5654"
     },
-    "url": "https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/",
+    "url": "https://kidson-dietitian-profile.kidson7911.workers.dev/",
     "openingHours": "Mo-Fr 09:00-18:00",
     "priceRange": "$$",
     "paymentAccepted": "Credit Card, Cash, Line Pay, Apple Pay"
@@ -218,7 +219,7 @@
       "@type": "ListItem",
       "position": 1,
       "name": "首頁",
-      "item": "https://storage.googleapis.com/kidson_dietitian/kidson_dietitian_profile/index.html"
+      "item": "https://kidson-dietitian-profile.kidson7911.workers.dev/"
     }]
   }
   </script>
@@ -251,7 +252,7 @@
     <section id="home" class="home-hero">
         <div class="container">
             <div class="home-hero__grid">
-                <div class="home-hero__copy" data-aos="fade-up">
+                <div class="home-hero__copy">
                     <p class="home-hero__eyebrow">國家認證營養師 · 糖尿病衛教師</p>
                     <h1>吃得對，<br>身體會<em>回應你</em></h1>
                     <p class="home-hero__lead">Kidson 營養師提供個人化飲食規劃、體重管理與慢性病營養諮詢。從你的作息、口味與健檢數字出發，把「健康飲食」調整成你做得到的日常。</p>
@@ -268,7 +269,7 @@
 
                 <div class="home-hero__visual">
                     <div class="portrait-arch">
-                        <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922272/uwnb9yf7klrsldaf6of7.jpg" alt="Kidson 營養師穿著白袍的專業形象照" width="1365" height="1239" fetchpriority="high">
+                        <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_900,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg" srcset="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 480w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_720,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 720w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_960,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 960w" sizes="(max-width: 610px) 86vw, 460px" alt="Kidson 營養師穿著白袍的專業形象照" width="900" height="817" fetchpriority="high" decoding="async">
                     </div>
                     <!-- Signature：營養標示風格的資歷卡 -->
                     <aside class="nutrition-label" aria-label="Kidson 營養師資歷摘要">
@@ -302,25 +303,25 @@
             </div>
             <div class="svc-grid">
                 <article class="svc" data-aos="fade-up" data-aos-delay="0">
-                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922278/xrotaljl05a9uzdtd7a3.png" alt="新鮮健康的均衡餐盤" loading="lazy"></div>
+                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785922278/xrotaljl05a9uzdtd7a3.png" alt="新鮮健康的均衡餐盤" width="480" height="600" loading="lazy" decoding="async"></div>
                     <p class="svc__tag">Meal planning</p>
                     <h3>個人化飲食規劃</h3>
                     <p>依你的健康狀況、生活作息與目標擬定飲食計劃，同時考量食物偏好、過敏原與營養需求，讓計劃既健康又吃得下去。</p>
                 </article>
                 <article class="svc" data-aos="fade-up" data-aos-delay="80">
-                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922281/y7vycuzt8ysis1tlhkgr.png" alt="健康生活與體重管理" loading="lazy"></div>
+                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785922281/y7vycuzt8ysis1tlhkgr.png" alt="健康生活與體重管理" width="480" height="600" loading="lazy" decoding="async"></div>
                     <p class="svc__tag">Weight management</p>
                     <h3>體重管理諮詢</h3>
                     <p>結合營養學與行為改變策略，規劃減重或增重方案。重點放在健康、可持續的改變，而不是短期的極端節食。</p>
                 </article>
                 <article class="svc" data-aos="fade-up" data-aos-delay="160">
-                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922277/fhtkvloxac6cmq0gn4sg.png" alt="均衡蔬果與血壓計" loading="lazy"></div>
+                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785922277/fhtkvloxac6cmq0gn4sg.png" alt="均衡蔬果與血壓計" width="480" height="600" loading="lazy" decoding="async"></div>
                     <p class="svc__tag">Chronic conditions</p>
                     <h3>慢性病營養指導</h3>
                     <p>針對糖尿病、高血壓、高血脂等慢性疾病提供飲食建議，透過飲食管理改善健康指標，提升生活品質。</p>
                 </article>
                 <article class="svc" data-aos="fade-up" data-aos-delay="240">
-                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922280/hm10hnnz9kg05tadxyvn.png" alt="營養補充品與保健食品" loading="lazy"></div>
+                    <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785922280/hm10hnnz9kg05tadxyvn.png" alt="營養補充品與保健食品" width="480" height="600" loading="lazy" decoding="async"></div>
                     <p class="svc__tag">Supplements</p>
                     <h3>保健食品規劃</h3>
                     <p>依你的健康需求與目標，評估是否需要補充、補什麼、怎麼吃，避免過量或花錢買不需要的產品。</p>
@@ -416,7 +417,7 @@
         <div class="container">
             <div class="quote-grid">
                 <div class="quote-photo" data-aos="fade-up">
-                    <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785698390/leslie_ljqxr7.jpg" alt="陳小姐的減重見證照片" loading="lazy">
+                    <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785698390/leslie_ljqxr7.jpg" alt="陳小姐的減重見證照片" loading="lazy" decoding="async">
                 </div>
                 <figure class="quote-body" data-aos="fade-up" data-aos-delay="100">
                     <span class="section-label">Client story</span>
@@ -556,7 +557,7 @@
                     <ul class="list-unstyled">
                         <li><a href="contact.html">預約諮詢</a></li>
                         <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
-                        <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" height="36" loading="lazy"></a></li>
+                        <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" width="116" height="36" loading="lazy" decoding="async"></a></li>
                     </ul>
                 </div>
                 <div class="col-lg-2">
@@ -573,13 +574,13 @@
     </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- Font Awesome -->
-    <script src="https://kit.fontawesome.com/031b362d26.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
     <script>
-        AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 });
+        window.addEventListener('DOMContentLoaded', function () {
+            if (window.AOS) { AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 }); }
+        });
 
         // 捲動後導航列加上陰影
         const navbarEl = document.querySelector('.navbar');

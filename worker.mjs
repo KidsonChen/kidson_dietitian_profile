@@ -28,8 +28,9 @@ function htmlResponse(request, html, status = 200) {
     status,
     headers: {
       "content-type": "text/html; charset=utf-8",
-      "cache-control": "public, max-age=60, s-maxage=300",
+      "cache-control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
       "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
     },
   });
 }
@@ -44,21 +45,51 @@ function textResponse(request, content, contentType) {
   });
 }
 
+const STATIC_SITEMAP_PAGES = [
+  { path: "/", priority: "1.0", changefreq: "weekly" },
+  { path: "/services_info.html", priority: "0.9", changefreq: "monthly" },
+  { path: "/contact.html", priority: "0.9", changefreq: "monthly" },
+  { path: "/about.html", priority: "0.8", changefreq: "monthly" },
+  { path: "/tdee.html", priority: "0.9", changefreq: "monthly" },
+  { path: "/maternal.html", priority: "0.9", changefreq: "monthly" },
+  { path: "/meal-analysis.html", priority: "0.9", changefreq: "monthly" },
+  { path: "/supplement-planner.html", priority: "0.9", changefreq: "monthly" },
+  { path: "/quiz.html", priority: "0.8", changefreq: "monthly" },
+  { path: "/growth.html", priority: "0.8", changefreq: "monthly" },
+  { path: "/eat10.html", priority: "0.8", changefreq: "monthly" },
+  { path: "/mna.html", priority: "0.8", changefreq: "monthly" },
+  { path: "/sarcf.html", priority: "0.8", changefreq: "monthly" },
+  { path: "/service_1.html", priority: "0.7", changefreq: "monthly" },
+  { path: "/service_2.html", priority: "0.7", changefreq: "monthly" },
+  { path: "/service_3.html", priority: "0.7", changefreq: "monthly" },
+  { path: "/service_4.html", priority: "0.7", changefreq: "monthly" },
+];
+
 function renderSitemap(articles, origin) {
   const lastmod = articles.reduce(
     (latest, article) => article.updated_at > latest ? article.updated_at : latest,
-    ""
+    "2026-04-20"
   );
   const entries = [
-    { path: "/articles.html", lastmod },
+    ...STATIC_SITEMAP_PAGES.map((page) => ({
+      path: page.path,
+      lastmod,
+      changefreq: page.changefreq,
+      priority: page.priority,
+    })),
+    { path: "/articles.html", lastmod, changefreq: "weekly", priority: "0.9" },
     ...articles.map((article) => ({
       path: `/${encodeURIComponent(article.slug)}.html`,
       lastmod: article.updated_at,
+      changefreq: "monthly",
+      priority: "0.8",
     })),
-  ].map(({ path, lastmod: modified }) => `
+  ].map(({ path, lastmod: modified, changefreq, priority }) => `
   <url>
     <loc>${escapeHtml(`${origin}${path}`)}</loc>
     ${modified ? `<lastmod>${escapeHtml(modified)}</lastmod>` : ""}
+    ${changefreq ? `<changefreq>${changefreq}</changefreq>` : ""}
+    ${priority ? `<priority>${priority}</priority>` : ""}
   </url>`).join("");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}
@@ -111,7 +142,7 @@ function renderArticle(template, article, articles, origin) {
     .slice(0, 3)
     .map((item) => `
       <a class="related-item" href="/${encodeURIComponent(item.slug)}.html">
-        <img class="related-thumb" src="${escapeHtml(item.cover_image)}" alt="${escapeHtml(item.title)}" loading="lazy">
+        <img class="related-thumb" src="${escapeHtml(item.cover_image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async">
         <span>${escapeHtml(item.title)}</span>
       </a>`)
     .join("");
@@ -134,11 +165,11 @@ function renderArticle(template, article, articles, origin) {
 }
 
 function renderIndex(template, articles, origin) {
-  const cards = articles.map((article) => `
-    <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up">
+  const cards = articles.map((article, idx) => `
+    <div class="col-lg-4 col-md-6 mb-4"${idx >= 3 ? ' data-aos="fade-up"' : ""}>
       <article class="article-card">
         <div class="article-card-img">
-          <img src="${escapeHtml(article.cover_image)}" alt="${escapeHtml(article.title)}" loading="lazy">
+          <img src="${escapeHtml(article.cover_image)}" alt="${escapeHtml(article.title)}"${idx < 3 ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
           <span class="article-badge">${escapeHtml(article.category)}</span>
         </div>
         <div class="article-card-body">

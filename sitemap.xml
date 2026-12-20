@@ -1,123 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" 
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  
-  <!-- Homepage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitan/kidson_dietitan_profile/index.html</loc>
-    <lastmod>2025-06-17</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  
-  <!-- About Page -->
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitan/kidson_dietitan_profile/about.html</loc>
-    <lastmod>2025-06-17</lastmod>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/services_info.html</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/contact.html</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/about.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
-  <!-- Contact Page -->
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitan/kidson_dietitan_profile/contact.html</loc>
-    <lastmod>2025-06-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <!-- Services Page -->
-  <url>
-    <loc>https://storage.googleapis.com/kidson_dietitan/kidson_dietitan_profile/services_info.html</loc>
-    <lastmod>2025-06-17</lastmod>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/articles.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  
-  <!-- Service 1 -->
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitan/kidson_dietitan_profile/service_1.html</loc>
-    <lastmod>2025-06-17</lastmod>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/tdee.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
-  
-  <!-- Service 2 -->
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitan/kidson_dietitan_profile/service_2.html</loc>
-    <lastmod>2025-06-17</lastmod>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/maternal.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
-  
-  <!-- Service 3 -->
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitan/kidson_dietitan_profile/service_3.html</loc>
-    <lastmod>2025-06-17</lastmod>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/meal-analysis.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
-  
-  <!-- Service 4 -->
   <url>
-    <loc>https://storage.googleapis.com/kidson_dietitan/kidson_dietitan_profile/service_4.html</loc>
-    <lastmod>2025-06-17</lastmod>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/supplement-planner.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
-
   <url>
-    <loc>https://storage.cloud.google.com/kidson_dietitian/kidson_dietitian_profile/quiz.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/quiz.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Articles / 衛教文章 -->
   <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/articles.html</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/growth.html</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- 單篇衛教文章 -->
   <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-1-control-sugar.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/eat10.html</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/mna.html</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/sarcf.html</loc>
+    <lastmod>2026-04-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/service_1.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-2-eating-out.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/service_2.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-3-protein.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/service_3.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-4-breakfast.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-5-hidden-calories.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-6-plateau.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-7-iddsi.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/article-8-ckd-diet.html</loc>
+    <loc>https://kidson-dietitian-profile.kidson7911.workers.dev/service_4.html</loc>
+    <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
