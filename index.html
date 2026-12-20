@@ -1,16 +1,29 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
+    <!-- Google tag (gtag.js) - queued immediately, external script deferred off critical path -->
     <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-0JX194EGE5');
+    (function(){
+      var loaded = false;
+      function loadGtag(){
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5';
+        document.head.appendChild(s);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        window.addEventListener(ev, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function(){ setTimeout(loadGtag, 2500); }, { once: true });
+    })();
     </script>
-    <script src="js/ga4-tools.js" defer></script>
+    <script src="js/ga4-tools.js?v=20260420" defer></script>
     
     <!-- Basic SEO Meta Tags -->
     <meta charset="UTF-8">
@@ -44,7 +57,7 @@
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kidson-dietitian-profile.kidson7911.workers.dev/">
+  <meta property="og:url" content="https://profile.kidsondietitian.com/">
   <meta property="og:title" content="Kidson營養師 | 專業體重管理與慢性病營養諮詢">
   <meta property="og:description" content="由擁有10年臨床經驗的專業營養師提供個人化飲食規劃和健康諮詢服務，幫助您達成健康目標。國家認證營養師、糖尿病衛教師資格。">
   <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
@@ -60,34 +73,32 @@
   <meta name="twitter:creator" content="@kidsonnutritionist">
   
   <!-- Canonical URL -->
-  <link rel="canonical" href="https://kidson-dietitian-profile.kidson7911.workers.dev/">
+  <link rel="canonical" href="https://profile.kidsondietitian.com/">
   
   <!-- Alternate Language -->
-  <link rel="alternate" href="https://kidson-dietitian-profile.kidson7911.workers.dev/" hreflang="zh-TW">
+  <link rel="alternate" href="https://profile.kidsondietitian.com/" hreflang="zh-TW">
   
   <!-- Favicon (inline SVG to avoid 404 requests) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
 
-  <!-- Preconnect & LCP Preload for Performance -->
+  <!-- Preconnect (<=2 critical origins) & LCP Preload -->
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="preload" as="image" href="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_900,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg" imagesrcset="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 480w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_720,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 720w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_960,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 960w" imagesizes="(max-width: 610px) 86vw, 460px" fetchpriority="high">
+  <link rel="preload" as="image" href="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,h_600,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg" imagesrcset="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_360,h_450,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg 360w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,h_600,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg 480w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_720,h_900,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg 720w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_900,h_1125,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg 900w" imagesizes="(max-width: 610px) 86vw, (max-width: 991px) 420px, 460px" fetchpriority="high">
 
-  <!-- Critical CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <!-- Non-blocking Fonts, Icons & Scroll Animation CSS -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" media="print" onload="this.media='all'">
+  <!-- Inline Critical Above-the-Fold CSS (0 render-blocking CSS requests, 0 CLS) -->
+  <style>:root{--ink:#10261D;--pine:#1E4A38;--pine-2:#2B6150;--sage:#A9BCAE;--sage-2:#D5DFD6;--mist:#F2F4EF;--mist-2:#E8EDE6;--oat:#B9A68E;--brass:#A8844E;--brass-light:#D2B27C;--line:#DCE3DB;--color-surface:#fff;--color-text:#26302B;--color-text-muted:#5B6761;--shadow-lg:0 24px 60px rgba(16,38,29,.14);--radius-sm:6px;--radius-md:12px;--radius-full:9999px;--ease:cubic-bezier(.22,1,.36,1);--transition:.35s var(--ease);--font-display:'Fraunces','Noto Serif TC',Georgia,serif;--font-serif-tc:'Noto Serif TC','Songti TC','Noto Serif CJK TC','PMingLiU',serif;--font-body:-apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei','Noto Sans CJK TC','Helvetica Neue',sans-serif;--nav-h:72px}*,::before,::after{box-sizing:border-box}html{overflow-x:hidden;scroll-padding-top:calc(var(--nav-h) + 16px)}body{margin:0;padding:0;font-family:var(--font-body);font-size:1rem;line-height:1.8;letter-spacing:.01em;color:var(--color-text);background-color:var(--mist);-webkit-font-smoothing:antialiased}a{color:var(--pine-2);text-decoration:none}img{max-width:100%;height:auto}.container{width:100%;padding-right:12px;padding-left:12px;margin-right:auto;margin-left:auto}@media(min-width:576px){.container{max-width:540px}}@media(min-width:768px){.container{max-width:720px}}@media(min-width:992px){.container{max-width:960px}}@media(min-width:1200px){.container{max-width:1140px}}@media(min-width:1400px){.container{max-width:1320px}}.fixed-top{position:fixed;top:0;right:0;left:0;z-index:1030}.navbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;background:rgba(242,244,239,.86);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid rgba(16,38,29,.07);padding:.85rem 0}.navbar>.container{display:flex;flex-wrap:inherit;align-items:center;justify-content:space-between}.navbar-brand{font-family:var(--font-display);font-weight:600;font-size:1.4rem;letter-spacing:.01em;color:var(--ink)!important;display:inline-flex;align-items:baseline;gap:.15rem;padding:.3125rem 0;margin-right:1rem;white-space:nowrap}.navbar-toggler{border:1px solid rgba(16,38,29,.18);border-radius:var(--radius-sm);padding:.4rem .6rem;background:transparent;cursor:pointer;line-height:1}.navbar-toggler-icon{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle;background-repeat:no-repeat;background-position:center;background-size:100%;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2310261D' stroke-linecap='round' stroke-miterlimit='10' stroke-width='1.8' d='M5 9h20M5 15h20M5 21h20'/%3e%3c/svg%3e")}.collapse:not(.show){display:none}.dropdown-menu{display:none}.navbar-nav{display:flex;flex-direction:column;padding-left:0;margin:0;list-style:none}.nav-link{display:block;position:relative;padding:.5rem .72rem!important;color:rgba(16,38,29,.74)!important;font-weight:500;font-size:.93rem;letter-spacing:.03em;white-space:nowrap}.nav-link[aria-current=page]{color:var(--ink)!important}@media(min-width:992px){.navbar-expand-lg{flex-wrap:nowrap;justify-content:flex-start}.navbar-expand-lg .navbar-toggler{display:none}.navbar-expand-lg .navbar-collapse{display:flex!important;flex-basis:auto;flex-grow:1;align-items:center}.navbar-expand-lg .navbar-nav{flex-direction:row;margin-left:auto;align-items:center}.navbar-nav>.nav-item:last-child{margin-left:.75rem}.navbar-nav>.nav-item:last-child>.nav-link{background:var(--pine);color:#fff!important;border-radius:var(--radius-full);padding:.5rem 1.35rem!important}}.home-hero{position:relative;padding:calc(var(--nav-h) + clamp(48px,7vw,96px)) 0 clamp(80px,9vw,128px);overflow:hidden}.home-hero::before{content:'';position:absolute;top:0;right:0;width:36%;height:calc(100% - 64px);background:var(--mist-2);border-bottom-left-radius:320px;z-index:0}.home-hero .container{position:relative;z-index:1}.home-hero__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,96px);align-items:center}.home-hero__eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.9rem;font-weight:500;letter-spacing:.12em;color:var(--pine);margin:0 0 1.75rem}.home-hero__eyebrow::before{content:'';width:36px;height:1px;background:var(--brass)}.home-hero h1{font-family:var(--font-serif-tc);font-weight:700;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1.22;letter-spacing:.06em;color:var(--ink);margin:0 0 1.75rem}.home-hero h1 em{font-style:normal;color:var(--pine-2);position:relative;white-space:nowrap}.home-hero h1 em::after{content:'';position:absolute;left:0;right:.1em;bottom:.08em;height:.12em;background:var(--brass-light);opacity:.55;z-index:-1}.home-hero__lead{font-size:clamp(1.02rem,1.4vw,1.15rem);color:var(--color-text-muted);max-width:30em;line-height:1.95;margin:0 0 2.5rem}.home-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-bottom:3rem}.btn{display:inline-block;font-weight:600;letter-spacing:.05em;text-align:center;vertical-align:middle;cursor:pointer;line-height:1.5}.btn-primary{background:var(--pine);border:1px solid var(--pine);color:#fff;border-radius:var(--radius-full);padding:.8rem 1.9rem}.btn-lg{padding:.95rem 2.2rem;font-size:1rem}.link-arrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--pine);letter-spacing:.04em;border-bottom:1px solid rgba(30,74,56,.3);padding-bottom:2px}.home-hero__facts{display:flex;flex-wrap:wrap;gap:0;list-style:none;padding:1.25rem 0 0;margin:0;border-top:1px solid var(--line);max-width:34em}.home-hero__facts li{flex:1 1 0;min-width:120px;padding-right:1rem}.home-hero__facts li+li{padding-left:1.25rem;border-left:1px solid var(--line)}.home-hero__facts strong{display:block;font-family:var(--font-display);font-weight:600;font-size:1.5rem;color:var(--ink);line-height:1.3}.home-hero__facts span{font-size:.82rem;color:var(--color-text-muted);letter-spacing:.06em}.home-hero__visual{position:relative;justify-self:end;width:min(100%,460px)}.portrait-arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--oat);box-shadow:var(--shadow-lg)}.portrait-arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}.nutrition-label{position:absolute;left:-64px;bottom:-48px;width:272px;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:12px 14px 10px;font-family:var(--font-body);box-shadow:0 28px 56px rgba(16,38,29,.2)}.nl-title{font-size:1.65rem;font-weight:700;letter-spacing:.08em;line-height:1.15;margin:0}.nl-serving{display:flex;justify-content:space-between;font-size:.8rem;padding:4px 0 6px;border-bottom:1px solid var(--ink)}.nl-rule{height:8px;background:var(--ink);margin:0}.nl-rule--mid{height:4px}.nl-head{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;padding:4px 0 3px;letter-spacing:.06em}.nl-row{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;font-size:.86rem;line-height:1.5;padding:4px 0;border-top:1px solid var(--ink)}.nl-row b{font-weight:700;white-space:nowrap}.nl-row--sub{padding-left:1rem}.nl-foot{font-size:.7rem;line-height:1.5;color:#3E4A44;padding-top:6px;margin:0;border-top:1px solid var(--ink)}@media(max-width:991px){.home-hero::before{width:100%;height:46%;top:auto;bottom:0;border-radius:160px 160px 0 0}.home-hero__grid{grid-template-columns:1fr}.home-hero__visual{justify-self:center;width:min(100%,420px);margin-bottom:72px}.nutrition-label{left:-24px}}@media(max-width:610px){.navbar-brand{font-size:1.2rem}.home-hero__visual{width:86%;margin-bottom:0}.nutrition-label{position:relative;left:auto;bottom:auto;width:100%;margin:-56px auto 0;max-width:300px}.home-hero__facts li{min-width:0}.home-hero__facts strong{font-size:1.25rem}.home-hero__facts span{font-size:.74rem;letter-spacing:.02em}}</style>
+
+  <!-- Non-blocking Full Stylesheets & Ultra-Lean Subsetted Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.min.css?v=20260420" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E3%80%82%E4%B8%80%E4%B8%89%E4%B8%94%E4%B9%85%E4%BA%9B%E4%BA%BA%E4%BB%80%E4%BC%B0%E4%BD%8D%E4%BD%95%E4%BD%A0%E4%BF%9D%E5%80%8B%E5%81%A5%E5%82%99%E5%85%AC%E5%88%86%E5%88%9D%E5%88%B0%E5%89%8D%E5%8A%83%E5%8A%9F%E5%8B%99%E5%8C%85%E5%8C%96%E5%8D%81%E5%8F%97%E5%90%83%E5%90%88%E5%90%AB%E5%93%81%E5%93%AA%E5%95%8F%E5%9B%9B%E5%9B%9E%E5%9F%B7%E5%A4%9A%E5%A5%97%E5%A6%82%E5%A7%8B%E5%AE%B9%E5%AF%A6%E5%B0%88%E5%B0%8D%E5%B0%8E%E5%B0%91%E5%B8%AB%E5%B8%B8%E5%B9%B4%E5%BA%8A%E5%BB%BA%E5%BE%88%E5%BE%97%E5%BE%9E%E6%80%A7%E6%85%A2%E6%87%89%E6%88%90%E6%89%8D%E6%8A%8A%E6%8C%87%E6%8E%A5%E6%95%88%E6%95%B4%E6%96%A4%E6%96%B9%E6%98%93%E6%98%AF%E6%99%82%E6%9C%83%E6%9C%88%E6%9C%89%E6%9C%8D%E6%9E%9C%E6%A5%AD%E6%A8%A3%E6%AC%A1%E6%AE%B5%E6%B1%82%E6%B3%95%E6%B8%9B%E6%BA%96%E7%82%BA%E7%87%9F%E7%90%86%E7%94%A8%E7%97%85%E7%9A%84%E7%9C%8B%E7%A8%AE%E7%AC%AC%E7%AE%A1%E7%B4%84%E7%B5%A6%E7%B6%93%E8%83%BD%E8%87%A8%E8%88%87%E8%A1%8C%E8%A6%81%E8%A6%8B%E8%A6%8F%E8%A8%88%E8%A9%95%E8%A9%A2%E8%A9%B1%E8%AA%BF%E8%AB%AE%E8%AD%B0%E8%B2%BB%E8%B9%A4%E8%BA%AB%E8%BF%BD%E9%80%99%E9%80%B2%E9%81%A9%E9%83%BD%E9%87%8D%E9%90%98%E9%95%B7%E9%96%8B%E9%96%93%E9%99%AA%E9%9C%80%E9%9D%9E%E9%A0%90%E9%A1%8C%E9%A3%9F%E9%A3%B2%E9%A4%8A%E9%A9%97%E9%AB%94%E9%BA%BC%EF%BC%8C%EF%BC%9F" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.min.css?v=20260420">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E3%80%82%E4%B8%80%E4%B8%89%E4%B8%94%E4%B9%85%E4%BA%9B%E4%BA%BA%E4%BB%80%E4%BC%B0%E4%BD%8D%E4%BD%95%E4%BD%A0%E4%BF%9D%E5%80%8B%E5%81%A5%E5%82%99%E5%85%AC%E5%88%86%E5%88%9D%E5%88%B0%E5%89%8D%E5%8A%83%E5%8A%9F%E5%8B%99%E5%8C%85%E5%8C%96%E5%8D%81%E5%8F%97%E5%90%83%E5%90%88%E5%90%AB%E5%93%81%E5%93%AA%E5%95%8F%E5%9B%9B%E5%9B%9E%E5%9F%B7%E5%A4%9A%E5%A5%97%E5%A6%82%E5%A7%8B%E5%AE%B9%E5%AF%A6%E5%B0%88%E5%B0%8D%E5%B0%8E%E5%B0%91%E5%B8%AB%E5%B8%B8%E5%B9%B4%E5%BA%8A%E5%BB%BA%E5%BE%88%E5%BE%97%E5%BE%9E%E6%80%A7%E6%85%A2%E6%87%89%E6%88%90%E6%89%8D%E6%8A%8A%E6%8C%87%E6%8E%A5%E6%95%88%E6%95%B4%E6%96%A4%E6%96%B9%E6%98%93%E6%98%AF%E6%99%82%E6%9C%83%E6%9C%88%E6%9C%89%E6%9C%8D%E6%9E%9C%E6%A5%AD%E6%A8%A3%E6%AC%A1%E6%AE%B5%E6%B1%82%E6%B3%95%E6%B8%9B%E6%BA%96%E7%82%BA%E7%87%9F%E7%90%86%E7%94%A8%E7%97%85%E7%9A%84%E7%9C%8B%E7%A8%AE%E7%AC%AC%E7%AE%A1%E7%B4%84%E7%B5%A6%E7%B6%93%E8%83%BD%E8%87%A8%E8%88%87%E8%A1%8C%E8%A6%81%E8%A6%8B%E8%A6%8F%E8%A8%88%E8%A9%95%E8%A9%A2%E8%A9%B1%E8%AA%BF%E8%AB%AE%E8%AD%B0%E8%B2%BB%E8%B9%A4%E8%BA%AB%E8%BF%BD%E9%80%99%E9%80%B2%E9%81%A9%E9%83%BD%E9%87%8D%E9%90%98%E9%95%B7%E9%96%8B%E9%96%93%E9%99%AA%E9%9C%80%E9%9D%9E%E9%A0%90%E9%A1%8C%E9%A3%9F%E9%A3%B2%E9%A4%8A%E9%A9%97%E9%AB%94%E9%BA%BC%EF%BC%8C%EF%BC%9F">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
   </noscript>
  
   <!-- Schema.org 結構化數據 -->
@@ -97,7 +108,7 @@
     "@type": "Nutritionist",
     "name": "Kidson營養師",
     "image": "https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo",
-    "url": "https://kidson-dietitian-profile.kidson7911.workers.dev/",
+    "url": "https://profile.kidsondietitian.com/",
     "telephone": "+886912345678",
     "email": "kidson7911@gmail.com",
     "address": {
@@ -203,7 +214,7 @@
       "latitude": "25.0330",
       "longitude": "121.5654"
     },
-    "url": "https://kidson-dietitian-profile.kidson7911.workers.dev/",
+    "url": "https://profile.kidsondietitian.com/",
     "openingHours": "Mo-Fr 09:00-18:00",
     "priceRange": "$$",
     "paymentAccepted": "Credit Card, Cash, Line Pay, Apple Pay"
@@ -219,7 +230,7 @@
       "@type": "ListItem",
       "position": 1,
       "name": "首頁",
-      "item": "https://kidson-dietitian-profile.kidson7911.workers.dev/"
+      "item": "https://profile.kidsondietitian.com/"
     }]
   }
   </script>
@@ -269,7 +280,7 @@
 
                 <div class="home-hero__visual">
                     <div class="portrait-arch">
-                        <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_900,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg" srcset="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 480w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_720,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 720w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_960,c_limit/v1785922272/uwnb9yf7klrsldaf6of7.jpg 960w" sizes="(max-width: 610px) 86vw, 460px" alt="Kidson 營養師穿著白袍的專業形象照" width="900" height="817" fetchpriority="high" decoding="async">
+                        <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,h_600,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg" srcset="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_360,h_450,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg 360w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,h_600,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg 480w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_720,h_900,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg 720w, https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_900,h_1125,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg 900w" sizes="(max-width: 610px) 86vw, (max-width: 991px) 420px, 460px" alt="Kidson 營養師穿著白袍的專業形象照" width="480" height="600" fetchpriority="high" decoding="async">
                     </div>
                     <!-- Signature：營養標示風格的資歷卡 -->
                     <aside class="nutrition-label" aria-label="Kidson 營養師資歷摘要">
@@ -294,7 +305,7 @@
     <!-- 服務 -->
     <section id="services" class="section home-services">
         <div class="container">
-            <div class="section-header section-header--start" data-aos="fade-up">
+            <div class="reveal section-header section-header--start">
                 <div>
                     <span class="section-label">Services</span>
                     <h2 class="section-title">四種常見需求，<br class="d-none d-md-inline">一套為你調整的方法</h2>
@@ -302,25 +313,25 @@
                 <a href="services_info.html" class="link-arrow">查看方案與價格 <span aria-hidden="true">→</span></a>
             </div>
             <div class="svc-grid">
-                <article class="svc" data-aos="fade-up" data-aos-delay="0">
+                <article class="reveal svc">
                     <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785922278/xrotaljl05a9uzdtd7a3.png" alt="新鮮健康的均衡餐盤" width="480" height="600" loading="lazy" decoding="async"></div>
                     <p class="svc__tag">Meal planning</p>
                     <h3>個人化飲食規劃</h3>
                     <p>依你的健康狀況、生活作息與目標擬定飲食計劃，同時考量食物偏好、過敏原與營養需求，讓計劃既健康又吃得下去。</p>
                 </article>
-                <article class="svc" data-aos="fade-up" data-aos-delay="80">
+                <article class="reveal svc">
                     <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785922281/y7vycuzt8ysis1tlhkgr.png" alt="健康生活與體重管理" width="480" height="600" loading="lazy" decoding="async"></div>
                     <p class="svc__tag">Weight management</p>
                     <h3>體重管理諮詢</h3>
                     <p>結合營養學與行為改變策略，規劃減重或增重方案。重點放在健康、可持續的改變，而不是短期的極端節食。</p>
                 </article>
-                <article class="svc" data-aos="fade-up" data-aos-delay="160">
+                <article class="reveal svc">
                     <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785922277/fhtkvloxac6cmq0gn4sg.png" alt="均衡蔬果與血壓計" width="480" height="600" loading="lazy" decoding="async"></div>
                     <p class="svc__tag">Chronic conditions</p>
                     <h3>慢性病營養指導</h3>
                     <p>針對糖尿病、高血壓、高血脂等慢性疾病提供飲食建議，透過飲食管理改善健康指標，提升生活品質。</p>
                 </article>
-                <article class="svc" data-aos="fade-up" data-aos-delay="240">
+                <article class="reveal svc">
                     <div class="svc__img"><img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785922280/hm10hnnz9kg05tadxyvn.png" alt="營養補充品與保健食品" width="480" height="600" loading="lazy" decoding="async"></div>
                     <p class="svc__tag">Supplements</p>
                     <h3>保健食品規劃</h3>
@@ -333,7 +344,7 @@
     <!-- 諮詢流程 -->
     <section id="process" class="section home-process">
         <div class="container">
-            <div class="section-header section-header--start" data-aos="fade-up">
+            <div class="reveal section-header section-header--start">
                 <div>
                     <span class="section-label">How it works</span>
                     <h2 class="section-title">第一次諮詢，會這樣進行</h2>
@@ -341,20 +352,20 @@
                 <p class="section-subtitle">全程線上進行，透過網路或通訊軟體即可完成，不必特地跑一趟。</p>
             </div>
             <ol class="process-grid">
-                <li data-aos="fade-up" data-aos-delay="0">
+                <li class="reveal">
                     <h3>預約時段</h3>
                     <p>填寫線上預約表單，或加入 LINE 好友，選一個你方便的時間。</p>
                 </li>
-                <li data-aos="fade-up" data-aos-delay="80">
+                <li class="reveal">
                     <h3>初次評估</h3>
                     <span class="dur">約 30 分鐘</span>
                     <p>準備近期健檢報告、用藥清單與三天飲食紀錄，一起釐清現況與目標。</p>
                 </li>
-                <li data-aos="fade-up" data-aos-delay="160">
+                <li class="reveal">
                     <h3>個人化飲食計劃</h3>
                     <p>依你的作息、口味與健康指標，擬定具體、做得到的飲食調整。</p>
                 </li>
-                <li data-aos="fade-up" data-aos-delay="240">
+                <li class="reveal">
                     <h3>追蹤與調整</h3>
                     <span class="dur">15–20 分鐘</span>
                     <p>定期檢視進度，依身體的反應微調計劃，多數人 4–6 週開始感受到改變。</p>
@@ -367,7 +378,7 @@
     <section id="credentials" class="section">
         <div class="container">
             <div class="cred-grid">
-                <div class="cred-intro" data-aos="fade-up">
+                <div class="reveal cred-intro">
                     <div class="section-header section-header--start" style="margin-bottom:0">
                         <div>
                             <span class="section-label">About Kidson</span>
@@ -377,7 +388,7 @@
                     <p>我相信好的營養建議，必須能放進真實的生活裡。每一份計劃都從你目前的飲食與身體數據開始，以科學為本、以人為本，一步一步調整。</p>
                     <a href="about.html" class="link-arrow">完整經歷 <span aria-hidden="true">→</span></a>
                 </div>
-                <dl class="cred-sheet" data-aos="fade-up" data-aos-delay="100">
+                <dl class="reveal cred-sheet">
                     <div>
                         <dt>證照</dt>
                         <dd>
@@ -416,13 +427,13 @@
     <section id="testimonials" class="section home-quote">
         <div class="container">
             <div class="quote-grid">
-                <div class="quote-photo" data-aos="fade-up">
-                    <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_640,c_limit/v1785698390/leslie_ljqxr7.jpg" alt="陳小姐的減重見證照片" loading="lazy" decoding="async">
+                <div class="reveal quote-photo">
+                    <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_480,c_limit/v1785698390/leslie_ljqxr7.jpg" alt="陳小姐的減重見證照片" width="480" height="480" loading="lazy" decoding="async">
                 </div>
-                <figure class="quote-body" data-aos="fade-up" data-aos-delay="100">
+                <figure class="reveal quote-body">
                     <span class="section-label">Client story</span>
                     <div class="testimonial-stars" aria-label="五星評價">
-                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <svg class="ico" viewBox="0 0 576 512" aria-hidden="true"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg class="ico" viewBox="0 0 576 512" aria-hidden="true"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg class="ico" viewBox="0 0 576 512" aria-hidden="true"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg class="ico" viewBox="0 0 576 512" aria-hidden="true"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg><svg class="ico" viewBox="0 0 576 512" aria-hidden="true"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg>
                     </div>
                     <blockquote>三個月前開始接受 Kidson 營養師的飲食指導，成功減重 30 公斤。營養師非常專業，給的建議都很實用且容易執行。</blockquote>
                     <figcaption>陳小姐，38 歲</figcaption>
@@ -436,7 +447,7 @@
     <section id="faq" class="section">
         <div class="container">
             <div class="faq-grid">
-                <div class="faq-aside" data-aos="fade-up">
+                <div class="reveal faq-aside">
                     <div class="section-header section-header--start" style="margin-bottom:1.25rem">
                         <div>
                             <span class="section-label">FAQ</span>
@@ -446,7 +457,7 @@
                     <p>找不到你想問的？歡迎直接透過 LINE 留言詢問。</p>
                     <a href="https://lin.ee/ZDUOvpG" class="link-arrow">用 LINE 詢問 <span aria-hidden="true">→</span></a>
                 </div>
-                <div data-aos="fade-up" data-aos-delay="100">
+                <div class="reveal">
                     <div class="accordion" id="faqAccordion">
                         <div class="accordion-item">
                             <h3 class="accordion-header" id="headingOne">
@@ -513,14 +524,14 @@
     <!-- 結尾 CTA -->
     <section class="home-cta">
         <div class="container">
-            <div class="home-cta__card" data-aos="fade-up">
+            <div class="reveal home-cta__card">
                 <div>
                     <h2>從一次 30 分鐘的對話開始</h2>
                     <p>帶著你的健檢報告和疑問來。我們一起找出最適合你、也最做得到的飲食方式。</p>
                 </div>
                 <div class="home-cta__actions">
                     <a href="contact.html" class="btn btn-primary btn-lg">預約諮詢</a>
-                    <a href="https://lin.ee/ZDUOvpG" class="btn btn-line"><i class="fab fa-line" aria-hidden="true"></i> LINE 詢問</a>
+                    <a href="https://lin.ee/ZDUOvpG" class="btn btn-line"><svg class="ico" viewBox="0 0 512 512" aria-hidden="true"><path d="M311 196.8v81.3c0 2.1-1.7 3.8-3.8 3.8h-13.1c-1.5 0-2.8-.9-3.4-2.1l-36.7-49.6v47.9c0 2.1-1.7 3.8-3.8 3.8h-13.1c-2.1 0-3.8-1.7-3.8-3.8v-81.3c0-2.1 1.7-3.8 3.8-3.8h13.1c1.3 0 2.5.6 3.2 1.7l36.9 49.9v-47.8c0-2.1 1.7-3.8 3.8-3.8h13.1c2.1 0 3.8 1.7 3.8 3.8zm-92.1-3.8h-13.1c-2.1 0-3.8 1.7-3.8 3.8v81.3c0 2.1 1.7 3.8 3.8 3.8h13.1c2.1 0 3.8-1.7 3.8-3.8v-81.3c0-2.1-1.7-3.8-3.8-3.8zm-31.7 68.1h-35.5v-64.3c0-2.1-1.7-3.8-3.8-3.8h-13.1c-2.1 0-3.8 1.7-3.8 3.8v81.3c0 2.1 1.7 3.8 3.8 3.8h52.4c2.1 0 3.8-1.7 3.8-3.8v-13.1c0-2.2-1.7-3.9-3.8-3.9zm191.5-68.1h-52.4c-2.1 0-3.8 1.7-3.8 3.8v81.3c0 2.1 1.7 3.8 3.8 3.8h52.4c2.1 0 3.8-1.7 3.8-3.8v-13.1c0-2.1-1.7-3.8-3.8-3.8h-35.5v-13.7h35.5c2.1 0 3.8-1.7 3.8-3.8v-13.1c0-2.1-1.7-3.8-3.8-3.8h-35.5v-13.7h35.5c2.1 0 3.8-1.7 3.8-3.8v-13.1c0-2.2-1.7-3.9-3.8-3.9zM512 224.2C512 100.4 397.4 0 256 0S0 100.4 0 224.2c0 110.9 98.4 203.8 231.3 221.3 9 1.9 21.3 5.9 24.4 13.6 2.8 7 1.8 18 .9 25.1 0 0-3.2 19.5-3.9 23.7-1.2 7-5.6 27.3 23.9 14.9s159.4-93.9 217.5-160.7c40.1-44 57.9-88.6 57.9-137.9z"/></svg> LINE 詢問</a>
                 </div>
             </div>
         </div>
@@ -556,15 +567,15 @@
                     <h5>Contact</h5>
                     <ul class="list-unstyled">
                         <li><a href="contact.html">預約諮詢</a></li>
-                        <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+                        <li><a href="mailto:kidson7911@gmail.com"><svg class="ico me-2" viewBox="0 0 512 512" aria-hidden="true"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>kidson7911@gmail.com</a></li>
                         <li class="mt-3"><a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" width="116" height="36" loading="lazy" decoding="async"></a></li>
                     </ul>
                 </div>
                 <div class="col-lg-2">
                     <h5>Follow</h5>
                     <ul class="list-inline">
-                        <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><i class="fab fa-facebook-f fa-2x"></i></a></li>
-                        <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a></li>
+                        <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook"><svg class="ico" style="width:1.45rem;height:1.45rem" viewBox="0 0 320 512" aria-hidden="true"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></svg></a></li>
+                        <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram"><svg class="ico" style="width:1.45rem;height:1.45rem" viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a></li>
                     </ul>
                 </div>
             </div>
@@ -575,12 +586,21 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
     <script>
-        window.addEventListener('DOMContentLoaded', function () {
-            if (window.AOS) { AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 60 }); }
-        });
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -40px 0px' });
+            revealEls.forEach(el => io.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('is-visible'));
+        }
 
         // 捲動後導航列加上陰影
         const navbarEl = document.querySelector('.navbar');

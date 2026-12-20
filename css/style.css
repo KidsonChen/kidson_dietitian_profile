@@ -43,9 +43,9 @@
     --radius-full: 9999px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --transition: 0.35s var(--ease);
-    --font-display: 'Fraunces', 'Noto Serif TC', serif;
-    --font-serif-tc: 'Noto Serif TC', serif;
-    --font-body: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    --font-display: 'Fraunces', 'Noto Serif TC', Georgia, serif;
+    --font-serif-tc: 'Noto Serif TC', 'Songti TC', 'Noto Serif CJK TC', 'PMingLiU', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Helvetica Neue', sans-serif;
     --nav-h: 72px;
 }
 
@@ -2099,6 +2099,33 @@ a:hover {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
+}
+
+.ico {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    fill: currentColor;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
 
 /* ==========================================================

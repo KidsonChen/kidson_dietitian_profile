@@ -1,21 +1,35 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
-  <script>
+    <!-- Google tag (gtag.js) - queued immediately, external script deferred off critical path -->
+    <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-0JX194EGE5');
-  </script>
+    (function(){
+      var loaded = false;
+      function loadGtag(){
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5';
+        document.head.appendChild(s);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        window.addEventListener(ev, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function(){ setTimeout(loadGtag, 2500); }, { once: true });
+    })();
+    </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>迷你營養評估（MNA） | Kidson營養師</title>
   <meta name="description" content="免費線上迷你營養評估（MNA / MNA-SF）量表，專為高齡長者設計的兩階段營養篩檢與完整評估工具，支援 BMI 自動換算與小腿圍替代指標，即時提供營養師飲食建議。">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://kidson-dietitian-profile.kidson7911.workers.dev/mna.html">
+  <link rel="canonical" href="https://profile.kidsondietitian.com/mna.html">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
@@ -23,17 +37,17 @@
   <meta property="og:description" content="國際標準迷你營養評估（MNA）兩階段線上表單，快速掌握長輩營養狀況與肌少症風險。">
   <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
 
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.min.css?v=20260420">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E4%B8%80%E4%BA%8C%E4%BC%B0%E4%BD%A0%E5%90%91%E5%B8%AB%E5%BB%BA%E6%95%B4%E6%96%B9%E6%AA%A2%E6%AE%B5%E7%85%A7%E7%87%9F%E7%AC%AC%E7%AF%A9%E8%88%87%E8%88%AC%E8%A9%95%E8%AA%BF%E8%AD%B0%E8%AD%B7%E8%BF%B7%E9%9A%8E%E9%A3%9F%E9%A3%B2%E9%A4%8A%EF%BC%88%EF%BC%89%EF%BC%9A" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E4%B8%80%E4%BA%8C%E4%BC%B0%E4%BD%A0%E5%90%91%E5%B8%AB%E5%BB%BA%E6%95%B4%E6%96%B9%E6%AA%A2%E6%AE%B5%E7%85%A7%E7%87%9F%E7%AC%AC%E7%AF%A9%E8%88%87%E8%88%AC%E8%A9%95%E8%AA%BF%E8%AD%B0%E8%AD%B7%E8%BF%B7%E9%9A%8E%E9%A3%9F%E9%A3%B2%E9%A4%8A%EF%BC%88%EF%BC%89%EF%BC%9A">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     </noscript>
   <link rel="stylesheet" href="css/assessment.css">
@@ -505,7 +519,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-  <script src="js/ga4-tools.js"></script>
+  <script src="js/ga4-tools.js?v=20260420"></script>
   <script>
     (function () {
       const tracker = window.KidsonGA4

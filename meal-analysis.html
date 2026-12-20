@@ -1,14 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
-  <script>
+    <!-- Google tag (gtag.js) - queued immediately, external script deferred off critical path -->
+    <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-0JX194EGE5');
-  </script>
+    (function(){
+      var loaded = false;
+      function loadGtag(){
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5';
+        document.head.appendChild(s);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        window.addEventListener(ev, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function(){ setTimeout(loadGtag, 2500); }, { once: true });
+    })();
+    </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +30,7 @@
   <meta name="description" content="串接台灣食品營養成分資料庫與食物代換表，搜尋餐點食材並選擇「碗、掌心、拳頭、一份代換」或克數，即時分析熱量、三大營養素、鈉鉀磷鈣鐵與 17 種胺基酸，支援匯出 CSV。">
   <meta name="keywords" content="餐點分析,食物營養計算器,熱量計算,台灣食品營養成分資料庫,食物代換表,蛋白質計算,胺基酸,鈉鉀磷查詢">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://kidson-dietitian-profile.kidson7911.workers.dev/meal-analysis.html">
+  <link rel="canonical" href="https://profile.kidsondietitian.com/meal-analysis.html">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
@@ -24,17 +38,17 @@
   <meta property="og:description" content="輸入今日餐點食材與份量，即時分析完整熱量、三大營養素、礦物質與胺基酸，一鍵匯出 CSV。">
   <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
 
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.min.css?v=20260420">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E5%88%86%E5%96%AE%E5%B0%8B%E5%B8%AB%E6%88%90%E6%90%9C%E6%9C%AC%E6%9E%90%E6%B8%85%E7%87%9F%E7%89%A9%E7%B8%BD%E8%A8%88%E9%A3%9F%E9%A4%8A%E9%A4%90%E9%BB%9E" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E5%88%86%E5%96%AE%E5%B0%8B%E5%B8%AB%E6%88%90%E6%90%9C%E6%9C%AC%E6%9E%90%E6%B8%85%E7%87%9F%E7%89%A9%E7%B8%BD%E8%A8%88%E9%A3%9F%E9%A4%8A%E9%A4%90%E9%BB%9E">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     </noscript>
   <link rel="stylesheet" href="css/assessment.css">

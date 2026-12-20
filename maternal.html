@@ -1,14 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5"></script>
-  <script>
+    <!-- Google tag (gtag.js) - queued immediately, external script deferred off critical path -->
+    <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-0JX194EGE5');
-  </script>
+    (function(){
+      var loaded = false;
+      function loadGtag(){
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0JX194EGE5';
+        document.head.appendChild(s);
+      }
+      ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
+        window.addEventListener(ev, loadGtag, { once: true, passive: true });
+      });
+      window.addEventListener('load', function(){ setTimeout(loadGtag, 2500); }, { once: true });
+    })();
+    </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +30,7 @@
   <meta name="description" content="依台灣第八版 DRIs、IOM 孕期增重標準與妊娠糖尿病（GDM）指引，輸入身高、孕前體重與孕期／哺乳期，自動計算每日建議熱量、三大營養素、建議總增重與每週增重速度，並提供 GDM 醣份分配與血糖目標。">
   <meta name="keywords" content="孕婦飲食建議,孕期熱量計算,孕期增重標準,每週增重,哺乳期熱量,妊娠糖尿病飲食,GDM醣份分配,台灣DRIs孕婦">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://kidson-dietitian-profile.kidson7911.workers.dev/maternal.html">
+  <link rel="canonical" href="https://profile.kidsondietitian.com/maternal.html">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
@@ -24,17 +38,17 @@
   <meta property="og:description" content="自動計算孕期／哺乳期每日熱量、三大營養素、建議增重與每週增重速度，勾選 GDM 即刻產出 3 正餐＋3 點心控糖醣份表。">
   <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
 
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="css/style.min.css?v=20260420">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E4%B8%89%E4%BB%BD%E4%BC%B0%E5%80%BC%E5%81%B4%E5%85%A5%E5%85%AB%E5%85%AD%E5%85%B7%E5%8C%96%E5%8F%B0%E5%93%BA%E5%9C%A8%E5%9F%BA%E5%A4%A7%E5%A6%8A%E5%A8%A0%E5%A9%A6%E5%AD%95%E5%B0%87%E5%B0%88%E5%B0%BF%E5%B1%AC%E5%B7%A6%E5%B8%AB%E5%B8%B8%E5%BB%BA%E5%BC%B7%E5%BE%8C%E5%BE%AE%E6%8E%A7%E6%95%B8%E6%96%99%E6%97%A5%E6%9C%AC%E6%9E%9C%E6%AD%A4%E6%AE%B5%E6%AF%8F%E6%B4%BB%E7%81%A3%E7%87%9F%E7%89%88%E7%89%A9%E7%94%9F%E7%94%A2%E7%95%AB%E7%97%85%E7%A4%BA%E7%AC%AC%E7%B3%96%E7%B4%A0%E7%B5%90%E8%88%87%E8%A8%88%E8%A9%95%E8%AD%B0%E8%B3%87%E8%BA%AB%E8%BC%B8%E9%87%8D%E9%87%8F%E9%8D%B5%E9%97%9C%E9%9A%8E%E9%9A%AA%E9%A1%9E%E9%A1%AF%E9%A2%A8%E9%A3%9F%E9%A3%B2%E9%A4%8A%E9%AB%94%E9%AB%98%E9%BB%9E%E9%BD%A1%EF%BC%88%EF%BC%89%EF%BC%8C" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E4%B8%89%E4%BB%BD%E4%BC%B0%E5%80%BC%E5%81%B4%E5%85%A5%E5%85%AB%E5%85%AD%E5%85%B7%E5%8C%96%E5%8F%B0%E5%93%BA%E5%9C%A8%E5%9F%BA%E5%A4%A7%E5%A6%8A%E5%A8%A0%E5%A9%A6%E5%AD%95%E5%B0%87%E5%B0%88%E5%B0%BF%E5%B1%AC%E5%B7%A6%E5%B8%AB%E5%B8%B8%E5%BB%BA%E5%BC%B7%E5%BE%8C%E5%BE%AE%E6%8E%A7%E6%95%B8%E6%96%99%E6%97%A5%E6%9C%AC%E6%9E%9C%E6%AD%A4%E6%AE%B5%E6%AF%8F%E6%B4%BB%E7%81%A3%E7%87%9F%E7%89%88%E7%89%A9%E7%94%9F%E7%94%A2%E7%95%AB%E7%97%85%E7%A4%BA%E7%AC%AC%E7%B3%96%E7%B4%A0%E7%B5%90%E8%88%87%E8%A8%88%E8%A9%95%E8%AD%B0%E8%B3%87%E8%BA%AB%E8%BC%B8%E9%87%8D%E9%87%8F%E9%8D%B5%E9%97%9C%E9%9A%8E%E9%9A%AA%E9%A1%9E%E9%A1%AF%E9%A2%A8%E9%A3%9F%E9%A3%B2%E9%A4%8A%E9%AB%94%E9%AB%98%E9%BB%9E%E9%BD%A1%EF%BC%88%EF%BC%89%EF%BC%8C">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     </noscript>
   <link rel="stylesheet" href="css/assessment.css">
