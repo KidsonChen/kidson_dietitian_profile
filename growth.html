@@ -25,16 +25,17 @@
     </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>孩童生長曲線與飲食建議 | Kidson營養師</title>
-  <meta name="description" content="輸入孩子的性別、年齡、身高、體重，自動計算 BMI 百分位並繪製生長曲線，依據台灣國健署「我的餐盤」給予均衡飲食建議。適用 2–20 歲。">
+  <title>孩童生長曲線、每日熱量與六大類份量計算 | Kidson營養師</title>
+  <meta name="description" content="輸入 0–20 歲孩子的性別、年齡、身高、體重與活動量，自動計算 WHO/CDC 生長曲線百分位，並依台灣國健署 DRIs 第八版算出每日建議熱量、三大營養素與我的餐盤六大類食物份量。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://profile.kidsondietitian.com/growth.html">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="孩童生長曲線與飲食建議 | Kidson營養師">
-  <meta property="og:description" content="輸入身高體重，立即看見孩子的生長曲線落在第幾百分位，並獲得台灣官方飲食建議。">
+  <meta property="og:url" content="https://profile.kidsondietitian.com/growth.html">
+  <meta property="og:title" content="孩童生長曲線、每日熱量與六大類份量計算 | Kidson營養師">
+  <meta property="og:description" content="輸入身高體重與活動量，立即看見孩子的生長曲線百分位、每日建議熱量、三大營養素克數與台灣我的餐盤六大類食物份量。">
   <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/kidson/photo">
 
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
@@ -44,15 +45,75 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/style.min.css?v=20260421">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E5%AD%A9%E5%B8%AB%E5%BB%BA%E6%9B%B2%E7%87%9F%E7%94%9F%E7%AB%A5%E7%B7%9A%E8%88%87%E8%AD%B0%E9%95%B7%E9%A3%9F%E9%A3%B2%E9%A4%8A" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E3%80%8C%E3%80%8D%E4%B8%80%E4%B8%83%E4%B8%89%E4%B8%8D%E4%B9%B3%E4%BA%94%E4%BA%BA%E4%BB%A5%E4%BB%BD%E4%BD%8D%E5%80%8B%E5%80%8D%E5%83%8F%E5%85%85%E5%85%92%E5%85%A7%E5%85%AB%E5%85%AD%E5%85%B7%E5%88%86%E5%89%8D%E5%89%AF%E5%8A%A0%E5%8C%99%E5%8D%81%E5%8F%AF%E5%8F%B0%E5%93%81%E5%95%8F%E5%97%8E%E5%9C%A8%E5%9F%B7%E5%A0%85%E5%A4%9A%E5%A4%A7%E5%A4%A9%E5%A5%B6%E5%AC%B0%E5%AD%90%E5%AD%A9%E5%AD%B8%E5%AF%B6%E5%B0%91%E5%B1%A4%E5%B8%AB%E5%B8%B8%E5%B9%AB%E5%B9%B4%E5%B9%BE%E5%BB%BA%E5%BF%83%E5%BF%8C%E5%BF%AB%E6%80%8E%E6%83%B3%E6%88%90%E6%88%91%E6%88%96%E6%89%A3%E6%8B%B3%E6%8E%8C%E6%8E%A2%E6%8E%A5%E6%8F%90%E6%96%B9%E6%97%A5%E6%98%A5%E6%9A%AB%E6%9B%B2%E6%9C%9F%E6%9C%AC%E6%9D%AF%E6%9E%9C%E6%A8%A3%E6%AC%A1%E6%AD%A3%E6%AD%B2%E6%AE%B5%E6%AF%8D%E6%AF%8F%E6%B2%B9%E6%B3%A5%E6%B3%A8%E6%B4%BB%E6%B7%BB%E7%81%A3%E7%85%AE%E7%86%9F%E7%86%B1%E7%87%9F%E7%89%88%E7%89%A9%E7%8B%80%E7%94%9F%E7%99%BD%E7%99%BE%E7%9A%84%E7%9B%A4%E7%9C%8B%E7%A2%8E%E7%A2%97%E7%A6%81%E7%AB%A5%E7%AC%AC%E7%AE%97%E7%AF%80%E7%B2%A5%E7%B4%84%E7%B4%94%E7%B4%A0%E7%B4%A2%E7%B4%B0%E7%B5%90%E7%B5%A1%E7%B7%9A%E7%B8%BD%E8%81%AF%E8%82%A5%E8%83%96%E8%88%87%E8%8C%B6%E8%90%BD%E8%9B%8B%E8%9C%82%E8%9C%9C%E8%A1%8C%E8%A3%9C%E8%A6%81%E8%A6%8B%E8%A8%8A%E8%AD%B0%E8%B3%87%E8%B3%AA%E8%BB%9F%E9%80%9F%E9%80%A3%E9%80%B2%E9%81%8E%E9%85%8D%E9%86%92%E9%87%8D%E9%87%8F%E9%88%A3%E9%8A%9C%E9%8D%B5%E9%95%B7%E9%97%9C%E9%9A%8E%E9%9C%80%E9%9D%92%E9%A0%AD%E9%A1%8C%E9%A1%9E%E9%A3%9F%E9%A3%AF%E9%A3%B2%E9%A4%8A%E9%A4%90%E9%AB%94%E9%AB%98%E9%BA%BC%E9%BB%9E%E9%BD%A1%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9F" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E5%AD%A9%E5%B8%AB%E5%BB%BA%E6%9B%B2%E7%87%9F%E7%94%9F%E7%AB%A5%E7%B7%9A%E8%88%87%E8%AD%B0%E9%95%B7%E9%A3%9F%E9%A3%B2%E9%A4%8A">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E3%80%8C%E3%80%8D%E4%B8%80%E4%B8%83%E4%B8%89%E4%B8%8D%E4%B9%B3%E4%BA%94%E4%BA%BA%E4%BB%A5%E4%BB%BD%E4%BD%8D%E5%80%8B%E5%80%8D%E5%83%8F%E5%85%85%E5%85%92%E5%85%A7%E5%85%AB%E5%85%AD%E5%85%B7%E5%88%86%E5%89%8D%E5%89%AF%E5%8A%A0%E5%8C%99%E5%8D%81%E5%8F%AF%E5%8F%B0%E5%93%81%E5%95%8F%E5%97%8E%E5%9C%A8%E5%9F%B7%E5%A0%85%E5%A4%9A%E5%A4%A7%E5%A4%A9%E5%A5%B6%E5%AC%B0%E5%AD%90%E5%AD%A9%E5%AD%B8%E5%AF%B6%E5%B0%91%E5%B1%A4%E5%B8%AB%E5%B8%B8%E5%B9%AB%E5%B9%B4%E5%B9%BE%E5%BB%BA%E5%BF%83%E5%BF%8C%E5%BF%AB%E6%80%8E%E6%83%B3%E6%88%90%E6%88%91%E6%88%96%E6%89%A3%E6%8B%B3%E6%8E%8C%E6%8E%A2%E6%8E%A5%E6%8F%90%E6%96%B9%E6%97%A5%E6%98%A5%E6%9A%AB%E6%9B%B2%E6%9C%9F%E6%9C%AC%E6%9D%AF%E6%9E%9C%E6%A8%A3%E6%AC%A1%E6%AD%A3%E6%AD%B2%E6%AE%B5%E6%AF%8D%E6%AF%8F%E6%B2%B9%E6%B3%A5%E6%B3%A8%E6%B4%BB%E6%B7%BB%E7%81%A3%E7%85%AE%E7%86%9F%E7%86%B1%E7%87%9F%E7%89%88%E7%89%A9%E7%8B%80%E7%94%9F%E7%99%BD%E7%99%BE%E7%9A%84%E7%9B%A4%E7%9C%8B%E7%A2%8E%E7%A2%97%E7%A6%81%E7%AB%A5%E7%AC%AC%E7%AE%97%E7%AF%80%E7%B2%A5%E7%B4%84%E7%B4%94%E7%B4%A0%E7%B4%A2%E7%B4%B0%E7%B5%90%E7%B5%A1%E7%B7%9A%E7%B8%BD%E8%81%AF%E8%82%A5%E8%83%96%E8%88%87%E8%8C%B6%E8%90%BD%E8%9B%8B%E8%9C%82%E8%9C%9C%E8%A1%8C%E8%A3%9C%E8%A6%81%E8%A6%8B%E8%A8%8A%E8%AD%B0%E8%B3%87%E8%B3%AA%E8%BB%9F%E9%80%9F%E9%80%A3%E9%80%B2%E9%81%8E%E9%85%8D%E9%86%92%E9%87%8D%E9%87%8F%E9%88%A3%E9%8A%9C%E9%8D%B5%E9%95%B7%E9%97%9C%E9%9A%8E%E9%9C%80%E9%9D%92%E9%A0%AD%E9%A1%8C%E9%A1%9E%E9%A3%9F%E9%A3%AF%E9%A3%B2%E9%A4%8A%E9%A4%90%E9%AB%94%E9%AB%98%E9%BA%BC%E9%BB%9E%E9%BD%A1%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9F">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     </noscript>
-  <link rel="stylesheet" href="css/growth.css">
+  <link rel="stylesheet" href="css/growth.css?v=20260421">
+  <!-- Structured Data: WebApplication + FAQPage (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "孩童生長曲線、每日熱量與六大類份量計算機",
+    "description": "依 WHO 2006（0–2 歲）與 CDC 2000（2–20 歲）繪製生長曲線百分位，並結合台灣國健署 DRIs 第八版與 IOM 兒科 EER 公式，自動計算孩子每日建議熱量、三大營養素克數、飲水量與台灣我的餐盤六大類食物份量。",
+    "url": "https://profile.kidsondietitian.com/growth.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-TW",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "author": {
+      "@type": "Person",
+      "name": "Kidson營養師",
+      "jobTitle": "國家認證營養師・糖尿病衛教師",
+      "url": "https://profile.kidsondietitian.com/about.html"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "孩子的生長曲線落在第幾百分位算正常？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一般而言身高與體重落在第 3 至第 97 百分位皆屬常態分布範圍，而兒童青少年 BMI 體位依台灣國健署標準：第 3–85 百分位為健康體位、小於第 3 百分位為過輕、第 85–95 百分位為過重、大於等於第 95 百分位為肥胖。比起單次數字，連續追蹤曲線是否沿著原本軌道穩定上升更重要。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "孩子體重過重或肥胖，可以像大人一樣節食扣熱量嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不行！成長期孩童正處於骨骼拉長與器官發育關鍵期，嚴格節食容易影響最終身高與專注力。臨床兒科營養原則是「穩住體重或減緩增重速度、讓身高自然追上曲線」，本工具會以調整參考體重估算均衡成長熱量，搭配減少含糖飲料油炸與增加蔬菜全穀。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1 歲內的寶寶要怎麼看熱量與份量建議？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1 歲內嬰兒尚不適用成人六大類碗數份量。本工具在您輸入 0 歲 0–11 個月時，會自動切換為「嬰兒期奶量與副食品階段指南」，依月齡與體重估算每日總奶量（ml）、副食品質地餐次與補鐵／維生素 D 重點。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "想幫學齡期與青春期孩子長高，每天要補充多少蛋白質與鈣質？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依台灣國健署 DRIs 第八版，4–6 歲蛋白質建議 30g、7–9 歲 40g、10–12 歲 50–55g、13–18 歲青春期高達 55–70g；鈣質需求在 10–12 歲達 1,000 mg、13–18 歲更達一生高峰 1,200 mg。建議每天早晚各 1 杯鮮奶（480 ml）並搭配每餐豆魚蛋肉、深色蔬菜與充足睡眠。"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- 導航欄 -->
@@ -81,8 +142,8 @@
   <header class="growth-header">
     <div class="container text-center">
       <span class="hero-badge"><i class="fas fa-chart-line"></i> 免費線上評估</span>
-      <h1>孩童生長曲線與飲食建議</h1>
-      <p class="lead">輸入身高體重，立即看見孩子落在第幾百分位<br>並依台灣國健署「我的餐盤」取得均衡飲食建議（適用 0–20 歲，0–2 歲採 WHO 生長標準）</p>
+      <h1>孩童生長曲線與營養份量建議</h1>
+      <p class="lead">輸入身高、體重與活動量，立即繪製 0–20 歲生長曲線百分位<br>同步依台灣 DRIs 第八版計算每日建議熱量、三大營養素克數與「我的餐盤」六大類食物份量</p>
     </div>
   </header>
 
@@ -116,17 +177,44 @@
 
               <div class="row">
                 <div class="col-6 mb-3">
-                  <label for="height" class="form-label">身高（cm）</label>
-                  <input type="number" class="form-control" id="height" min="60" max="210" step="0.1" placeholder="例如 130" required>
+                  <label for="height" class="form-label">身高／身長（cm）</label>
+                  <input type="number" class="form-control" id="height" min="40" max="210" step="0.1" placeholder="例如 130" required>
                 </div>
                 <div class="col-6 mb-3">
                   <label for="weight" class="form-label">體重（kg）</label>
-                  <input type="number" class="form-control" id="weight" min="8" max="150" step="0.1" placeholder="例如 28" required>
+                  <input type="number" class="form-control" id="weight" min="2" max="150" step="0.1" placeholder="例如 28" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">日常活動量（用於計算每日建議熱量）</label>
+                <div class="act-wrap" id="activity-wrap">
+                  <div class="act-grid">
+                    <div class="act-opt">
+                      <input type="radio" name="activity" id="act-sedentary" value="sedentary">
+                      <label for="act-sedentary"><strong>靜態／活動偏少</strong><small>課業靜坐為主、少運動</small></label>
+                    </div>
+                    <div class="act-opt">
+                      <input type="radio" name="activity" id="act-low" value="low_active" checked>
+                      <label for="act-low"><strong>低度活動</strong><small>日常步行、體育課，每週運動 1–2 次</small></label>
+                    </div>
+                    <div class="act-opt">
+                      <input type="radio" name="activity" id="act-active" value="active">
+                      <label for="act-active"><strong>適度活動</strong><small>每日跑跳或戶外運動 ≥ 60 分鐘</small></label>
+                    </div>
+                    <div class="act-opt">
+                      <input type="radio" name="activity" id="act-very" value="very_active">
+                      <label for="act-very"><strong>高度活動</strong><small>校隊或每日高強度體能訓練</small></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="act-infant-note" id="act-infant-note">
+                  <i class="fas fa-baby me-1"></i>3 歲以下嬰幼兒依 IOM 體重公式計算熱量，無需選擇活動量。
                 </div>
               </div>
 
               <div class="d-grid">
-                <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-calculator me-2"></i>開始評估</button>
+                <button type="submit" class="btn btn-primary btn-lg"><i class="fas fa-calculator me-2"></i>評估生長曲線與每日份量</button>
               </div>
               <p id="form-error" class="text-danger mt-2 mb-0" style="display:none;"></p>
             </form>
@@ -199,33 +287,170 @@
         </div>
       </div>
 
+      <!-- 每日熱量、三大營養素與六大類份量建議 -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="nutri-card" id="nutrition-card">
+            <div class="nutri-head">
+              <h3><i class="fas fa-fire-flame-curved me-2" style="color:var(--brass);"></i>每日建議熱量與三大營養素</h3>
+              <span class="strategy-pill" id="nutri-strategy-pill">均衡成長維持</span>
+            </div>
+            <p class="nutri-strategy-note" id="nutri-strategy-note"></p>
+
+            <!-- 4 大營養 KPI -->
+            <div class="nutri-kpi-grid">
+              <div class="nutri-kpi nutri-kpi--primary">
+                <div class="nutri-kpi-label">每日建議熱量</div>
+                <div class="nutri-kpi-val" id="kpi-kcal">–</div>
+                <div class="nutri-kpi-sub" id="kpi-kcal-sub">–</div>
+              </div>
+              <div class="nutri-kpi">
+                <div class="nutri-kpi-label">蛋白質（成長關鍵）</div>
+                <div class="nutri-kpi-val" id="kpi-pro">–</div>
+                <div class="nutri-kpi-sub" id="kpi-pro-sub">–</div>
+              </div>
+              <div class="nutri-kpi">
+                <div class="nutri-kpi-label">碳水化合物</div>
+                <div class="nutri-kpi-val" id="kpi-carb">–</div>
+                <div class="nutri-kpi-sub" id="kpi-carb-sub">–</div>
+              </div>
+              <div class="nutri-kpi">
+                <div class="nutri-kpi-label">每日建議飲水／液體</div>
+                <div class="nutri-kpi-val" id="kpi-water">–</div>
+                <div class="nutri-kpi-sub" id="kpi-water-sub">–</div>
+              </div>
+            </div>
+
+            <!-- 三大營養素視覺比例條 -->
+            <div class="macro-bar" role="img" aria-label="三大營養素熱量比例條">
+              <div class="macro-seg-c" id="bar-c" style="width:54%;"></div>
+              <div class="macro-seg-p" id="bar-p" style="width:16%;"></div>
+              <div class="macro-seg-f" id="bar-f" style="width:30%;"></div>
+            </div>
+            <div class="macro-detail-grid">
+              <div class="macro-detail-item">
+                <small><span class="macro-dot" style="background:#C28C43;"></span>碳水化合物（全穀主食與蔬果）</small>
+                <strong id="m-carb-g">–</strong>
+                <span id="m-carb-meta">–</span>
+              </div>
+              <div class="macro-detail-item">
+                <small><span class="macro-dot" style="background:#2B6150;"></span>蛋白質（骨骼肌肉與免疫）</small>
+                <strong id="m-pro-g">–</strong>
+                <span id="m-pro-meta">–</span>
+              </div>
+              <div class="macro-detail-item">
+                <small><span class="macro-dot" style="background:#6C8A9E;"></span>油脂（腦神經與脂溶性維生素）</small>
+                <strong id="m-fat-g">–</strong>
+                <span id="m-fat-meta">–</span>
+              </div>
+            </div>
+
+            <!-- 六大類份量建議 / 0-12M 嬰兒奶量副食品指南 -->
+            <h4 class="mt-3 mb-1" id="portion-section-title" style="font-family:var(--font-serif-tc,var(--font-display));font-size:1.18rem;font-weight:700;color:var(--ink);">每日「我的餐盤」六大類食物份量建議</h4>
+            <p class="small text-muted mb-2" id="portion-section-sub"></p>
+            <div id="portion-six-wrap">
+              <div class="six-portion-grid" id="portion-grid"></div>
+            </div>
+            <div id="infant-plan-wrap" style="display:none;"></div>
+
+            <!-- 成長關鍵微量營養素 -->
+            <h4 class="mt-3 mb-1" style="font-family:var(--font-serif-tc,var(--font-display));font-size:1.12rem;font-weight:700;color:var(--ink);">本年齡層 4 大成長關鍵營養素（台灣 DRIs 第八版）</h4>
+            <div class="growth-micro-grid" id="growth-micro-grid"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- 飲食建議 -->
       <div class="row mt-4">
         <div class="col-12">
           <div class="advice-card">
-            <h3 style="font-family:var(--font-display);color:var(--color-primary-dark);">
-              <i class="fas fa-utensils me-2" style="color:var(--color-accent);"></i>飲食建議
+            <h3 style="font-family:var(--font-serif-tc,var(--font-display));font-weight:700;color:var(--color-primary-dark);">
+              <i class="fas fa-utensils me-2" style="color:var(--color-accent);"></i>營養師飲食與生活具體建議
             </h3>
             <p class="advice-summary" id="advice-summary"></p>
 
-            <h5 class="mt-4 mb-2" style="color:var(--color-primary-dark);">「我的餐盤」六大類 — 均衡攝取</h5>
-            <p class="small text-muted mb-2">依國健署 107 年最新版六口訣；標示 ★加強 者為本次依生長狀態建議多留意的類別。</p>
-            <div class="plate-grid" id="plate-grid"></div>
-
-            <h5 class="mt-3 mb-2" style="color:var(--color-primary-dark);">具體建議</h5>
+            <h5 class="mt-3 mb-2" style="color:var(--color-primary-dark);">日常執行重點</h5>
             <ul class="advice-list" id="advice-list"></ul>
 
             <div class="disclaimer">
               <i class="fas fa-info-circle me-1"></i>
-              本工具依據美國 CDC 2000 生長曲線（LMS 法）計算百分位，飲食建議參考台灣國民健康署「我的餐盤」。
-              結果僅供衛教與初步篩檢參考，不能取代兒科醫師或營養師之專業診斷。若 BMI 落於過輕或肥胖範圍，建議預約營養諮詢進一步評估。
+              本工具依據 WHO 2006（0–2 歲）與 CDC 2000（2–20 歲）生長曲線（LMS 法）計算百分位，熱量與份量依 IOM 兒科 EER 公式及台灣國健署 DRIs 第八版、《我的餐盤》換算。
+              結果僅供衛教與初步篩檢參考，不能取代兒科醫師或營養師之專業診斷。若 BMI 落於過輕或肥胖範圍，或身高低於第 3 百分位，建議預約一對一營養諮詢進一步評估。
             </div>
-            <div class="d-grid d-sm-flex gap-2 mt-3">
-              <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約營養諮詢</a>
+            <div class="d-grid d-sm-flex flex-wrap gap-2 mt-3">
+              <button type="button" id="growth-copy-btn" class="btn btn-ghost"><i class="fas fa-copy me-2"></i>複製評估與份量報告</button>
+              <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約兒童營養諮詢</a>
               <a href="articles.html" class="btn btn-outline-light text-dark" style="border-color:var(--color-warm-dark);"><i class="fas fa-book-open me-2"></i>閱讀衛教文章</a>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO 常見問題與營養師專業審閱（E-E-A-T） -->
+  <section class="tool-seo-band no-print" aria-label="常見問題與專業審閱資訊">
+    <div class="container">
+      <div class="tool-seo-wrap">
+        <div class="tool-faq-head">
+          <span class="section-label">FAQ</span>
+          <h2>常見問題</h2>
+          <p>整理家長判讀兒童生長曲線、計算孩子每日熱量與安排六大類食物份量時最常詢問的問題。</p>
+        </div>
+        <div class="accordion tool-faq-accordion" id="toolFaq_growth">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="toolFaq_growth_h1">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq_growth_c1" aria-expanded="false" aria-controls="toolFaq_growth_c1">孩子的生長曲線落在第幾百分位算正常？</button>
+            </h3>
+            <div id="toolFaq_growth_c1" class="accordion-collapse collapse" aria-labelledby="toolFaq_growth_h1" data-bs-parent="#toolFaq_growth">
+              <div class="accordion-body">一般而言身高與體重落在第 3 至第 97 百分位皆屬常態分布範圍，而兒童青少年 BMI 體位依台灣國健署標準：第 3–85 百分位為健康體位、小於第 3 百分位為過輕、第 85–95 百分位為過重、大於等於第 95 百分位為肥胖。比起單次數字，連續追蹤曲線是否沿著原本軌道穩定上升更重要。</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="toolFaq_growth_h2">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq_growth_c2" aria-expanded="false" aria-controls="toolFaq_growth_c2">孩子體重過重或肥胖，可以像大人一樣節食扣熱量嗎？</button>
+            </h3>
+            <div id="toolFaq_growth_c2" class="accordion-collapse collapse" aria-labelledby="toolFaq_growth_h2" data-bs-parent="#toolFaq_growth">
+              <div class="accordion-body">不行！成長期孩童正處於骨骼拉長與器官發育關鍵期，嚴格節食容易影響最終身高與專注力。臨床兒科營養原則是「穩住體重或減緩增重速度、讓身高自然追上曲線」，本工具會以調整參考體重估算均衡成長熱量，搭配減少含糖飲料油炸與增加蔬菜全穀。</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="toolFaq_growth_h3">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq_growth_c3" aria-expanded="false" aria-controls="toolFaq_growth_c3">1 歲內的寶寶要怎麼看熱量與份量建議？</button>
+            </h3>
+            <div id="toolFaq_growth_c3" class="accordion-collapse collapse" aria-labelledby="toolFaq_growth_h3" data-bs-parent="#toolFaq_growth">
+              <div class="accordion-body">1 歲內嬰兒尚不適用成人六大類碗數份量。本工具在您輸入 0 歲 0–11 個月時，會自動切換為「嬰兒期奶量與副食品階段指南」，依月齡與體重估算每日總奶量（ml）、副食品質地餐次與補鐵／維生素 D 重點。</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="toolFaq_growth_h4">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq_growth_c4" aria-expanded="false" aria-controls="toolFaq_growth_c4">想幫學齡期與青春期孩子長高，每天要補充多少蛋白質與鈣質？</button>
+            </h3>
+            <div id="toolFaq_growth_c4" class="accordion-collapse collapse" aria-labelledby="toolFaq_growth_h4" data-bs-parent="#toolFaq_growth">
+              <div class="accordion-body">依台灣國健署 DRIs 第八版，4–6 歲蛋白質建議 30g、7–9 歲 40g、10–12 歲 50–55g、13–18 歲青春期高達 55–70g；鈣質需求在 10–12 歲達 1,000 mg、13–18 歲更達一生高峰 1,200 mg。建議每天早晚各 1 杯鮮奶（480 ml）並搭配每餐豆魚蛋肉、深色蔬菜與充足睡眠。</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="eeat-card" aria-label="設計與專業審閱者資訊">
+          <img class="eeat-avatar" src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_160,h_160,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg" alt="Kidson 營養師頭像" width="76" height="76" loading="lazy" decoding="async">
+          <div>
+            <div class="eeat-eyebrow">Clinical Review · 設計與專業審閱</div>
+            <h3 class="eeat-name">Kidson 營養師</h3>
+            <div class="eeat-badges">
+              <span>國家認證營養師</span>
+              <span>糖尿病衛教師（CDE）</span>
+              <span>腎臟病整體訓練合格</span>
+              <span>10+ 年臨床營養經驗</span>
+            </div>
+            <p class="eeat-bio">臺北醫學大學保健營養研究所（進修中）、義守大學營養學系學士。專長兒童成長營養、體重管理、糖尿病與慢性病飲食規劃，致力將實證營養轉化為台灣家庭日常做得到的飲食方案。</p>
+            <p class="eeat-ref"><strong>參考依據：</strong>WHO 2006 兒童生長標準（0–2 歲）、CDC 2000 生長曲線（2–20 歲）、美國國家醫學院（IOM）兒科 EER 熱量公式、衛生福利部國民健康署《國人膳食營養素參考攝取量（DRIs）第八版》、《幼兒期營養參考手冊》與《我的餐盤》。</p>
+            <div class="eeat-links">
+              <a href="about.html" class="link-arrow">查看完整學經歷與證照 <span aria-hidden="true">→</span></a>
+              <a href="contact.html" class="link-arrow">預約一對一兒童營養諮詢 <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -270,8 +495,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/ga4-tools.js?v=20260420"></script>
   <!-- 生長曲線資料與引擎 -->
-  <script src="js/growth-data.js"></script>
-  <script src="js/growth.js"></script>
-  <script src="js/growth-ui.js"></script>
+  <script src="js/growth-data.js?v=20260421"></script>
+  <script src="js/growth.js?v=20260421"></script>
+  <script src="js/growth-ui.js?v=20260421"></script>
 </body>
 </html>

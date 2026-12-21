@@ -24,7 +24,7 @@
 - [保健品防護與規劃員（用藥衝突與 TFDA 上限檢查）](https://profile.kidsondietitian.com/supplement-planner.html): 輸入慢性病處方藥（Warfarin、Statin、甲狀腺藥、PPI、降血糖藥等）與手邊保健食品，即時產出紅燈禁忌、黃燈錯開提醒、台灣 TFDA 每日上限重疊檢查與早/中/晚/睡前不打架吃法時間表。
 - [台灣食品資料庫餐點熱量與營養素分析](https://profile.kidsondietitian.com/meal-analysis.html): 整合衛福部食藥署（TFDA）食品營養成分資料庫，即時計算整餐總熱量、三大營養素、礦物質、維生素與胺基酸組成，並支援 CSV 匯出。
 - [保健食品個人化推薦測驗](https://profile.kidsondietitian.com/quiz.html): 依生活型態與健康目標篩選適合的營養補充建議。
-- [兒童生長曲線評估](https://profile.kidsondietitian.com/growth.html): 依年齡、性別、身高、體重與頭圍對照生長百分位。
+- [兒童生長曲線、熱量與六大類份量計算](https://profile.kidsondietitian.com/growth.html): 依 0–20 歲年齡、性別、身高、體重與活動量對照 WHO/CDC 生長百分位，並依台灣 DRIs 第八版與 IOM EER 計算每日建議熱量、三大營養素、飲水量與台灣六大類食物份量（0–12 個月自動切換為嬰兒奶量與副食品階段指南）。
 - [吞嚥困難風險評估（EAT-10）與 IDDSI 分級指南](https://profile.kidsondietitian.com/eat10.html): 國際標準 EAT-10 吞嚥評估量表與互動式 IDDSI 0–7 級飲食質地說明。
 - [迷你營養評估（MNA）](https://profile.kidsondietitian.com/mna.html): 針對長輩與居家照護族群的營養不良風險快篩。
 - [肌少症風險快篩（SARC-F）](https://profile.kidsondietitian.com/sarcf.html): 國際肌少症自我評估量表與增肌抗肌少飲食建議。

@@ -179,7 +179,338 @@ svg.growth-chart { width: 100%; height: auto; display: block; min-width: 520px; 
 }
 .disclaimer i { color: var(--color-gold); }
 
+/* ---- 活動量選擇器 ---- */
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.act-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.act-opt label {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--color-warm-dark);
+  border-radius: var(--radius-md);
+  background: #FBFCFA;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.act-opt label strong {
+  font-size: 0.9rem;
+  color: var(--color-primary-dark);
+}
+.act-opt label small {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+.act-opt input:checked + label {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 12px rgba(16, 38, 29, 0.14);
+}
+.act-opt input:checked + label strong { color: #fff; }
+.act-opt input:checked + label small { color: rgba(255, 255, 255, 0.82); }
+.act-opt label:hover { border-color: var(--color-accent); }
+.act-wrap.is-disabled { opacity: 0.55; pointer-events: none; }
+.act-infant-note {
+  display: none;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--pine-2);
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+}
+.act-infant-note.show { display: block; }
+
+/* ---- 每日熱量與三大營養素卡片 ---- */
+.nutri-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.75rem;
+  border: 1px solid rgba(45,106,79,0.08);
+}
+.nutri-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+.nutri-head h3 {
+  font-family: var(--font-serif-tc, var(--font-display));
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin: 0;
+  font-size: 1.35rem;
+}
+.strategy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--mist-2);
+  color: var(--pine);
+  border: 1px solid var(--sage-2);
+}
+.nutri-strategy-note {
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  background: var(--mist);
+  border-left: 3px solid var(--brass);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.95rem;
+  margin-bottom: 1.25rem;
+}
+.nutri-kpi-grid {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+.nutri-kpi {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+}
+.nutri-kpi--primary {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #fff;
+}
+.nutri-kpi-label {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.2rem;
+}
+.nutri-kpi--primary .nutri-kpi-label { color: var(--brass-light); }
+.nutri-kpi-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.nutri-kpi--primary .nutri-kpi-val { color: #fff; }
+.nutri-kpi-unit {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  margin-left: 0.2rem;
+  opacity: 0.8;
+}
+.nutri-kpi-sub {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+.nutri-kpi--primary .nutri-kpi-sub { color: rgba(255, 255, 255, 0.8); }
+
+/* 三大營養素視覺條 */
+.macro-bar {
+  display: flex;
+  height: 12px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--mist-2);
+  margin-bottom: 0.85rem;
+}
+.macro-seg-c { background: #C28C43; }
+.macro-seg-p { background: #2B6150; }
+.macro-seg-f { background: #6C8A9E; }
+.macro-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.macro-detail-item {
+  background: #FBFCFA;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+}
+.macro-detail-item small {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+.macro-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.macro-detail-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+.macro-detail-item span {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* 六大類食物份量卡片 */
+.six-portion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.4rem;
+}
+.six-portion-card {
+  background: var(--p-bg, #fff);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--p-c, var(--pine));
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.six-portion-card.is-focus {
+  box-shadow: 0 4px 14px rgba(30, 74, 56, 0.12);
+  border-color: var(--sage);
+}
+.six-p-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+.six-p-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.six-p-focus-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pine);
+  border-radius: var(--radius-full);
+  padding: 0.08rem 0.45rem;
+  margin-left: 0.25rem;
+}
+.six-p-ex {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--p-c, var(--pine));
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.six-p-visual {
+  font-family: var(--font-serif-tc, var(--font-display));
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  line-height: 1.35;
+}
+.six-p-detail {
+  font-size: 0.79rem;
+  color: var(--color-text-muted);
+  line-height: 1.58;
+  margin: 0;
+}
+
+/* 0–12M 嬰兒期奶量與副食品指南 */
+.infant-plan-box {
+  background: #F4F9F6;
+  border: 1px solid var(--sage-2);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin: 1rem 0 1.4rem;
+}
+.infant-plan-box h6 {
+  font-family: var(--font-serif-tc, var(--font-display));
+  font-weight: 700;
+  color: var(--pine);
+  margin-bottom: 0.4rem;
+}
+.infant-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+.infant-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+.infant-item .inf-title { font-size: 0.82rem; font-weight: 700; color: var(--color-text-muted); }
+.infant-item .inf-amt {
+  font-family: var(--font-serif-tc, var(--font-display));
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pine);
+  margin: 0.25rem 0 0.35rem;
+}
+.infant-item p { font-size: 0.78rem; color: var(--color-text-muted); line-height: 1.55; margin: 0; }
+
+/* 成長關鍵微量營養素 4 格 */
+.growth-micro-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.85rem 0 1.35rem;
+}
+.growth-micro-card {
+  background: #FBFCFA;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+}
+.growth-micro-card small { display: block; font-size: 0.76rem; color: var(--color-text-muted); }
+.growth-micro-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--pine);
+  margin: 0.15rem 0 0.25rem;
+}
+.growth-micro-card span { display: block; font-size: 0.76rem; color: var(--color-text-muted); line-height: 1.5; }
+
+@media (max-width: 991px) {
+  .nutri-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .six-portion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .growth-micro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .infant-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 768px) {
   .plate-grid { grid-template-columns: repeat(2, 1fr); }
   .growth-form-card { padding: 1.5rem; }
+  .act-grid { grid-template-columns: 1fr; }
+  .macro-detail-grid { grid-template-columns: 1fr; }
+  .six-portion-grid { grid-template-columns: 1fr; }
 }
