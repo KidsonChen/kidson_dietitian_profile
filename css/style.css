@@ -2128,6 +2128,161 @@ a:hover {
     }
 }
 
+/* ---- Tool SEO FAQ & E-E-A-T Reviewer Card ---- */
+.tool-seo-band {
+    padding: 3.5rem 0 4.5rem;
+    background: var(--mist);
+    border-top: 1px solid var(--line);
+}
+
+.tool-seo-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.tool-faq-head {
+    margin-bottom: 1.5rem;
+}
+
+.tool-faq-head .section-label {
+    margin-bottom: 0.4rem;
+}
+
+.tool-faq-head h2 {
+    font-family: var(--font-serif-tc);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    color: var(--ink);
+    margin: 0 0 0.45rem;
+}
+
+.tool-faq-head p {
+    color: var(--color-text-muted);
+    font-size: 0.94rem;
+    margin: 0;
+}
+
+.tool-faq-accordion .accordion-item {
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md) !important;
+    margin-bottom: 0.7rem;
+    overflow: hidden;
+}
+
+.tool-faq-accordion .accordion-button {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--ink);
+    background: var(--color-surface);
+    padding: 1.05rem 1.25rem;
+    box-shadow: none;
+}
+
+.tool-faq-accordion .accordion-button:not(.collapsed) {
+    color: var(--pine);
+    background: #F8FAF7;
+}
+
+.tool-faq-accordion .accordion-body {
+    font-size: 0.94rem;
+    line-height: 1.85;
+    color: var(--color-text-muted);
+    padding: 0.25rem 1.25rem 1.2rem;
+}
+
+.eeat-card {
+    margin-top: 2.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--pine);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.65rem;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.eeat-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 15%;
+    border: 2px solid var(--sage-2);
+}
+
+.eeat-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+}
+
+.eeat-name {
+    font-family: var(--font-serif-tc);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 0.5rem;
+}
+
+.eeat-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.eeat-badges span {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--pine);
+    background: var(--mist-2);
+    border: 1px solid var(--sage-2);
+    border-radius: var(--radius-full);
+    padding: 0.16rem 0.65rem;
+}
+
+.eeat-bio {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--color-text-muted);
+    margin: 0 0 0.65rem;
+}
+
+.eeat-ref {
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+    background: var(--mist);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.85rem;
+    margin: 0 0 0.85rem;
+}
+
+.eeat-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.88rem;
+}
+
+@media (max-width: 610px) {
+    .eeat-card {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+    }
+    .eeat-avatar {
+        width: 60px;
+        height: 60px;
+    }
+}
+
 /* ==========================================================
    Responsive
    ========================================================== */

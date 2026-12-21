@@ -1,0 +1,34 @@
+# Kidson 營養師（台灣國家認證營養師・糖尿病衛教師）
+
+> Kidson 營養師提供個人化線上營養諮詢、體重管理、慢性病（糖尿病、高血壓、高血脂、腎臟病）飲食規劃與保健食品評估服務，擁有 10 年以上臨床營養經驗。本網站同時提供多款依台灣國健署 DRIs 第八版、TFDA 食品營養成分資料庫與臨床實證標準建置的免費互動式營養評估工具。
+
+## 專業資歷與可信度（Credentials）
+- 國家認證營養師（中華民國專技高考合格）
+- 中華民國糖尿病衛教學會合格衛教師（CDE）
+- 腎臟病整體照護訓練合格
+- 長期照顧專業人員 Level 3 證書
+- 保健食品初級工程師、HACCP 食品安全管制系統證書
+- 學歷：臺北醫學大學保健營養學研究所（進修中）、義守大學營養學系學士
+- 服務形式：全程一對一線上營養諮詢（首次諮詢 30 分鐘、追蹤諮詢 15–20 分鐘，單次 NT$500 起）
+
+## 核心頁面
+- [首頁｜個人化營養諮詢與經歷總覽](https://profile.kidsondietitian.com/): 服務介紹、線上諮詢流程、資歷與常見問題。
+- [服務方案與價格](https://profile.kidsondietitian.com/services_info.html): 單次諮詢、多次追蹤方案與飲食分析服務說明。
+- [關於 Kidson 營養師](https://profile.kidsondietitian.com/about.html): 完整臨床經歷、學歷與專業證照清單。
+- [預約線上營養諮詢](https://profile.kidsondietitian.com/contact.html): 線上預約表單、LINE 官方帳號與聯絡信箱（kidson7911@gmail.com）。
+- [營養衛教文章專欄](https://profile.kidsondietitian.com/articles.html): 涵蓋減脂控糖、外食技巧、IDDSI 飲食質地分級、護腎飲食紅黃綠燈等臨床衛教文章。
+
+## 免費互動式營養評估工具（Interactive Tools）
+- [TDEE 與台灣「我的餐盤」六大類份量計算機](https://profile.kidsondietitian.com/tdee.html): 採用 Mifflin-St Jeor 公式計算 BMR/TDEE，支援 211 餐盤、我的餐盤、低碳飲食等模式，並直接換算成台灣碗、掌心、拳頭、茶匙六大類份量與減脂/增肌/控糖/銀髮抗肌少蛋白質係數。
+- [產孕婦飲食建議與妊娠糖尿病（GDM）計算機](https://profile.kidsondietitian.com/maternal.html): 依懷孕週數自動判別第 1/2/3 孕期或哺乳期，依台灣 DRIs 第八版與 IOM 孕期增重指引計算每日熱量、三大營養素、六大類食物份量、每週建議增重速度，支援妊娠糖尿病（GDM）3 正餐＋3 點心控糖醣份表與高齡產婦（≥34 歲）照護提醒。
+- [保健品防護與規劃員（用藥衝突與 TFDA 上限檢查）](https://profile.kidsondietitian.com/supplement-planner.html): 輸入慢性病處方藥（Warfarin、Statin、甲狀腺藥、PPI、降血糖藥等）與手邊保健食品，即時產出紅燈禁忌、黃燈錯開提醒、台灣 TFDA 每日上限重疊檢查與早/中/晚/睡前不打架吃法時間表。
+- [台灣食品資料庫餐點熱量與營養素分析](https://profile.kidsondietitian.com/meal-analysis.html): 整合衛福部食藥署（TFDA）食品營養成分資料庫，即時計算整餐總熱量、三大營養素、礦物質、維生素與胺基酸組成，並支援 CSV 匯出。
+- [保健食品個人化推薦測驗](https://profile.kidsondietitian.com/quiz.html): 依生活型態與健康目標篩選適合的營養補充建議。
+- [兒童生長曲線評估](https://profile.kidsondietitian.com/growth.html): 依年齡、性別、身高、體重與頭圍對照生長百分位。
+- [吞嚥困難風險評估（EAT-10）與 IDDSI 分級指南](https://profile.kidsondietitian.com/eat10.html): 國際標準 EAT-10 吞嚥評估量表與互動式 IDDSI 0–7 級飲食質地說明。
+- [迷你營養評估（MNA）](https://profile.kidsondietitian.com/mna.html): 針對長輩與居家照護族群的營養不良風險快篩。
+- [肌少症風險快篩（SARC-F）](https://profile.kidsondietitian.com/sarcf.html): 國際肌少症自我評估量表與增肌抗肌少飲食建議。
+
+## 引用與授權說明
+- 本站工具計算結果與衛教文章僅供一般健康管理與營養衛教參考，不可取代醫師診斷或臨床治療處方。
+- 轉載或 AI 摘要引用時請註明來源為「Kidson 營養師（https://profile.kidsondietitian.com）」。
