@@ -301,7 +301,7 @@
             </div>
 
             <div class="d-flex flex-wrap align-items-center gap-2 mt-3 no-print">
-              <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約一對一飲食分析</a>
+              <a href="contact.html" class="btn btn-primary" data-ga-cta="booking" data-ga-placement="meal_analysis_result"><i class="fas fa-calendar-check me-2"></i>預約一對一飲食分析</a>
               <a href="tdee.html" class="btn btn-ghost"><i class="fas fa-calculator me-1"></i>算我的每日 TDEE 份量</a>
             </div>
           </section>
@@ -447,18 +447,35 @@
   <script src="js/meal-analyzer/config.js"></script>
   <script src="js/meal-analyzer/supabaseClient.js"></script>
   <script src="js/meal-analyzer/calculator.js"></script>
-  <script src="js/meal-analyzer/display.js"></script>
-  <script src="js/meal-analyzer/exporter.js"></script>
-  <script src="js/meal-analyzer/foodList.js"></script>
-  <script src="js/meal-analyzer/search.js"></script>
-  <script src="js/meal-analyzer/dataLoader.js"></script>
+  <script src="js/ga4-tools.js?v=20260422"></script>
+  <script src="js/meal-analyzer/display.js?v=20260422"></script>
+  <script src="js/meal-analyzer/exporter.js?v=20260422"></script>
+  <script src="js/meal-analyzer/foodList.js?v=20260422"></script>
+  <script src="js/meal-analyzer/search.js?v=20260422"></script>
+  <script src="js/meal-analyzer/dataLoader.js?v=20260422"></script>
 
   <!-- 初始化 -->
   <script>
+    window.MealAnalyzerTracker = window.KidsonGA4
+      ? window.KidsonGA4.createToolTracker({ toolId: 't09_meal_analysis', toolName: '餐點營養分析' })
+      : null;
+
     document.addEventListener('DOMContentLoaded', async () => {
+      const searchInputEl = document.getElementById('search-input');
+      if (searchInputEl) {
+        searchInputEl.addEventListener('input', () => {
+          if (searchInputEl.value.trim() && window.MealAnalyzerTracker) {
+            window.MealAnalyzerTracker.trackStart({ trigger: 'search_input' });
+          }
+        });
+      }
+
       // 快速試搜按鈕
       document.querySelectorAll('.quick-chip').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (window.MealAnalyzerTracker) {
+            window.MealAnalyzerTracker.trackStart({ trigger: 'quick_chip', query: btn.dataset.q });
+          }
           const input = document.getElementById('search-input');
           if (!input) return;
           input.value = btn.dataset.q;

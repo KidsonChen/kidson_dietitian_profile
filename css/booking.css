@@ -1,0 +1,723 @@
+/* ==========================================================
+   Kidson 營養師 — 預約諮詢頁面專用樣式（Clinical Botanical Studio）
+   ========================================================== */
+
+/* ---- 精簡高信任頁首 ---- */
+.booking-hero {
+  background-color: var(--pine);
+  background-image:
+    radial-gradient(ellipse 55% 90% at 92% 0%, rgba(210, 178, 124, 0.2) 0%, transparent 62%),
+    radial-gradient(ellipse 45% 80% at 4% 100%, rgba(169, 188, 174, 0.16) 0%, transparent 60%);
+  padding: calc(var(--nav-h, 72px) + 42px) 0 46px;
+  color: #fff;
+  position: relative;
+}
+
+.booking-hero::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(1160px, 92%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(210, 178, 124, 0.55), transparent);
+}
+
+.booking-hero-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+}
+
+.booking-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--brass-light);
+  margin-bottom: 0.6rem;
+}
+
+.booking-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--brass-light);
+}
+
+.booking-hero h1 {
+  font-family: var(--font-serif-tc);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  letter-spacing: 0.05em;
+  line-height: 1.28;
+  color: #fff;
+  margin: 0 0 0.65rem;
+}
+
+.booking-hero-sub {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 38em;
+  margin: 0;
+}
+
+.booking-trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.booking-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-full);
+  padding: 0.34rem 0.85rem;
+}
+
+.booking-trust-pill i {
+  color: var(--brass-light);
+  font-size: 0.8rem;
+}
+
+.booking-hero-doctor {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: rgba(16, 38, 29, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.05rem;
+}
+
+.booking-hero-doctor img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border: 2px solid var(--brass-light);
+  flex: 0 0 auto;
+}
+
+.booking-hero-doctor strong {
+  display: block;
+  font-family: var(--font-serif-tc);
+  font-size: 1rem;
+  color: #fff;
+}
+
+.booking-hero-doctor span {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.45;
+}
+
+/* ---- 雙欄預約主工作台 ---- */
+.booking-studio {
+  padding: 2.5rem 0 4rem;
+  background: var(--mist);
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* 左欄：掛號單風格諮詢準備卡 */
+.booking-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.intake-card {
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--pine);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.intake-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 1.15rem;
+}
+
+.intake-head h2 {
+  font-family: var(--font-serif-tc);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.intake-head small {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--brass);
+}
+
+.intake-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--pine);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.55rem;
+}
+
+/* 諮詢主題卡片 */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.topic-btn {
+  text-align: left;
+  background: #FBFCFA;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.topic-btn:hover {
+  border-color: var(--pine-2);
+  background: var(--mist);
+}
+
+.topic-btn.is-active {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(16, 38, 29, 0.14);
+}
+
+.topic-btn strong {
+  font-size: 0.9rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.topic-btn small {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.topic-btn.is-active strong { color: #fff; }
+.topic-btn.is-active small { color: rgba(255, 255, 255, 0.8); }
+
+/* 方案資訊條 */
+.topic-meta {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.95rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+.topic-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  font-weight: 700;
+  color: var(--pine);
+  margin-bottom: 0.3rem;
+}
+
+.topic-meta-top span i {
+  color: var(--brass);
+  margin-right: 0.3rem;
+}
+
+/* 已使用工具晶片 */
+.tool-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.tool-chip {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background: #FBFCFA;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  padding: 0.28rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tool-chip:hover { border-color: var(--pine-2); }
+.tool-chip.is-checked {
+  background: var(--mist-2);
+  border-color: var(--pine);
+  color: var(--pine);
+}
+
+.intake-textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.88rem;
+  background: #FBFCFA;
+  color: var(--ink);
+  resize: vertical;
+  min-height: 68px;
+}
+
+.intake-textarea:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px rgba(30, 74, 56, 0.12);
+  background: #fff;
+}
+
+.intake-preview {
+  margin-top: 0.8rem;
+  background: #F8FAF7;
+  border: 1px dashed var(--sage);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  white-space: pre-wrap;
+}
+
+.intake-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+}
+
+.intake-copy-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* 諮詢前準備清單（精簡可展開） */
+.prep-box {
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+}
+
+.prep-box h3 {
+  font-family: var(--font-serif-tc);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.prep-box h3 i { color: var(--brass); }
+
+.prep-mini-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.prep-mini-list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.prep-mini-list li i {
+  color: var(--pine-2);
+  margin-top: 0.25rem;
+  text-align: center;
+}
+
+.prep-mini-list strong {
+  color: var(--ink);
+  display: block;
+  font-size: 0.88rem;
+}
+
+/* LINE 快速協助卡 */
+.line-rescue-card {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.line-rescue-card h3 {
+  font-family: var(--font-serif-tc);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.line-rescue-card p {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.btn-line-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #06C755;
+  border: 1px solid #06C755;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-line-solid:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+  color: #fff !important;
+}
+
+/* 右欄：Google 日曆即時預約面板 */
+.calendar-stage {
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+@media (min-width: 992px) {
+  .calendar-stage {
+    position: sticky;
+    top: calc(var(--nav-h, 72px) + 20px);
+  }
+}
+
+.calendar-stage-head {
+  background: #FAFBF9;
+  border-bottom: 1px solid var(--line);
+  padding: 1.15rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.calendar-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--pine);
+  margin-bottom: 0.2rem;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1B9C5A;
+  box-shadow: 0 0 0 4px rgba(27, 156, 90, 0.18);
+}
+
+.calendar-stage-head h2 {
+  font-family: var(--font-serif-tc);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.calendar-popout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pine);
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  padding: 0.42rem 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.calendar-popout-btn:hover {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #fff;
+}
+
+.calendar-frame-wrap {
+  position: relative;
+  min-height: 700px;
+  background:
+    linear-gradient(180deg, #FBFDFB 0%, #FFFFFF 100%);
+}
+
+.calendar-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  padding: 2rem;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.calendar-loading.is-hidden {
+  opacity: 0;
+}
+
+.calendar-frame-wrap iframe {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 700px;
+  border: 0;
+  background: transparent;
+}
+
+.calendar-stage-foot {
+  background: #FAFBF9;
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.reassure-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.reassure-pill i {
+  color: var(--pine-2);
+  margin-top: 0.2rem;
+  flex: 0 0 auto;
+}
+
+.reassure-pill strong {
+  color: var(--ink);
+}
+
+/* ---- 預約流程 3 步驟 ---- */
+.booking-steps-band {
+  padding: 3.25rem 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--line);
+}
+
+.booking-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.b-step {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.5rem;
+}
+
+.b-step-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--brass);
+  line-height: 1;
+  margin-bottom: 0.65rem;
+}
+
+.b-step h3 {
+  font-family: var(--font-serif-tc);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.45rem;
+}
+
+.b-step p {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ---- 其他聯絡管道 ---- */
+.channels-band {
+  padding: 3rem 0;
+  background: var(--mist-2);
+  border-top: 1px solid var(--line);
+}
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.channel-card {
+  background: var(--color-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.channel-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--pine-2);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+}
+
+.channel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--mist-2);
+  color: var(--pine);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.channel-card strong {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.channel-card span {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+  .calendar-stage {
+    order: -1;
+  }
+  .calendar-frame-wrap,
+  .calendar-frame-wrap iframe {
+    min-height: 620px;
+    height: 620px;
+  }
+  .calendar-stage-foot {
+    grid-template-columns: 1fr;
+  }
+  .booking-steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 610px) {
+  .booking-hero {
+    padding: calc(var(--nav-h, 72px) + 28px) 0 32px;
+  }
+  .topic-grid,
+  .channels-grid {
+    grid-template-columns: 1fr;
+  }
+  .intake-card {
+    padding: 1.25rem;
+  }
+  .calendar-stage-head {
+    padding: 1rem 1.1rem;
+  }
+  .calendar-frame-wrap,
+  .calendar-frame-wrap iframe {
+    min-height: 580px;
+    height: 580px;
+  }
+}

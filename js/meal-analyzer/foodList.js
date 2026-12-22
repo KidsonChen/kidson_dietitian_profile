@@ -47,6 +47,17 @@ function addFood(food) {
 
   renderFoodList();
   updateNutrition();
+
+  if (window.MealAnalyzerTracker) {
+    window.MealAnalyzerTracker.trackStart({ trigger: 'add_food' });
+    const totalEl = document.getElementById('total-calories');
+    const kcalMatch = totalEl ? totalEl.textContent.match(/[\d.]+/) : null;
+    window.MealAnalyzerTracker.trackComplete({
+      food_count: AppState.foodList.length,
+      food_name: food.name,
+      total_kcal: kcalMatch ? Math.round(parseFloat(kcalMatch[0])) : 0
+    });
+  }
 }
 
 /**
@@ -66,6 +77,9 @@ function clearAll() {
   AppState.foodList = [];
   renderFoodList();
   updateNutrition();
+  if (window.MealAnalyzerTracker) {
+    window.MealAnalyzerTracker.resetStart();
+  }
 }
 
 /**

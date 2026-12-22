@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <!-- Google tag (gtag.js) - queued immediately, external script deferred off critical path -->
-    <script>
+  <!-- Google tag (gtag.js) - queued immediately, external script deferred off critical path -->
+  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -22,355 +22,687 @@
       });
       window.addEventListener('load', function(){ setTimeout(loadGtag, 2500); }, { once: true });
     })();
-    </script>
-    
-    <!-- Basic SEO Meta Tags -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Title Tag -->
-    <title>聯繫我 - Kidson營養師 | 預約營養諮詢 | 台北營養師</title>
-    
-    <!-- Meta Description -->
-    <meta name="description" content="預約 Kidson 營養師的一對一營養諮詢服務。提供專業的體重管理、慢性病營養指導和保健食品規劃。線上預約系統，簡單便捷。">
-    
-    <!-- Meta Keywords -->
-    <meta name="keywords" content="聯繫我,營養師,預約營養諮詢,台北營養師,體重管理諮詢,慢性病營養指導,保健食品規劃,營養師聯絡">
-    
-    <!-- Author -->
-    <meta name="author" content="Kidson營養師">
-    
-    <!-- Robots -->
-    <meta name="robots" content="index, follow">
-    
-    <!-- Additional SEO Meta Tags -->
-    <meta name="revisit-after" content="7 days">
-    <meta name="distribution" content="global">
-    <meta name="rating" content="general">
-    
-    <!-- Geo Tags for Local SEO -->
-    <meta name="geo.region" content="TW-TPE">
-    <meta name="geo.placename" content="台北市">
-    <meta name="geo.position" content="25.0330;121.5654">
-    <meta name="ICBM" content="25.0330, 121.5654">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://profile.kidsondietitian.com/contact.html">
-    <meta property="og:title" content="聯繫我 - Kidson營養師 | 預約營養諮詢">
-    <meta property="og:description" content="預約 Kidson 營養師的一對一營養諮詢服務。提供專業的體重管理、慢性病營養指導和保健食品規劃。">
-    <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922272/uwnb9yf7klrsldaf6of7.jpg">
-    <meta property="og:site_name" content="Kidson營養師">
-    <meta property="og:locale" content="zh_TW">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="聯繫我 - Kidson營養師 | 預約營養諮詢">
-    <meta name="twitter:description" content="預約 Kidson 營養師的一對一營養諮詢服務。提供專業的體重管理、慢性病營養指導和保健食品規劃。">
-    <meta name="twitter:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922272/uwnb9yf7klrsldaf6of7.jpg">
-    <meta name="twitter:site" content="@kidsonnutritionist">
-    <meta name="twitter:creator" content="@kidsonnutritionist">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://profile.kidsondietitian.com/contact.html">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
-    
-    <!-- Alternate Language -->
-    <link rel="alternate" href="https://profile.kidsondietitian.com/contact.html" hreflang="zh-TW">
-    
-    <!-- Favicon -->
-    
-    
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>預約一對一營養諮詢（即時同步 Google 日曆） | Kidson營養師</title>
+  <meta name="description" content="線上預約 Kidson 營養師一對一飲食諮詢，即時同步 Google 行事曆查看最新可約時段。提供體重管理、糖尿病與慢性病飲食指導、產孕婦 GDM 控糖與保健食品規劃，單次諮詢 NT$500 起。">
+  <meta name="keywords" content="預約營養諮詢,線上營養師,台北營養師,體重管理諮詢,糖尿病飲食指導,妊娠糖尿病營養師,保健食品規劃,Kidson營養師">
+  <meta name="author" content="Kidson營養師">
+  <meta name="robots" content="index, follow">
+
+  <meta name="geo.region" content="TW-TPE">
+  <meta name="geo.placename" content="台北市">
+  <meta name="geo.position" content="25.0330;121.5654">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://profile.kidsondietitian.com/contact.html">
+  <meta property="og:title" content="預約一對一營養諮詢 | Kidson營養師">
+  <meta property="og:description" content="即時同步 Google 日曆挑選方便時段，全程線上完成一對一營養諮詢，完成預約自動寄發確認信。">
+  <meta property="og:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922272/uwnb9yf7klrsldaf6of7.jpg">
+  <meta property="og:site_name" content="Kidson營養師">
+  <meta property="og:locale" content="zh_TW">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="預約一對一營養諮詢 | Kidson營養師">
+  <meta name="twitter:description" content="即時同步 Google 日曆挑選方便時段，全程線上完成一對一營養諮詢。">
+  <meta name="twitter:image" content="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto/v1785922272/uwnb9yf7klrsldaf6of7.jpg">
+
+  <link rel="canonical" href="https://profile.kidsondietitian.com/contact.html">
+  <link rel="alternate" href="https://profile.kidsondietitian.com/contact.html" hreflang="zh-TW">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    
-    
-    <!-- Contact Page Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ContactPage",
-      "name": "Kidson營養師 - 聯繫我們",
-      "description": "預約營養諮詢服務，提供專業的體重管理、慢性病營養指導和保健食品規劃。",
-      "url": "https://profile.kidsondietitian.com/contact.html",
-      "mainEntity": {
-        "@type": "Nutritionist",
-        "name": "Kidson營養師",
-        "telephone": "+886912345678",
-        "email": "kidson7911@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "台北市",
-          "addressRegion": "台灣",
-          "addressCountry": "TW"
-        }
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.min.css?v=20260421">
+  <link rel="stylesheet" href="css/booking.css?v=20260422">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E4%B8%80%E4%B8%89%E4%B8%8A%E4%B8%8B%E4%B9%9F%E4%BA%8B%E4%BA%BA%E4%BB%80%E4%BB%96%E4%BB%A5%E4%BB%B6%E4%BE%86%E4%BF%9D%E5%81%A5%E5%82%99%E5%85%88%E5%85%92%E5%85%B6%E5%87%BA%E5%88%86%E5%89%8D%E5%89%9B%E5%8D%80%E5%8D%A1%E5%8D%B3%E5%8F%96%E5%8F%AF%E5%90%88%E5%91%8A%E5%93%81%E5%95%8F%E5%96%AE%E5%97%8E%E5%9C%A8%E5%A0%B1%E5%A4%A9%E5%A5%BD%E5%A6%82%E5%A9%A6%E5%AD%90%E5%AD%95%E5%AE%8C%E5%AE%98%E5%AE%9A%E5%B0%88%E5%B0%8D%E5%B0%8F%E5%B8%AB%E5%B8%B3%E5%B8%B8%E5%BB%BA%E5%BD%88%E5%BE%8C%E5%BF%98%E6%80%8E%E6%80%A7%E6%85%A2%E6%88%90%E6%88%96%E6%8A%BD%E6%8E%A5%E6%8E%A7%E6%93%87%E6%94%B9%E6%96%99%E6%96%B9%E6%97%A5%E6%98%AF%E6%99%82%E6%9B%86%E6%9C%80%E6%9C%83%E6%9C%89%E6%9C%9F%E6%9E%9C%E6%AA%94%E6%AA%A2%E6%AE%B5%E6%B2%92%E6%B6%88%E6%B8%85%E6%B8%9B%E6%BA%96%E7%85%A7%E7%87%9F%E7%89%87%E7%90%86%E7%94%A2%E7%94%A8%E7%97%85%E7%9A%84%E7%9B%AE%E7%A2%BA%E7%A9%BA%E7%AB%A5%E7%AE%97%E7%AE%A1%E7%B2%89%E7%B3%96%E7%B4%80%E7%B4%84%E7%B5%A1%E7%B5%B2%E7%B7%9A%E7%B9%AB%E8%81%AF%E8%84%82%E8%85%8E%E8%87%A8%E8%88%87%E8%97%A5%E8%99%9F%E8%A1%80%E8%A1%8C%E8%A6%8B%E8%A8%88%E8%A8%8A%E8%A9%A2%E8%A9%B1%E8%AA%8D%E8%AB%AE%E8%AD%B0%E8%AD%B7%E8%B2%BB%E8%B3%87%E8%BB%9F%E8%BC%A9%E8%BF%91%E9%80%81%E9%80%B2%E9%81%93%E9%81%A9%E9%81%B8%E9%83%B5%E9%87%8D%E9%8C%84%E9%8E%96%E9%90%98%E9%95%B7%E9%9A%9C%E9%9B%BB%E9%A0%81%E9%A0%90%E9%A1%8C%E9%A3%9F%E9%A3%B2%E9%A4%8A%E9%AB%94%E9%AB%98%E9%BA%BC%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%8F%EF%BC%9F" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  </noscript>
+
+  <script src="js/ga4-tools.js?v=20260422" defer></script>
+
+  <!-- Structured Data: ContactPage + BreadcrumbList + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "預約一對一營養諮詢 | Kidson營養師",
+    "description": "即時同步 Google 行事曆預約 Kidson 營養師一對一線上飲食諮詢，涵蓋體重管理、慢性病控糖、產孕婦營養與保健食品規劃。",
+    "url": "https://profile.kidsondietitian.com/contact.html",
+    "mainEntity": {
+      "@type": "Nutritionist",
+      "name": "Kidson營養師",
+      "email": "kidson7911@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "台北市",
+        "addressRegion": "台灣",
+        "addressCountry": "TW"
       }
     }
-    </script>
-    
-    <!-- Breadcrumb Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [{
-        "@type": "ListItem",
-        "position": 1,
-        "name": "首頁",
-        "item": "https://profile.kidsondietitian.com/"
-      }, {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "聯繫我",
-        "item": "https://profile.kidsondietitian.com/contact.html"
-      }]
-    }
-    </script>
-    <link rel="stylesheet" href="css/style.min.css?v=20260421">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E4%BB%B6%E4%BF%9D%E5%81%A5%E5%82%99%E5%89%8D%E5%93%81%E5%96%AE%E5%AD%90%E5%B0%88%E5%B8%AB%E6%88%91%E6%B8%85%E6%BA%96%E7%87%9F%E7%B2%89%E7%B4%84%E7%B5%B2%E7%B9%AB%E8%81%AF%E8%A9%A2%E8%AB%AE%E8%B2%B7%E8%B3%BC%E9%83%B5%E9%9B%BB%E9%A0%81%E9%A0%90%E9%A3%9F%E9%A4%8A" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" media="print" onload="this.media='all'">
-    <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E4%BB%B6%E4%BF%9D%E5%81%A5%E5%82%99%E5%89%8D%E5%93%81%E5%96%AE%E5%AD%90%E5%B0%88%E5%B8%AB%E6%88%91%E6%B8%85%E6%BA%96%E7%87%9F%E7%B2%89%E7%B4%84%E7%B5%B2%E7%B9%AB%E8%81%AF%E8%A9%A2%E8%AB%AE%E8%B2%B7%E8%B3%BC%E9%83%B5%E9%9B%BB%E9%A0%81%E9%A0%90%E9%A3%9F%E9%A4%8A">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    </noscript>
-    <script src="js/ga4-tools.js?v=20260420" defer></script>
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://profile.kidsondietitian.com/" },
+      { "@type": "ListItem", "position": 2, "name": "預約諮詢", "item": "https://profile.kidsondietitian.com/contact.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "在 Google 日曆送出預約後，接下來會怎麼進行？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "送出預約後，Google 日曆會立即寄送預約確認信與行事曆邀請到您的信箱，系統同時會自動鎖定營養師的行程避免撞期。諮詢前我們會透過 Email 或 LINE 與您再次確認視訊連結與事前準備資料。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "沒有最近的抽血健檢報告，也可以先預約嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "完全可以！健檢報告有助於慢性病與代謝指標評估，但若近期未抽血，只要準備最近 3 天的飲食照片或紀錄，以及目前最困擾的飲食問題，營養師一樣能為您規劃可執行的日常調整方案。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "預約完成後如果臨時有事，可以改期或取消嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以，您可直接從 Google 日曆確認信中修改時段，或於諮詢前 24 小時透過 LINE／Email 告知免費改期。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "線上諮詢是用什麼軟體進行？費用怎麼計算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "全程採線上視訊或語音（Google Meet 或 LINE 通話），不必特地請假奔波。單次初次評估（約 30 分鐘）NT$500 起，另有多次追蹤與飲食分析方案，歡迎於預約時一併詢問。"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-    <!-- 導航欄 -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">Kidson營養師</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">首頁</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="services_info.html">服務</a>
-                    </li>
-                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="supplementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">保健食品</a><ul class="dropdown-menu" aria-labelledby="supplementDropdown"><li><a class="dropdown-item" href="quiz.html">保健食品推薦</a></li><li><a class="dropdown-item" href="supplement-planner.html">保健品防護與規劃員</a></li></ul></li>
-                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a><ul class="dropdown-menu" aria-labelledby="assessmentDropdown"><li><a class="dropdown-item" href="tdee.html">TDEE 與我的餐盤份量</a></li><li><a class="dropdown-item" href="maternal.html">產孕婦飲食建議</a></li><li><a class="dropdown-item" href="growth.html">生長曲線</a></li><li><a class="dropdown-item" href="eat10.html">吞嚥困難評估 (EAT-10)</a></li><li><a class="dropdown-item" href="mna.html">迷你營養評估 (MNA)</a></li><li><a class="dropdown-item" href="sarcf.html">肌少症風險快篩 (SARC-F)</a></li></ul></li>
+  <!-- 導航欄 -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top scrolled">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Kidson<span style="font-family:var(--font-serif-tc);font-weight:700;font-size:.82em;letter-spacing:.08em;margin-left:.35rem">營養師</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="開啟選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="services_info.html">服務</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="supplementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">保健食品</a>
+            <ul class="dropdown-menu" aria-labelledby="supplementDropdown">
+              <li><a class="dropdown-item" href="quiz.html">保健食品推薦</a></li>
+              <li><a class="dropdown-item" href="supplement-planner.html">保健品防護與規劃員</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="assessmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">營養評估</a>
+            <ul class="dropdown-menu" aria-labelledby="assessmentDropdown">
+              <li><a class="dropdown-item" href="tdee.html">TDEE 與我的餐盤份量</a></li>
+              <li><a class="dropdown-item" href="maternal.html">產孕婦飲食建議</a></li>
+              <li><a class="dropdown-item" href="growth.html">生長曲線</a></li>
+              <li><a class="dropdown-item" href="eat10.html">吞嚥困難評估 (EAT-10)</a></li>
+              <li><a class="dropdown-item" href="mna.html">迷你營養評估 (MNA)</a></li>
+              <li><a class="dropdown-item" href="sarcf.html">肌少症風險快篩 (SARC-F)</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link" href="meal-analysis.html">餐點分析</a></li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="articles.html">衛教文章</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="about.html">關於我</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="contact.html">預約諮詢</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+          <li class="nav-item"><a class="nav-link" href="articles.html">衛教文章</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">關於我</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html" aria-current="page">預約諮詢</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-    <!-- 頁面標題 -->
-    <section class="contact-header">
-        <div class="container">
-            <h1 class="display-4">聯繫我</h1>
-            <p class="lead">讓我們一起開始您的健康之旅</p>
+  <!-- 精簡高信任頁首 -->
+  <header class="booking-hero">
+    <div class="container">
+      <div class="booking-hero-inner">
+        <div>
+          <span class="booking-eyebrow">Online Consultation · Live Google Calendar</span>
+          <h1>預約一對一線上營養諮詢</h1>
+          <p class="booking-hero-sub">直接選擇您方便的時段，即時同步 Kidson 營養師的 Google 行事曆，送出後立即收到確認信與視訊預約邀請。</p>
+          <div class="booking-trust-pills">
+            <span class="booking-trust-pill"><i class="fas fa-calendar-check"></i>即時同步 Google 日曆</span>
+            <span class="booking-trust-pill"><i class="fas fa-clock"></i>初次評估 30 分鐘</span>
+            <span class="booking-trust-pill"><i class="fas fa-tag"></i>單次諮詢 NT$500 起</span>
+            <span class="booking-trust-pill"><i class="fas fa-video"></i>全程線上零奔波</span>
+          </div>
         </div>
+        <div class="booking-hero-doctor">
+          <img src="https://res.cloudinary.com/dv4m2q1i8/image/upload/f_auto,q_auto,w_160,h_160,c_fill,g_face/v1785922272/uwnb9yf7klrsldaf6of7.jpg" alt="Kidson 營養師" width="56" height="56" decoding="async">
+          <div>
+            <strong>Kidson 營養師</strong>
+            <span>國家認證營養師 · 糖尿病衛教師（CDE）</span>
+            <span>10+ 年臨床經驗 · 腎臟病整體訓練合格</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 雙欄預約工作台 -->
+    <section id="booking-studio" class="booking-studio">
+      <div class="container">
+        <div class="booking-grid">
+
+          <!-- 左欄：掛號備忘單 ＋ 事前準備 ＋ LINE 協助 -->
+          <div class="booking-rail">
+            <div class="intake-card">
+              <div class="intake-head">
+                <h2>預約前備忘小卡</h2>
+                <small>Pre-Consult Brief</small>
+              </div>
+
+              <span class="intake-label">1. 您本次最想討論的主題（可選）</span>
+              <div class="topic-grid" id="topic-grid" role="group" aria-label="諮詢主題選擇">
+                <button type="button" class="topic-btn is-active" data-topic="weight">
+                  <strong><i class="fas fa-scale-balanced"></i> 體重管理／減脂</strong>
+                  <small>外食份量調整、停滯期突破</small>
+                </button>
+                <button type="button" class="topic-btn" data-topic="chronic">
+                  <strong><i class="fas fa-heart-pulse"></i> 慢性病／三高護腎</strong>
+                  <small>糖尿病、高血脂、血壓、腎臟病</small>
+                </button>
+                <button type="button" class="topic-btn" data-topic="maternal">
+                  <strong><i class="fas fa-person-pregnant"></i> 產孕婦／GDM 控糖</strong>
+                  <small>孕期增重、妊娠糖尿病、哺乳營養</small>
+                </button>
+                <button type="button" class="topic-btn" data-topic="supplements">
+                  <strong><i class="fas fa-capsules"></i> 保健品／兒童長輩</strong>
+                  <small>用藥衝突檢視、兒童生長、長照飲食</small>
+                </button>
+              </div>
+
+              <div class="topic-meta" id="topic-meta" aria-live="polite">
+                <div class="topic-meta-top">
+                  <span><i class="fas fa-clock"></i>建議初次 30 分鐘</span>
+                  <span><i class="fas fa-tag"></i>單次 NT$500 起</span>
+                </div>
+                <div id="topic-meta-desc">適合想健康減脂、改善外食結構或突破體重停滯者，將依您的作息與口味換算可執行的每日份量。</div>
+              </div>
+
+              <span class="intake-label">2. 若已使用本站評估工具，可勾選帶入備註</span>
+              <div class="tool-chips" id="tool-chips" role="group" aria-label="已完成之評估工具">
+                <button type="button" class="tool-chip" data-tool="TDEE 我的餐盤計算">TDEE 我的餐盤</button>
+                <button type="button" class="tool-chip" data-tool="產孕婦／GDM 計算">產孕婦／GDM</button>
+                <button type="button" class="tool-chip" data-tool="保健品防護規劃員">保健品衝突檢查</button>
+                <button type="button" class="tool-chip" data-tool="餐點營養分析">餐點分析</button>
+                <button type="button" class="tool-chip" data-tool="兒童生長曲線評估">兒童生長曲線</button>
+                <button type="button" class="tool-chip" data-tool="長照／吞嚥／肌少症篩檢">吞嚥／MNA／肌少症</button>
+              </div>
+
+              <label for="intake-goal" class="intake-label">3. 一句話補充您的目標或困擾（選填）</label>
+              <textarea id="intake-goal" class="intake-textarea" placeholder="例如：最近健檢糖化血色素 6.8、平常三餐外食想減 5 公斤、目前有吃降血脂藥..."></textarea>
+
+              <div class="intake-preview" id="intake-preview" aria-label="生成的預約備註預覽"></div>
+
+              <div class="intake-copy-row">
+                <button type="button" id="copy-brief-btn" class="btn btn-primary btn-sm">
+                  <i class="fas fa-copy me-1"></i>複製備註，貼入右側日曆
+                </button>
+                <span class="intake-copy-hint">送出 Google 日曆預約時貼上即可</span>
+              </div>
+            </div>
+
+            <!-- 諮詢前 4 項準備清單 -->
+            <div class="prep-box" aria-labelledby="prep-title">
+              <h3 id="prep-title"><i class="fas fa-clipboard-check"></i> 諮詢前建議準備</h3>
+              <ul class="prep-mini-list">
+                <li>
+                  <i class="fas fa-file-medical"></i>
+                  <div><strong>近期健檢報告（有的話）</strong>血糖、血脂、肝腎功能等數值能幫助更精準對症。</div>
+                </li>
+                <li>
+                  <i class="fas fa-pills"></i>
+                  <div><strong>目前用藥與保健食品清單</strong>拍下藥袋或瓶身成分，避免營養介入與藥物交互作用。</div>
+                </li>
+                <li>
+                  <i class="fas fa-camera"></i>
+                  <div><strong>近 3 天飲食照片或紀錄</strong>不用特別吃得健康，最真實的平常吃法最好幫您找出盲點。</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- LINE 快速協助 -->
+            <div class="line-rescue-card">
+              <h3>日曆上沒有剛好合適的時段？</h3>
+              <p>若您需要夜間、週末彈性時段，或想先簡單詢問是否適合預約，歡迎直接透過 LINE 留言與我確認。</p>
+              <a href="https://lin.ee/ZDUOvpG" target="_blank" rel="noopener noreferrer" class="btn-line-solid" id="line-direct-btn" data-ga-cta="line" data-ga-placement="booking_sidebar">
+                <i class="fab fa-line fa-lg"></i> 加入 LINE 官方帳號直接預約
+              </a>
+            </div>
+          </div>
+
+          <!-- 右欄：即時 Google 日曆預約面板 -->
+          <div class="calendar-stage" id="bookingCalendar" data-ga-track="booking_calendar_view">
+            <div class="calendar-stage-head">
+              <div>
+                <div class="calendar-live-badge"><span class="live-dot" aria-hidden="true"></span>即時同步 Google 行事曆</div>
+                <h2>選擇預約日期與時段</h2>
+              </div>
+              <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IcVpZIEd0rahhWJlwZW9K-0SH3Upx9F3DRgHoGlBS6tDu8Yim-UKXp6NlKyzupty_3wxdG3iT"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 id="calendar-popout-link"
+                 class="calendar-popout-btn">
+                <i class="fas fa-arrow-up-right-from-square"></i> 在新分頁開啟日曆
+              </a>
+            </div>
+
+            <div class="calendar-frame-wrap">
+              <div class="calendar-loading" id="calendar-loading">
+                <i class="fas fa-calendar-days fa-2x" style="color:var(--sage);"></i>
+                <span>正在載入 Kidson 營養師的 Google 日曆即時空檔…</span>
+                <small>若使用 Safari 無痕模式未顯示，請點右上角「在新分頁開啟日曆」。</small>
+              </div>
+              <iframe
+                id="google-booking-iframe"
+                src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IcVpZIEd0rahhWJlwZW9K-0SH3Upx9F3DRgHoGlBS6tDu8Yim-UKXp6NlKyzupty_3wxdG3iT?gv=true"
+                title="預約 Kidson 營養師諮詢時段（Google 行事曆）"
+                loading="eager"
+                frameborder="0"></iframe>
+            </div>
+
+            <div class="calendar-stage-foot" aria-live="polite">
+              <div class="reassure-pill">
+                <i class="fas fa-circle-check"></i>
+                <div><strong>即時鎖定時段</strong><br>自動寄發 Google 日曆確認信</div>
+              </div>
+              <div class="reassure-pill">
+                <i class="fas fa-circle-check"></i>
+                <div><strong>專人事前聯繫</strong><br>以 LINE 或 Email 確認細節</div>
+              </div>
+              <div class="reassure-pill">
+                <i class="fas fa-circle-check"></i>
+                <div><strong>彈性改期保障</strong><br>預約前 24 小時免費更改時段</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </section>
-    
-    <!-- 聯繫信息 -->
-    <section class="py-5">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-4" data-aos="fade-up">
-                    <div class="contact-info-card text-center">
-                        <i class="fas fa-map-marker-alt contact-icon"></i>
-                        <h3>粉絲專頁</h3>
-                        <p><a href="https://www.facebook.com/kidson1128/">Kidson's 營在食在</a></p>
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-                    <div class="contact-info-card text-center">
-                        <i class="fas fa-phone contact-icon"></i>
-                        <h3>購買保健食品</h3>
-                        <p><a href="https://drnutrii.1shop.tw/HUG?fbclid=IwY2xjawKBV_xleHRuA2FlbQIxMABicmlkETFBN2ZSTDk1REVzMTZyRm5aAR4Pdx0t2bTi0t1mN5PtJiDHCy7e01HFT3PWXjQSnH-6FD6J385d8LK22Ncgmg_aem_TvNMI2TYWJ5MwbcMV87w0g">進入商場</a></p> 
-                    </div>
-                </div>
-                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-                    <div class="contact-info-card text-center">
-                        <i class="fas fa-envelope contact-icon"></i>
-                        <h3>電子郵件</h3>
-                        <p>kidson7911@gmail.com</p>
-                    </div>
-                </div>
-            </div>
+
+    <!-- 預約 3 步驟 -->
+    <section class="booking-steps-band">
+      <div class="container">
+        <span class="section-label">How Booking Works</span>
+        <h2 class="section-title mb-1">預約後會怎麼進行？</h2>
+        <p class="text-muted mb-0">從選時段到收到專屬飲食調整方案，全程線上 3 步驟完成。</p>
+        <div class="booking-steps-grid">
+          <div class="b-step">
+            <div class="b-step-num">01</div>
+            <h3>選擇 Google 日曆空檔</h3>
+            <p>挑選方便的日期與時間、填寫姓名與信箱（可貼上左側產生的備註小卡），按下預約即同步寫入雙方行事曆。</p>
+          </div>
+          <div class="b-step">
+            <div class="b-step-num">02</div>
+            <h3>事前聯繫與資料確認</h3>
+            <p>系統自動寄出確認信後，我們會再透過 LINE 或 Email 確認視訊連結與付款資訊，您可先傳健檢或飲食照片。</p>
+          </div>
+          <div class="b-step">
+            <div class="b-step-num">03</div>
+            <h3>30 分鐘一對一線上諮詢</h3>
+            <p>依您的作息、外食環境與健檢數值，當次給出明確、日常做得到的飲食份量與調整方向。</p>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- 預約營養諮詢區塊：以 Google 日曆排程為單一預約入口 -->
-    <section id="contact" class="section bg-light py-5">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-label">Book a Consult</span>
-                <h2 class="section-title">預約營養諮詢</h2>
-                <p class="section-subtitle">使用下方 Google 日曆選擇方便的時段，填寫基本資料後即完成預約，系統會自動寄送確認信。</p>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-lg-9 col-xl-8" data-aos="fade-up" data-aos-delay="100">
-
-                    <!-- 諮詢前準備清單（提高預約後成交率） -->
-                    <div class="prep-checklist mb-4" aria-labelledby="prep-title">
-                        <h3 id="prep-title" class="prep-title"><i class="fas fa-clipboard-list"></i> 諮詢前準備清單</h3>
-                        <p class="prep-sub">第一次來諮詢前，準備好以下資料能讓營養師更快掌握你的狀況，當次就給出可執行的飲食調整。</p>
-                        <ul class="prep-list">
-                            <li><i class="fas fa-file-medical"></i><div><strong>近期健康檢查報告</strong><span>血液數值（血糖、血脂、肝腎功能）、BMI、腰圍等，有數據才好對症。</span></div></li>
-                            <li><i class="fas fa-pills"></i><div><strong>目前正在服用的藥物 / 保健食品</strong><span>名稱與劑量，避免營養介入與藥物相互影響。</span></div></li>
-                            <li><i class="fas fa-utensils"></i><div><strong>最近 3 天的飲食紀錄</strong><span>含外食內容、份量、時間，手機照片也行，幫助抓出飲食盲點。</span></div></li>
-                            <li><i class="fas fa-bullseye"></i><div><strong>你的目標與困擾</strong><span>想減重幾公斤？血糖想控制？或總是外食不知道怎麼吃？先想清楚。</span></div></li>
-                        </ul>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-body p-2 p-md-3">
-                            <div class="calendar-container" id="bookingCalendar" data-ga-track="booking_calendar_view">
-                                <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IcVpZIEd0rahhWJlwZW9K-0SH3Upx9F3DRgHoGlBS6tDu8Yim-UKXp6NlKyzupty_3wxdG3iT?gv=true"
-                                title="預約營養諮詢時段選擇（Google 日曆）"
-                                style="border: 0" width="100%" height="540" frameborder="0"></iframe>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 安心提示（aria-live 讓螢幕閱讀器也能讀到） -->
-                    <div class="booking-reassure mt-4" data-aos="fade-up" data-aos-delay="200" aria-live="polite">
-                        <div class="reassure-item"><i class="fas fa-check-circle"></i> 完成預約後，您會收到 <strong>Google 日曆確認信</strong></div>
-                        <div class="reassure-item"><i class="fas fa-check-circle"></i> 我們也會透過 <strong>LINE 或 Email</strong> 與您聯繫確認細節</div>
-                        <div class="reassure-item"><i class="fas fa-check-circle"></i> 如有疑問，隨時來信 <a href="mailto:kidson7911@gmail.com">kidson7911@gmail.com</a></div>
-                    </div>
-
-                    <div class="text-center mt-4" data-aos="fade-up" data-aos-delay="300">
-                        <a href="https://lin.ee/ZDUOvpG" class="btn btn-primary btn-lg me-2 mb-2"><i class="fab fa-line me-1"></i> 加 LINE 直接預約</a>
-                        <a href="index.html" class="btn btn-outline-primary btn-lg mb-2">返回首頁</a>
-                    </div>
-                </div>
-            </div>
+    <!-- 其他聯絡管道 -->
+    <section class="channels-band">
+      <div class="container">
+        <span class="section-label">Other Channels</span>
+        <h2 class="section-title mb-1">其他聯絡與資訊管道</h2>
+        <div class="channels-grid">
+          <a class="channel-card" href="https://lin.ee/ZDUOvpG" target="_blank" rel="noopener noreferrer" data-ga-cta="line" data-ga-placement="booking_channels">
+            <span class="channel-icon"><i class="fab fa-line"></i></span>
+            <strong>LINE 官方帳號</strong>
+            <span>一對一留言詢問時段、方案或預約細節</span>
+          </a>
+          <a class="channel-card" href="mailto:kidson7911@gmail.com">
+            <span class="channel-icon"><i class="fas fa-envelope"></i></span>
+            <strong>電子郵件</strong>
+            <span>kidson7911@gmail.com（演講、企業講座與合作邀約）</span>
+          </a>
+          <a class="channel-card" href="https://www.facebook.com/kidson1128/" target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon"><i class="fab fa-facebook-f"></i></span>
+            <strong>Facebook 粉絲專頁</strong>
+            <span>Kidson's 營在食在 — 日常外食與營養衛教</span>
+          </a>
+          <a class="channel-card" href="https://drnutrii.1shop.tw/HUG" target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon"><i class="fas fa-bag-shopping"></i></span>
+            <strong>保健食品專區</strong>
+            <span>Dr. Nutri 芯漾生醫營養師嚴選保健品商場</span>
+          </a>
         </div>
+      </div>
     </section>
 
-    <!-- 頁腳 -->
-    <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <h5>聯絡資訊</h5>
-                    <ul class="list-unstyled">
-                        <a href="https://lin.ee/ZDUOvpG"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入好友" height="36" border="0" loading="lazy"></a>
-                        <li><i class="fas fa-envelope me-2"></i>kidson7911@gmail.com</li>
-                    </ul>
-                </div>
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <h5>快速連結</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#index" class="text-white">首頁</a></li>
-                        <li><a href="services_info.html" class="text-white">服務</a></li>
-                        <li><a href="articles.html" class="text-white">衛教文章</a></li>
-                        <li><a href="about.html" class="text-white">關於我</a></li>
-                        <li><a href="contact.html" class="text-white">預約諮詢</a></li>
-<li><a href="growth.html" class="text-white">生長曲線</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-4">
-                    <h5>關注我</h5>
-                    <ul class="list-inline">
-                        <li class="list-inline-item"><a href="https://www.facebook.com/kidsonnutritionist" class="text-white"><i class="fab fa-facebook fa-2x"></i></a></li>
-                        <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" class="text-white"><i class="fab fa-instagram fa-2x"></i></a></li>
-                    </ul>
-                </div>
+    <!-- 預約常見問題 FAQ -->
+    <section class="tool-seo-band" aria-label="預約諮詢常見問題">
+      <div class="container">
+        <div class="tool-seo-wrap">
+          <div class="tool-faq-head">
+            <span class="section-label">FAQ</span>
+            <h2>預約常見問題</h2>
+            <p>關於 Google 日曆預約、事前準備、改期與費用方式的快速解答。</p>
+          </div>
+          <div class="accordion tool-faq-accordion" id="bookingFaq">
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="bf_h1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bf_c1" aria-expanded="false" aria-controls="bf_c1">在 Google 日曆送出預約後，接下來會怎麼進行？</button>
+              </h3>
+              <div id="bf_c1" class="accordion-collapse collapse" aria-labelledby="bf_h1" data-bs-parent="#bookingFaq">
+                <div class="accordion-body">送出預約後，Google 日曆會立即寄送預約確認信與行事曆邀請到您的信箱，系統同時會自動鎖定營養師的行程避免撞期。諮詢前我們會透過 Email 或 LINE 與您再次確認視訊連結與事前準備資料。</div>
+              </div>
             </div>
-            <hr class="my-4 bg-light">
-            <p>© 2025 Kidson營養師. All Rights Reserved.</p>
-            <p><small>網站地圖 | 隱私政策 | 服務條款</small></p>
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="bf_h2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bf_c2" aria-expanded="false" aria-controls="bf_c2">沒有最近的抽血健檢報告，也可以先預約嗎？</button>
+              </h3>
+              <div id="bf_c2" class="accordion-collapse collapse" aria-labelledby="bf_h2" data-bs-parent="#bookingFaq">
+                <div class="accordion-body">完全可以！健檢報告有助於慢性病與代謝指標評估，但若近期未抽血，只要準備最近 3 天的飲食照片或紀錄，以及目前最困擾的飲食問題，營養師一樣能為您規劃可執行的日常調整方案。</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="bf_h3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bf_c3" aria-expanded="false" aria-controls="bf_c3">預約完成後如果臨時有事，可以改期或取消嗎？</button>
+              </h3>
+              <div id="bf_c3" class="accordion-collapse collapse" aria-labelledby="bf_h3" data-bs-parent="#bookingFaq">
+                <div class="accordion-body">可以，您可直接從 Google 日曆確認信中修改時段，或於諮詢前 24 小時透過 LINE／Email 告知免費改期。</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header" id="bf_h4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bf_c4" aria-expanded="false" aria-controls="bf_c4">線上諮詢是用什麼軟體進行？費用怎麼計算？</button>
+              </h3>
+              <div id="bf_c4" class="accordion-collapse collapse" aria-labelledby="bf_h4" data-bs-parent="#bookingFaq">
+                <div class="accordion-body">全程採線上視訊或語音（Google Meet 或 LINE 通話），不必特地請假奔波。單次初次評估（約 30 分鐘）NT$500 起，另有多次追蹤與飲食分析方案，歡迎參閱 <a href="services_info.html">服務方案頁面</a> 或於預約時一併詢問。</div>
+              </div>
+            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-    <!-- AOS JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
-    <script>
-        // 初始化 AOS
-        window.addEventListener('DOMContentLoaded', function () {
-            if (window.AOS) { AOS.init({
-            duration: 1000,
-            once: true
-        }); }
+  <!-- 頁腳 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <p class="footer-brand">Kidson 營養師</p>
+          <p>國家認證營養師 · 糖尿病衛教師。提供線上個人化飲食規劃、體重管理與慢性病營養諮詢。</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Explore</h5>
+          <ul class="list-unstyled">
+            <li><a href="services_info.html">服務</a></li>
+            <li><a href="articles.html">衛教文章</a></li>
+            <li><a href="quiz.html">保健食品推薦</a></li>
+            <li><a href="supplement-planner.html">保健品防護與規劃員</a></li>
+            <li><a href="meal-analysis.html">餐點分析</a></li>
+            <li><a href="tdee.html">TDEE 與我的餐盤份量</a></li>
+            <li><a href="maternal.html">產孕婦飲食建議</a></li>
+            <li><a href="growth.html">生長曲線</a></li>
+            <li><a href="about.html">關於我</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled">
+            <li><a href="contact.html">預約諮詢</a></li>
+            <li><a href="mailto:kidson7911@gmail.com"><i class="fas fa-envelope me-2" aria-hidden="true"></i>kidson7911@gmail.com</a></li>
+            <li class="mt-3"><a href="https://lin.ee/ZDUOvpG" target="_blank" rel="noopener noreferrer"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入 LINE 好友" width="116" height="36" loading="lazy" decoding="async"></a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2">
+          <h5>Follow</h5>
+          <ul class="list-inline">
+            <li class="list-inline-item"><a href="https://www.facebook.com/kidson1128" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f fa-2x"></i></a></li>
+            <li class="list-inline-item"><a href="https://www.instagram.com/kidsondietitian" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram fa-2x"></i></a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p>© 2026 Kidson營養師. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function trackBookingEvent(action, params) {
+        if (typeof gtag === 'function') {
+          gtag('event', action, Object.assign({ event_category: 'booking' }, params || {}));
+        }
+      }
+
+      // 1) 諮詢主題切換與預約備註小卡產生器
+      var TOPICS = {
+        weight: {
+          title: '體重管理／減脂飲食規劃',
+          duration: '建議初次 30 分鐘',
+          price: '單次 NT$500 起',
+          desc: '適合想健康減脂、改善外食結構或突破體重停滯者，將依您的作息與口味換算可執行的每日份量。'
+        },
+        chronic: {
+          title: '慢性病／糖尿病／三高護腎指導',
+          duration: '建議初次 30 分鐘',
+          price: '單次 NT$500 起',
+          desc: '針對糖尿病、高血脂、高血壓與慢性腎臟病，對照近期健檢紅字與用藥規劃精準飲食介入。'
+        },
+        maternal: {
+          title: '產孕婦飲食／妊娠糖尿病（GDM）控糖',
+          duration: '建議初次 30 分鐘',
+          price: '單次 NT$500 起',
+          desc: '依孕週或哺乳期計算養胎不養肉份量；若確診 GDM，會協助調整 3 正餐＋3 點心控糖配置。'
+        },
+        supplements: {
+          title: '保健食品檢視／兒童長輩照護營養',
+          duration: '建議初次 30 分鐘',
+          price: '單次 NT$500 起',
+          desc: '協助檢查慢性病藥與多瓶保健品交互作用、兒童生長發育或長輩肌少症／吞嚥質地調整。'
+        }
+      };
+
+      var activeTopic = 'weight';
+      var selectedTools = [];
+      var topicGrid = document.getElementById('topic-grid');
+      var topicMeta = document.getElementById('topic-meta');
+      var toolChips = document.getElementById('tool-chips');
+      var goalInput = document.getElementById('intake-goal');
+      var previewEl = document.getElementById('intake-preview');
+      var copyBtn = document.getElementById('copy-brief-btn');
+
+      function renderBrief() {
+        var t = TOPICS[activeTopic];
+        topicMeta.innerHTML =
+          '<div class="topic-meta-top">' +
+            '<span><i class="fas fa-clock"></i>' + t.duration + '</span>' +
+            '<span><i class="fas fa-tag"></i>' + t.price + '</span>' +
+          '</div>' +
+          '<div>' + t.desc + '</div>';
+
+        var lines = ['【諮詢主題】' + t.title];
+        if (selectedTools.length > 0) {
+          lines.push('【已完成本站評估】' + selectedTools.join('、'));
+        }
+        var goalVal = (goalInput.value || '').trim();
+        if (goalVal) {
+          lines.push('【目標與困擾】' + goalVal);
+        } else {
+          lines.push('【目標與困擾】（可於上方輸入，或直接於右側日曆補充）');
+        }
+        previewEl.textContent = lines.join('\n');
+      }
+
+      if (topicGrid) {
+        topicGrid.addEventListener('click', function (e) {
+          var btn = e.target.closest('.topic-btn');
+          if (!btn) return;
+          activeTopic = btn.dataset.topic;
+          topicGrid.querySelectorAll('.topic-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderBrief();
+          trackBookingEvent('booking_topic_select', { topic: activeTopic });
         });
+      }
 
-        // IntersectionObserver 驅動導航列滾動狀態
-        const navbarEl = document.querySelector('.navbar');
-        if (navbarEl) {
-            const navObserver = new IntersectionObserver(
-                ([entry]) => {
-                    if (!entry.isIntersecting) {
-                        navbarEl.classList.add('scrolled');
-                    } else {
-                        navbarEl.classList.remove('scrolled');
-                    }
-                },
-                { rootMargin: '-0px 0px 0px 0px', threshold: 0 }
-            );
+      if (toolChips) {
+        toolChips.addEventListener('click', function (e) {
+          var chip = e.target.closest('.tool-chip');
+          if (!chip) return;
+          var label = chip.dataset.tool;
+          var idx = selectedTools.indexOf(label);
+          if (idx >= 0) {
+            selectedTools.splice(idx, 1);
+            chip.classList.remove('is-checked');
+          } else {
+            selectedTools.push(label);
+            chip.classList.add('is-checked');
+          }
+          renderBrief();
+        });
+      }
 
-            const heroSection = document.querySelector('.contact-header');
-            if (heroSection) {
-                const sentinel = document.createElement('div');
-                sentinel.setAttribute('data-nav-sentinel', 'true');
-                heroSection.appendChild(sentinel);
-                navObserver.observe(sentinel);
-            }
+      if (goalInput) {
+        goalInput.addEventListener('input', renderBrief);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var t = TOPICS[activeTopic];
+          var lines = ['【諮詢主題】' + t.title];
+          if (selectedTools.length > 0) {
+            lines.push('【已完成本站評估】' + selectedTools.join('、'));
+          }
+          var goalVal = (goalInput.value || '').trim();
+          if (goalVal) lines.push('【目標與困擾】' + goalVal);
+          var text = lines.join('\n');
+
+          var done = function () {
+            var orig = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check me-1"></i>已複製，請貼到右側日曆備註';
+            setTimeout(function () { copyBtn.innerHTML = orig; }, 2600);
+            trackBookingEvent('booking_note_copy', { topic: activeTopic, tool_count: selectedTools.length });
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () {});
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (_) {}
+            document.body.removeChild(ta);
+          }
+        });
+      }
+
+      // 依來源工具自動預選對應主題（例如從 maternal.html / supplement-planner.html 點過來）
+      try {
+        var ref = document.referrer || '';
+        var urlTopic = new URLSearchParams(window.location.search).get('topic');
+        if (urlTopic && TOPICS[urlTopic]) {
+          activeTopic = urlTopic;
+        } else if (/maternal\.html/i.test(ref)) {
+          activeTopic = 'maternal';
+        } else if (/supplement-planner|quiz|growth|eat10|mna|sarcf/i.test(ref)) {
+          activeTopic = 'supplements';
         }
-
-        // GA4 預約轉換追蹤（與 gtag 既有 G-0JX194EGE5 共用）
-        function trackBookingEvent(action, params) {
-            if (typeof gtag === 'function') {
-                gtag('event', action, Object.assign({ event_category: 'booking' }, params || {}));
-            }
+        if (topicGrid) {
+          topicGrid.querySelectorAll('.topic-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b.dataset.topic === activeTopic);
+          });
         }
+      } catch (_) {}
+      renderBrief();
 
-        // 1) 日曆區塊進入視窗（曝光）：用 IntersectionObserver 只算一次
-        const calEl = document.getElementById('bookingCalendar');
-        if (calEl) {
-            const calObserver = new IntersectionObserver(([entry]) => {
-                if (entry.isIntersecting) {
-                    trackBookingEvent('view_booking_calendar', { method: 'google_calendar' });
-                    calObserver.disconnect();
-                }
-            }, { threshold: 0.4 });
-            calObserver.observe(calEl);
+      // 2) Google 日曆載入狀態處理與 GA4 轉換追蹤
+      var calIframe = document.getElementById('google-booking-iframe');
+      var calLoading = document.getElementById('calendar-loading');
+      if (calIframe && calLoading) {
+        calIframe.addEventListener('load', function () {
+          calLoading.classList.add('is-hidden');
+        });
+        setTimeout(function () { calLoading.classList.add('is-hidden'); }, 4000);
+      }
 
-            // 2) 使用者與日曆互動（點擊/聚焦 iframe）：一次即可，斷開監聽
-            const fireCalInteract = () => {
-                trackBookingEvent('interact_booking_calendar', { method: 'google_calendar' });
-                calEl.removeEventListener('click', fireCalInteract);
-                calEl.removeEventListener('focusin', fireCalInteract);
-            };
-            calEl.addEventListener('click', fireCalInteract);
-            calEl.addEventListener('focusin', fireCalInteract);
-        }
+      var calEl = document.getElementById('bookingCalendar');
+      if (calEl && 'IntersectionObserver' in window) {
+        var calObserver = new IntersectionObserver(function (entries) {
+          if (entries[0] && entries[0].isIntersecting) {
+            trackBookingEvent('view_booking_calendar', { method: 'google_calendar' });
+            calObserver.disconnect();
+          }
+        }, { threshold: 0.25 });
+        calObserver.observe(calEl);
+      }
 
-        // 3) 點擊「加 LINE 直接預約」：高意圖轉換事件
-        const lineBtn = document.querySelector('a[href*="lin.ee"]');
-        if (lineBtn) {
-            lineBtn.addEventListener('click', () => {
-                trackBookingEvent('click_line_booking', { method: 'line' });
-            });
-        }
-    </script>
+      if (calEl) {
+        var firedInteract = false;
+        var fireCalInteract = function () {
+          if (firedInteract) return;
+          firedInteract = true;
+          trackBookingEvent('interact_booking_calendar', { method: 'google_calendar', topic: activeTopic });
+        };
+        calEl.addEventListener('click', fireCalInteract);
+        calEl.addEventListener('focusin', fireCalInteract);
+        window.addEventListener('blur', function () {
+          if (document.activeElement === calIframe) fireCalInteract();
+        });
+      }
+
+      var popoutLink = document.getElementById('calendar-popout-link');
+      if (popoutLink) {
+        popoutLink.addEventListener('click', function () {
+          trackBookingEvent('interact_booking_calendar', { method: 'google_calendar_popout', topic: activeTopic });
+        });
+      }
+
+      var lineBtn = document.getElementById('line-direct-btn');
+      if (lineBtn) {
+        lineBtn.addEventListener('click', function () {
+          trackBookingEvent('click_line_booking', { method: 'line', topic: activeTopic });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

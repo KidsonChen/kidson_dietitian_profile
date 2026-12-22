@@ -114,6 +114,15 @@ function exportCSV(foodList) {
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
+
+  if (window.MealAnalyzerTracker) {
+    const totalEl = document.getElementById('total-calories');
+    const kcalMatch = totalEl ? totalEl.textContent.match(/[\d.]+/) : null;
+    window.MealAnalyzerTracker.trackShare('export_csv', {
+      food_count: foodList.length,
+      total_kcal: kcalMatch ? Math.round(parseFloat(kcalMatch[0])) : 0
+    });
+  }
 }
 
 /**

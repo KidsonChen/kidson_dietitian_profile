@@ -1061,10 +1061,11 @@
               </div>
 
               <div class="d-flex flex-wrap gap-2 mt-4 no-print">
-                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check me-2"></i>預約孕期／GDM 一對一諮詢</a>
+                <button type="button" id="maternal-copy-btn" class="btn btn-ghost"><i class="fas fa-copy me-1"></i>複製孕哺飲食報告</button>
+                <a href="contact.html" class="btn btn-primary" data-ga-cta="booking" data-ga-placement="maternal_result"><i class="fas fa-calendar-check me-2"></i>預約孕期／GDM 一對一諮詢</a>
                 <a href="supplement-planner.html" class="btn btn-outline-primary"><i class="fas fa-shield-halved me-2"></i>檢查孕哺期保健品禁忌</a>
                 <a href="meal-analysis.html" class="btn btn-outline-primary"><i class="fas fa-magnifying-glass-chart me-2"></i>去「餐點分析」算今日醣量</a>
-                <button type="button" onclick="window.print()" class="btn btn-ghost"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
+                <button type="button" onclick="window.print()" class="btn btn-ghost" data-ga-share="print_pdf"><i class="fas fa-print me-1"></i>列印 / 存為 PDF</button>
               </div>
             </div>
           </section>
@@ -1189,11 +1190,21 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-  <script src="js/maternal.js"></script>
+  <script src="js/ga4-tools.js?v=20260422"></script>
+  <script src="js/maternal.js?v=20260422"></script>
   <script>
     (function () {
       const { calculate } = window.MaternalApp;
+      const tracker = window.KidsonGA4
+        ? window.KidsonGA4.createToolTracker({ toolId: 't08_maternal_nutrition', toolName: '產孕婦飲食建議' })
+        : null;
+      let lastMaternalRes = null;
+      let isDemoRun = false;
       const form = document.getElementById('maternal-form');
+      if (form) {
+        form.addEventListener('input', () => { if (!isDemoRun && tracker) tracker.trackStart({ trigger: 'input' }); });
+        form.addEventListener('change', () => { if (!isDemoRun && tracker) tracker.trackStart({ trigger: 'change' }); });
+      }
       const twinWrap = document.getElementById('twin-wrap');
       const curwCol = document.getElementById('curw-col');
       const weekCol = document.getElementById('week-col');
@@ -1558,15 +1569,73 @@
         };
         document.getElementById('stage-tips').innerHTML = stageAdviceMap[res.stage.id].map(t => `<li>${t}</li>`).join('');
 
+        lastMaternalRes = res;
         placeholderEl.style.display = 'none';
         resultEl.classList.add('show');
+        if (!isDemoRun && tracker) {
+          tracker.trackStart({ trigger: 'submit' });
+          tracker.trackComplete({
+            stage_id: res.stage.id,
+            is_gdm: Boolean(res.isGdm),
+            is_ama: Boolean(res.ama && res.ama.isAma),
+            fetus_count: Number(res.fetus || 1),
+            target_kcal: res.targetKcal
+          });
+        }
         if (window.innerWidth < 992) {
           resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
 
+      const copyMaternalBtn = document.getElementById('maternal-copy-btn');
+      if (copyMaternalBtn) {
+        copyMaternalBtn.addEventListener('click', async () => {
+          if (!lastMaternalRes) return;
+          const r = lastMaternalRes;
+          const lines = [
+            '【Kidson 營養師｜產孕婦飲食建議報告】',
+            `目前階段：${r.stage.label}` + (r.isGdm ? '（妊娠糖尿病 GDM 控糖模式）' : '') + (r.ama && r.ama.isAma ? `｜高齡產婦（${r.ama.age}歲）` : ''),
+            `每日建議熱量：${r.targetKcal} 大卡（孕前參考 ${r.baseTdee} + 階段加成 ${r.stageAdd}）`,
+            `三大營養素：碳水 ${r.macros.carb.g}g（${r.macros.carb.pct}%）・蛋白質 ${r.macros.protein.g}g（${r.macros.protein.pct}%）・油脂 ${r.macros.fat.g}g（${r.macros.fat.pct}%）`
+          ];
+          if (r.weightGuide && r.stage.isPreg) {
+            lines.push(`孕期建議總增重：${r.weightGuide.totalMin}–${r.weightGuide.totalMax} kg（每週建議 ${r.weightGuide.wkMin}–${r.weightGuide.wkMax} kg）`);
+          }
+          if (r.portions && r.portions.length) {
+            lines.push('每日六大類食物份量：');
+            r.portions.forEach(p => lines.push(`- ${p.name}：${p.exchanges}（${p.visual}）`));
+          }
+          lines.push('工具連結：https://profile.kidsondietitian.com/maternal.html');
+          const text = lines.join('\n');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            }
+            const orig = copyMaternalBtn.innerHTML;
+            copyMaternalBtn.innerHTML = '<i class="fas fa-check me-1"></i>已複製報告';
+            setTimeout(() => { copyMaternalBtn.innerHTML = orig; }, 2200);
+          } catch (_) {}
+          if (tracker) {
+            tracker.trackShare('copy_text', {
+              stage_id: r.stage.id,
+              is_gdm: Boolean(r.isGdm),
+              target_kcal: r.targetKcal
+            });
+          }
+        });
+      }
+
       document.getElementById('maternal-reset').addEventListener('click', () => {
         form.reset();
+        lastMaternalRes = null;
+        if (tracker) tracker.resetStart();
         errEl.style.display = 'none';
         resultEl.classList.remove('show');
         placeholderEl.style.display = 'block';
@@ -1581,6 +1650,7 @@
       });
 
       if (new URLSearchParams(window.location.search).get('demo') === 'gdm') {
+        isDemoRun = true;
         document.getElementById('m-age').value = '36';
         updateAmaBadge();
         document.getElementById('m-height').value = '160';
@@ -1592,6 +1662,7 @@
         activityChoiceSync();
         document.getElementById('m-gdm').checked = true;
         form.dispatchEvent(new Event('submit', { cancelable: true }));
+        isDemoRun = false;
       }
     })();
   </script>

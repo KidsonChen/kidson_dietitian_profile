@@ -23,6 +23,8 @@
     'eat10.html': { toolId: 't05_eat10', toolName: 'EAT-10 吞嚥困難評估' },
     'mna.html': { toolId: 't06_mna', toolName: 'MNA 迷你營養評估' },
     'sarcf.html': { toolId: 't07_sarcf', toolName: 'SARC-F 肌少症風險快篩' },
+    'maternal.html': { toolId: 't08_maternal_nutrition', toolName: '產孕婦飲食建議' },
+    'meal-analysis.html': { toolId: 't09_meal_analysis', toolName: '餐點營養分析' },
     'contact.html': { toolId: 'booking_contact', toolName: '營養諮詢預約頁' }
   };
 
@@ -178,19 +180,24 @@
         return;
       }
 
-      // 2) LINE@ 或預約 CTA 點擊事件
+      // 2) LINE@ 或預約諮詢（contact.html）CTA 點擊事件
       var href = target.getAttribute('href') || '';
       var isLineLink = /lin\.ee|line\.me/i.test(href);
+      var isBookingLink = /(?:^|\/)contact\.html(?:[?#]|$)/i.test(href) && getPageFilename() !== 'contact.html';
       var explicitCta = target.dataset.gaCta;
-      if (isLineLink || explicitCta === 'line' || explicitCta === 'booking') {
+      if (isLineLink || isBookingLink || explicitCta === 'line' || explicitCta === 'booking') {
         var placement = target.dataset.gaPlacement ||
-          (target.closest('footer') ? 'footer' : (target.closest('nav') ? 'navbar' : 'page_body'));
+          (target.closest('footer') ? 'footer'
+            : (target.closest('nav') ? 'navbar'
+              : (target.closest('.eeat-card') ? 'eeat_author_card' : 'page_body')));
+        var ctaText = (target.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
         sendEvent('cta_line_click', {
           event_category: 'conversion',
           tool_id: toolId,
           tool_name: toolName,
-          cta_type: isLineLink || explicitCta === 'line' ? 'line_official' : 'booking_consultation',
+          cta_type: (isLineLink || explicitCta === 'line') ? 'line_official' : 'booking_consultation',
           cta_placement: placement,
+          cta_text: ctaText,
           link_url: href
         });
       }
