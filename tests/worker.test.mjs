@@ -72,7 +72,7 @@ test("renders the article index from published D1 records", async () => {
   assert.match(html, /Test &lt;Article&gt;/);
   assert.match(html, /href="\/article-2-eating-out\.html"/);
   assert.match(html, /營養評估/);
-  assert.match(html, /href="\/eat10\.html"/);
+  assert.match(html, /href="\/eat10"/);
   assert.match(html, /navbar-nav ms-auto align-items-lg-center/);
   assert.match(html, /Kidson<span style="font-family:var\(--font-serif-tc\)/);
   assert.match(html, /https:\/\/blog\.example\/articles\.html/);
@@ -90,7 +90,7 @@ test("renders article HTML, safe metadata, and the canonical legacy URL", async 
   assert.match(html, /<p>Trusted article body<\/p>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/blog\.example\/article-1-control-sugar\.html">/);
   assert.match(html, /營養評估/);
-  assert.match(html, /href="\/mna\.html"/);
+  assert.match(html, /href="\/mna"/);
   assert.match(html, /navbar-nav ms-auto align-items-lg-center/);
   assert.match(html, /Kidson<span style="font-family:var\(--font-serif-tc\)/);
   assert.doesNotMatch(html, /<script>alert/);
@@ -133,7 +133,9 @@ test("publishes a D1-backed sitemap and matching robots directive", async () => 
   const xml = await sitemap.text();
 
   assert.equal(sitemap.headers.get("content-type"), "application/xml; charset=utf-8");
-  assert.equal((xml.match(/<loc>/g) ?? []).length, 3);
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 21);
+  assert.match(xml, /https:\/\/blog\.example\/tdee<\/loc>/);
+  assert.match(xml, /https:\/\/blog\.example\/fodmap<\/loc>/);
   assert.match(xml, /https:\/\/blog\.example\/article-1-control-sugar\.html/);
   assert.match(xml, /https:\/\/blog\.example\/article-2-eating-out\.html/);
   assert.match(await robots.text(), /Sitemap: https:\/\/blog\.example\/sitemap\.xml/);

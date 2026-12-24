@@ -13,21 +13,22 @@
 
 ## 核心頁面
 - [首頁｜個人化營養諮詢與經歷總覽](https://profile.kidsondietitian.com/): 服務介紹、線上諮詢流程、資歷與常見問題。
-- [服務方案與價格](https://profile.kidsondietitian.com/services_info.html): 單次諮詢、多次追蹤方案與飲食分析服務說明。
-- [關於 Kidson 營養師](https://profile.kidsondietitian.com/about.html): 完整臨床經歷、學歷與專業證照清單。
-- [預約線上營養諮詢](https://profile.kidsondietitian.com/contact.html): 線上預約表單、LINE 官方帳號與聯絡信箱（kidson7911@gmail.com）。
+- [服務方案與價格](https://profile.kidsondietitian.com/services_info): 單次諮詢、多次追蹤方案與飲食分析服務說明。
+- [關於 Kidson 營養師](https://profile.kidsondietitian.com/about): 完整臨床經歷、學歷與專業證照清單。
+- [預約線上營養諮詢](https://profile.kidsondietitian.com/contact): 線上預約表單、LINE 官方帳號與聯絡信箱（kidson7911@gmail.com）。
 - [營養衛教文章專欄](https://profile.kidsondietitian.com/articles.html): 涵蓋減脂控糖、外食技巧、IDDSI 飲食質地分級、護腎飲食紅黃綠燈等臨床衛教文章。
 
 ## 免費互動式營養評估工具（Interactive Tools）
-- [TDEE 與台灣「我的餐盤」六大類份量計算機](https://profile.kidsondietitian.com/tdee.html): 採用 Mifflin-St Jeor 公式計算 BMR/TDEE，支援 211 餐盤、我的餐盤、低碳飲食等模式，並直接換算成台灣碗、掌心、拳頭、茶匙六大類份量與減脂/增肌/控糖/銀髮抗肌少蛋白質係數。
-- [產孕婦飲食建議與妊娠糖尿病（GDM）計算機](https://profile.kidsondietitian.com/maternal.html): 依懷孕週數自動判別第 1/2/3 孕期或哺乳期，依台灣 DRIs 第八版與 IOM 孕期增重指引計算每日熱量、三大營養素、六大類食物份量、每週建議增重速度，支援妊娠糖尿病（GDM）3 正餐＋3 點心控糖醣份表與高齡產婦（≥34 歲）照護提醒。
-- [保健品防護與規劃員（用藥衝突與 TFDA 上限檢查）](https://profile.kidsondietitian.com/supplement-planner.html): 輸入慢性病處方藥（Warfarin、Statin、甲狀腺藥、PPI、降血糖藥等）與手邊保健食品，即時產出紅燈禁忌、黃燈錯開提醒、台灣 TFDA 每日上限重疊檢查與早/中/晚/睡前不打架吃法時間表。
-- [台灣食品資料庫餐點熱量與營養素分析](https://profile.kidsondietitian.com/meal-analysis.html): 整合衛福部食藥署（TFDA）食品營養成分資料庫，即時計算整餐總熱量、三大營養素、礦物質、維生素與胺基酸組成，並支援 CSV 匯出。
-- [保健食品個人化推薦測驗](https://profile.kidsondietitian.com/quiz.html): 依生活型態與健康目標篩選適合的營養補充建議。
-- [兒童生長曲線、熱量與六大類份量計算](https://profile.kidsondietitian.com/growth.html): 依 0–20 歲年齡、性別、身高、體重與活動量對照 WHO/CDC 生長百分位，並依台灣 DRIs 第八版與 IOM EER 計算每日建議熱量、三大營養素、飲水量與台灣六大類食物份量（0–12 個月自動切換為嬰兒奶量與副食品階段指南）。
-- [吞嚥困難風險評估（EAT-10）與 IDDSI 分級指南](https://profile.kidsondietitian.com/eat10.html): 國際標準 EAT-10 吞嚥評估量表與互動式 IDDSI 0–7 級飲食質地說明。
-- [迷你營養評估（MNA）](https://profile.kidsondietitian.com/mna.html): 針對長輩與居家照護族群的營養不良風險快篩。
-- [肌少症風險快篩（SARC-F）](https://profile.kidsondietitian.com/sarcf.html): 國際肌少症自我評估量表與增肌抗肌少飲食建議。
+- [TDEE 與台灣「我的餐盤」六大類份量計算機](https://profile.kidsondietitian.com/tdee): 採用 Mifflin-St Jeor 公式計算 BMR/TDEE，支援 211 餐盤、我的餐盤、低碳飲食等模式，並直接換算成台灣碗、掌心、拳頭、茶匙六大類份量與減脂/增肌/控糖/銀髮抗肌少蛋白質係數。
+- [產孕婦飲食建議與妊娠糖尿病（GDM）計算機](https://profile.kidsondietitian.com/maternal): 依懷孕週數自動判別第 1/2/3 孕期或哺乳期，依台灣 DRIs 第八版與 IOM 孕期增重指引計算每日熱量、三大營養素、六大類食物份量、每週建議增重速度，支援妊娠糖尿病（GDM）3 正餐＋3 點心控糖醣份表與高齡產婦（≥34 歲）照護提醒。
+- [台灣低 FODMAP 食物檢查互動清單 × 三階段追蹤表](https://profile.kidsondietitian.com/fodmap): 針對大腸激躁症（IBS）與飯後脹氣外食族，收錄 108 種台灣食材與超商外食紅黃綠燈份量切點（蔥白 vs 蔥綠、板豆腐 vs 嫩豆腐、烤地瓜、無糖豆漿、益生菌菊苣纖維陷阱），即時偵測本餐 FODMAP 疊加效應與一鍵替代，並內建 Rome IV 5 項消化道警訊快篩與 Monash 三階段個人護照。
+- [保健品防護與規劃員（用藥衝突與 TFDA 上限檢查）](https://profile.kidsondietitian.com/supplement-planner): 輸入慢性病處方藥（Warfarin、Statin、甲狀腺藥、PPI、降血糖藥等）與手邊保健食品，即時產出紅燈禁忌、黃燈錯開提醒、台灣 TFDA 每日上限重疊檢查與早/中/晚/睡前不打架吃法時間表。
+- [台灣食品資料庫餐點熱量與營養素分析](https://profile.kidsondietitian.com/meal-analysis): 整合衛福部食藥署（TFDA）食品營養成分資料庫，即時計算整餐總熱量、三大營養素、礦物質、維生素與胺基酸組成，並支援 CSV 匯出。
+- [保健食品個人化推薦測驗](https://profile.kidsondietitian.com/quiz): 依生活型態與健康目標篩選適合的營養補充建議。
+- [兒童生長曲線、熱量與六大類份量計算](https://profile.kidsondietitian.com/growth): 依 0–20 歲年齡、性別、身高、體重與活動量對照 WHO/CDC 生長百分位，並依台灣 DRIs 第八版與 IOM EER 計算每日建議熱量、三大營養素、飲水量與台灣六大類食物份量（0–12 個月自動切換為嬰兒奶量與副食品階段指南）。
+- [吞嚥困難風險評估（EAT-10）與 IDDSI 分級指南](https://profile.kidsondietitian.com/eat10): 國際標準 EAT-10 吞嚥評估量表與互動式 IDDSI 0–7 級飲食質地說明。
+- [迷你營養評估（MNA）](https://profile.kidsondietitian.com/mna): 針對長輩與居家照護族群的營養不良風險快篩。
+- [肌少症風險快篩（SARC-F）](https://profile.kidsondietitian.com/sarcf): 國際肌少症自我評估量表與增肌抗肌少飲食建議。
 
 ## 引用與授權說明
 - 本站工具計算結果與衛教文章僅供一般健康管理與營養衛教參考，不可取代醫師診斷或臨床治療處方。

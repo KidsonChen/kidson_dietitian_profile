@@ -25,13 +25,17 @@
     'sarcf.html': { toolId: 't07_sarcf', toolName: 'SARC-F 肌少症風險快篩' },
     'maternal.html': { toolId: 't08_maternal_nutrition', toolName: '產孕婦飲食建議' },
     'meal-analysis.html': { toolId: 't09_meal_analysis', toolName: '餐點營養分析' },
+    'fodmap.html': { toolId: 't10_fodmap_checker', toolName: '台灣低 FODMAP 食物清單與三階段追蹤' },
     'contact.html': { toolId: 'booking_contact', toolName: '營養諮詢預約頁' }
   };
 
   function getPageFilename(pathname) {
     var path = String(pathname || (root.location && root.location.pathname) || '');
-    var clean = path.split('?')[0].split('#')[0];
+    var clean = path.split('?')[0].split('#')[0].replace(/\/+$/, '');
     var seg = clean.split('/').pop() || 'index.html';
+    if (seg && seg.indexOf('.') === -1) {
+      seg = seg + '.html';
+    }
     return seg || 'index.html';
   }
 
@@ -183,7 +187,7 @@
       // 2) LINE@ 或預約諮詢（contact.html）CTA 點擊事件
       var href = target.getAttribute('href') || '';
       var isLineLink = /lin\.ee|line\.me/i.test(href);
-      var isBookingLink = /(?:^|\/)contact\.html(?:[?#]|$)/i.test(href) && getPageFilename() !== 'contact.html';
+      var isBookingLink = /(?:^|\/)contact(?:\.html)?(?:[?#]|$)/i.test(href) && getPageFilename() !== 'contact.html';
       var explicitCta = target.dataset.gaCta;
       if (isLineLink || isBookingLink || explicitCta === 'line' || explicitCta === 'booking') {
         var placement = target.dataset.gaPlacement ||

@@ -47,22 +47,23 @@ function textResponse(request, content, contentType) {
 
 const STATIC_SITEMAP_PAGES = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
-  { path: "/services_info.html", priority: "0.9", changefreq: "monthly" },
-  { path: "/contact.html", priority: "0.9", changefreq: "monthly" },
-  { path: "/about.html", priority: "0.8", changefreq: "monthly" },
-  { path: "/tdee.html", priority: "0.9", changefreq: "monthly" },
-  { path: "/maternal.html", priority: "0.9", changefreq: "monthly" },
-  { path: "/meal-analysis.html", priority: "0.9", changefreq: "monthly" },
-  { path: "/supplement-planner.html", priority: "0.9", changefreq: "monthly" },
-  { path: "/quiz.html", priority: "0.8", changefreq: "monthly" },
-  { path: "/growth.html", priority: "0.8", changefreq: "monthly" },
-  { path: "/eat10.html", priority: "0.8", changefreq: "monthly" },
-  { path: "/mna.html", priority: "0.8", changefreq: "monthly" },
-  { path: "/sarcf.html", priority: "0.8", changefreq: "monthly" },
-  { path: "/service_1.html", priority: "0.7", changefreq: "monthly" },
-  { path: "/service_2.html", priority: "0.7", changefreq: "monthly" },
-  { path: "/service_3.html", priority: "0.7", changefreq: "monthly" },
-  { path: "/service_4.html", priority: "0.7", changefreq: "monthly" },
+  { path: "/services_info", priority: "0.9", changefreq: "monthly" },
+  { path: "/contact", priority: "0.9", changefreq: "monthly" },
+  { path: "/about", priority: "0.8", changefreq: "monthly" },
+  { path: "/tdee", priority: "0.9", changefreq: "monthly" },
+  { path: "/maternal", priority: "0.9", changefreq: "monthly" },
+  { path: "/fodmap", priority: "0.9", changefreq: "monthly" },
+  { path: "/meal-analysis", priority: "0.9", changefreq: "monthly" },
+  { path: "/supplement-planner", priority: "0.9", changefreq: "monthly" },
+  { path: "/quiz", priority: "0.8", changefreq: "monthly" },
+  { path: "/growth", priority: "0.8", changefreq: "monthly" },
+  { path: "/eat10", priority: "0.8", changefreq: "monthly" },
+  { path: "/mna", priority: "0.8", changefreq: "monthly" },
+  { path: "/sarcf", priority: "0.8", changefreq: "monthly" },
+  { path: "/service_1", priority: "0.7", changefreq: "monthly" },
+  { path: "/service_2", priority: "0.7", changefreq: "monthly" },
+  { path: "/service_3", priority: "0.7", changefreq: "monthly" },
+  { path: "/service_4", priority: "0.7", changefreq: "monthly" },
 ];
 
 function renderSitemap(articles, origin) {
@@ -265,6 +266,10 @@ export default {
     if (!env.ARTICLES_DB) {
       console.error("ARTICLES_DB binding is not configured");
       return errorResponse(request, 500, "Blog database is not configured.");
+    }
+
+    if (pathname === "/articles" || pathname === "/articles/") {
+      return Response.redirect(`${url.origin}/articles.html`, 301);
     }
 
     if (isIndex) {
