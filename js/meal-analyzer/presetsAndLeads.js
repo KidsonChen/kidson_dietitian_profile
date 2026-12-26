@@ -91,6 +91,40 @@ const PRESET_MEALS = {
             aminoAcids: { total: 16500, asp: 1920, ser: 890, glu: 3250, pro: 860, gly: 710, ala: 730, val: 820, met: 225, ile: 790, leu: 1340, tyr: 610, phe: 860, lys: 1050, his: 440, arg: 1250, trp: 215 }
           }
         }
+      },
+      {
+        query: '大豆油',
+        preferredId: 'M1100101',
+        matchTerms: ['大豆油', '沙拉油'],
+        servingG: 15,
+        fallback: {
+          id: 'M1100101',
+          category: '油脂類',
+          name: '大豆油（烹調用油）',
+          alias: '黃豆油,沙拉油',
+          per100g: {
+            calories: 883.9, protein: 0.0, fat: 100.0, carbs: 0.0, fiber: 0.0, sugar: 0.0,
+            sodium: 0, potassium: 0, calcium: 0, iron: 0, zinc: 0, phosphorus: 0,
+            vitaminA: 0, vitaminC: 0, cholesterol: 0,
+            aminoAcids: { total: 0, asp: 0, ser: 0, glu: 0, pro: 0, gly: 0, ala: 0, val: 0, met: 0, ile: 0, leu: 0, tyr: 0, phe: 0, lys: 0, his: 0, arg: 0, trp: 0 }
+          }
+        }
+      },
+      {
+        query: null,
+        servingG: 2,
+        fallback: {
+          id: 'preset_table_salt',
+          category: '調味料及香辛料類',
+          name: '食鹽（烹調用鹽）',
+          alias: '精鹽,鹽巴',
+          per100g: {
+            calories: 0, protein: 0, fat: 0, carbs: 0, fiber: 0, sugar: 0,
+            sodium: 38758, potassium: 8, calcium: 24, iron: 0.3, zinc: 0.1, phosphorus: 0,
+            vitaminA: 0, vitaminC: 0, cholesterol: 0,
+            aminoAcids: { total: 0, asp: 0, ser: 0, glu: 0, pro: 0, gly: 0, ala: 0, val: 0, met: 0, ile: 0, leu: 0, tyr: 0, phe: 0, lys: 0, his: 0, arg: 0, trp: 0 }
+          }
+        }
       }
     ]
   },
@@ -247,8 +281,12 @@ const PRESET_MEALS = {
 /**
  * 從搜尋結果挑出資料最完整且符合關鍵字的 TFDA 食材
  */
-function pickBestPresetFood(rows, matchTerms) {
+function pickBestPresetFood(rows, matchTerms, preferredId) {
   if (!Array.isArray(rows) || rows.length === 0) return null;
+  if (preferredId) {
+    const exact = rows.find(r => String(r.id) === String(preferredId));
+    if (exact) return toFoodItem(exact);
+  }
   const microKeys = ['sodium', 'potassium', 'calcium', 'iron', 'zinc', 'phosphorus', 'vitaminA', 'vitaminC'];
 
   const candidates = rows.map(toFoodItem).map(food => {
@@ -286,10 +324,10 @@ async function loadPresetMeal(presetId, triggerBtn) {
   try {
     const resolvedItems = await Promise.all(
       preset.items.map(async (item) => {
-        if (typeof supabaseClient !== 'undefined' && supabaseClient && typeof searchFoods === 'function') {
+        if (item.query && typeof supabaseClient !== 'undefined' && supabaseClient && typeof searchFoods === 'function') {
           try {
             const rows = await searchFoods(item.query);
-            const matched = pickBestPresetFood(rows, item.matchTerms);
+            const matched = pickBestPresetFood(rows, item.matchTerms, item.preferredId);
             if (matched) {
               return { food: matched, servingG: item.servingG, defaultServingG: item.servingG };
             }
