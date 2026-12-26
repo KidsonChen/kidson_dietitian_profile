@@ -1,0 +1,323 @@
+/* ============================================================
+   共用名單收集（Email）＋ 社群導流（FB / LINE）卡片樣式
+   供 /tdee、/fodmap、/maternal 等工具頁共用（Clinical Botanical）
+   ============================================================ */
+.ma-lead-card {
+  margin-top: 1.5rem;
+  padding: clamp(1.2rem, 2.4vw, 1.65rem);
+  background: #F7F9F5;
+  border: 1px solid #D3DFD2;
+  border-top: 3px solid var(--pine);
+  border-radius: var(--radius-lg);
+}
+
+.ma-lead-head {
+  margin-bottom: 1rem;
+}
+
+.ma-lead-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--pine-2);
+  margin-bottom: 0.35rem;
+}
+
+.ma-lead-head h3 {
+  font-family: var(--font-serif-tc);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.4rem;
+}
+
+.ma-lead-head p {
+  font-size: 0.87rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.ma-lead-meal-badge {
+  margin-top: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: #E7F1EA;
+  border: 1px solid #C2DAC9;
+  color: var(--pine);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.ma-lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.ma-lead-field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.ma-goal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ma-goal-chip {
+  border: 1px solid #C6D4C7;
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius-full);
+  padding: 0.32rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ma-goal-chip:hover {
+  border-color: var(--pine-2);
+  color: var(--pine);
+}
+
+.ma-goal-chip.is-selected {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #fff;
+}
+
+.ma-lead-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.ma-lead-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.ma-lead-field input {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid #C8D3C9;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.92rem;
+  min-height: 42px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ma-lead-field input:focus {
+  border-color: var(--pine-2);
+  box-shadow: 0 0 0 3px rgba(43, 97, 80, 0.12);
+}
+
+/* 隱藏蜜罐欄位（螢幕閱讀器與使用者皆不可見） */
+.ma-hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ma-lead-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  cursor: pointer;
+  margin: 0;
+}
+
+.ma-lead-consent input[type="checkbox"] {
+  margin-top: 0.18rem;
+  accent-color: var(--pine);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ma-lead-msg {
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.ma-lead-msg.is-error {
+  background: #FFF2F1;
+  border: 1px solid #F0B8B3;
+  color: #A62B23;
+}
+
+.ma-lead-msg.is-ok {
+  background: #E8F4EC;
+  border: 1px solid #B7DBC3;
+  color: var(--pine);
+}
+
+.ma-lead-submit-btn {
+  padding: 0.72rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.ma-lead-success {
+  padding: 1rem 1.1rem;
+  background: #ECF5EE;
+  border: 1px solid #BAD7C2;
+  border-radius: var(--radius-md);
+}
+
+.ma-lead-success-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--pine);
+  margin-bottom: 0.35rem;
+}
+
+.ma-lead-success p {
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.ma-lead-unlock-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ma-lead-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.15rem 0 0.85rem;
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+.ma-lead-divider::before,
+.ma-lead-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #D5E0D5;
+}
+
+.ma-social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.ma-social-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  background: #fff;
+  border: 1.5px solid #D1DDD2;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.ma-social-btn i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.ma-social-btn strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.ma-social-btn span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin-top: 0.12rem;
+}
+
+.ma-social-btn--fb i {
+  background: #E8F0FE;
+  color: #1877F2;
+}
+
+.ma-social-btn--fb:hover {
+  border-color: #1877F2;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(24, 119, 242, 0.12);
+}
+
+.ma-social-btn--line i {
+  background: #E6F8EB;
+  color: #06C755;
+}
+
+.ma-social-btn--line:hover {
+  border-color: #06C755;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(6, 199, 85, 0.12);
+}
+
+.ma-lead-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #DDE6DD;
+  font-size: 0.82rem;
+}
+
+.ma-lead-foot-links a {
+  color: var(--pine);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ma-lead-foot-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .ma-lead-inputs,
+  .ma-social-grid {
+    grid-template-columns: 1fr;
+  }
+}
