@@ -10,6 +10,7 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": [
+      "/api/leads",
       "/articles",
       "/articles.html",
       "/articles/*",

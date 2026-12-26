@@ -184,22 +184,35 @@
         return;
       }
 
-      // 2) LINE@ 或預約諮詢（contact.html）CTA 點擊事件
+      // 2) LINE@、預約諮詢（contact.html）或社群導流（FB / IG）CTA 點擊事件
       var href = target.getAttribute('href') || '';
       var isLineLink = /lin\.ee|line\.me/i.test(href);
       var isBookingLink = /(?:^|\/)contact(?:\.html)?(?:[?#]|$)/i.test(href) && getPageFilename() !== 'contact.html';
+      var isFacebookLink = /facebook\.com|fb\.me/i.test(href);
+      var isInstagramLink = /instagram\.com/i.test(href);
       var explicitCta = target.dataset.gaCta;
+      var placement = target.dataset.gaPlacement ||
+        (target.closest('footer') ? 'footer'
+          : (target.closest('nav') ? 'navbar'
+            : (target.closest('.eeat-card') ? 'eeat_author_card' : 'page_body')));
+      var ctaText = (target.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+
       if (isLineLink || isBookingLink || explicitCta === 'line' || explicitCta === 'booking') {
-        var placement = target.dataset.gaPlacement ||
-          (target.closest('footer') ? 'footer'
-            : (target.closest('nav') ? 'navbar'
-              : (target.closest('.eeat-card') ? 'eeat_author_card' : 'page_body')));
-        var ctaText = (target.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
         sendEvent('cta_line_click', {
           event_category: 'conversion',
           tool_id: toolId,
           tool_name: toolName,
           cta_type: (isLineLink || explicitCta === 'line') ? 'line_official' : 'booking_consultation',
+          cta_placement: placement,
+          cta_text: ctaText,
+          link_url: href
+        });
+      } else if (isFacebookLink || isInstagramLink || explicitCta === 'facebook' || explicitCta === 'instagram') {
+        sendEvent('cta_social_click', {
+          event_category: 'conversion',
+          tool_id: toolId,
+          tool_name: toolName,
+          cta_type: (isFacebookLink || explicitCta === 'facebook') ? 'facebook_page' : 'instagram_profile',
           cta_placement: placement,
           cta_text: ctaText,
           link_url: href

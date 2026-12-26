@@ -126,13 +126,121 @@ function exportCSV(foodList) {
 }
 
 /**
- * 綁定匯出按鈕事件
+ * 產生適合貼到 FB 私訊 / LINE / 備忘錄的本餐營養文字摘要
+ * @param {Array} foodList - FoodListItem 陣列
+ * @returns {string}
+ */
+function buildMealSummaryText(foodList) {
+  if (!foodList || foodList.length === 0) return '';
+  const total = calcTotal(foodList);
+  const cKcal = (total.carbs || 0) * 4;
+  const pKcal = (total.protein || 0) * 4;
+  const fKcal = (total.fat || 0) * 9;
+  const sumK = cKcal + pKcal + fKcal;
+  const pctC = sumK > 0 ? Math.round((cKcal / sumK) * 100) : 0;
+  const pctP = sumK > 0 ? Math.round((pKcal / sumK) * 100) : 0;
+  const pctF = sumK > 0 ? Math.max(0, 100 - pctC - pctP) : 0;
+
+  const itemsLine = foodList
+    .map(item => `${item.food.name} ${item.servingG}g`)
+    .join('、');
+
+  const lines = [
+    '【我的餐點營養分析｜Kidson 營養師】',
+    `🍽️ 本餐食材：${itemsLine}`,
+    `🔥 總熱量：${total.calories} kcal`,
+    `📊 三大營養素：碳水 ${total.carbs}g (${pctC}%)｜蛋白質 ${total.protein}g (${pctP}%)｜脂肪 ${total.fat}g (${pctF}%)`,
+    `🥗 膳食纖維：${total.fiber}g｜🧂 鈉：${total.sodium} mg｜🍌 鉀：${total.potassium} mg`,
+    '👉 免費餐點分析工具：https://profile.kidsondietitian.com/meal-analysis'
+  ];
+  return lines.join('\n');
+}
+
+/**
+ * 產生精簡單行摘要供 Email 名單附帶紀錄（上限 300 字）
+ * @param {Array} foodList
+ * @returns {string}
+ */
+function buildCompactLeadMealSummary(foodList) {
+  if (!foodList || foodList.length === 0) return '';
+  const total = calcTotal(foodList);
+  const items = foodList.map(i => `${i.food.name}${i.servingG}g`).join('、');
+  return `${total.calories}kcal(P:${total.protein}g/C:${total.carbs}g/F:${total.fat}g/Na:${total.sodium}mg)｜${items}`.slice(0, 300);
+}
+
+/**
+ * 一鍵複製本餐營養摘要至剪貼簿
+ * @param {Array} foodList
+ */
+async function copyMealSummary(foodList) {
+  if (!foodList || foodList.length === 0) {
+    showToast('請先加入食物或點選上方套餐範例');
+    return;
+  }
+
+  const text = buildMealSummaryText(foodList);
+  let copied = false;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch (_) {
+      copied = false;
+    }
+  }
+
+  if (!copied) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch (_) {
+      copied = false;
+    }
+    document.body.removeChild(ta);
+  }
+
+  if (copied) {
+    showToast('已複製本餐摘要！可直接貼到 FB 私訊或 LINE 討論');
+    const copyBtn = document.getElementById('btn-copy-summary');
+    if (copyBtn) {
+      const origHtml = copyBtn.innerHTML;
+      copyBtn.innerHTML = '<i class="fas fa-check me-1"></i>已複製摘要';
+      setTimeout(() => { copyBtn.innerHTML = origHtml; }, 2200);
+    }
+    if (window.MealAnalyzerTracker) {
+      const total = calcTotal(foodList);
+      window.MealAnalyzerTracker.trackShare('copy_summary', {
+        food_count: foodList.length,
+        total_kcal: Math.round(total.calories || 0)
+      });
+    }
+  } else {
+    showToast('複製失敗，請改用截圖或匯出 CSV');
+  }
+}
+
+/**
+ * 綁定匯出與複製按鈕事件
  */
 function bindExportEvents() {
   const exportBtn = document.getElementById('btn-export-csv');
   if (exportBtn) {
     exportBtn.addEventListener('click', () => {
       exportCSV(AppState.foodList);
+    });
+  }
+
+  const copyBtn = document.getElementById('btn-copy-summary');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      copyMealSummary(AppState.foodList);
     });
   }
 }

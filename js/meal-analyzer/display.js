@@ -75,6 +75,8 @@ function renderDisplay(total, details) {
   const container = document.getElementById('nutrition-display');
   const emptyEl   = document.getElementById('nutrition-empty');
   const exportBtn = document.getElementById('btn-export-csv');
+  const copyBtn   = document.getElementById('btn-copy-summary');
+  const leadBadge = document.getElementById('lead-meal-badge');
 
   if (!container) return;
 
@@ -83,12 +85,19 @@ function renderDisplay(total, details) {
     container.style.display = 'none';
     if (emptyEl) emptyEl.style.display = 'block';
     if (exportBtn) exportBtn.disabled = true;
+    if (copyBtn) copyBtn.disabled = true;
+    if (leadBadge) leadBadge.style.display = 'none';
     return;
   }
 
   container.style.display = 'block';
   if (emptyEl) emptyEl.style.display = 'none';
   if (exportBtn) exportBtn.disabled = false;
+  if (copyBtn) copyBtn.disabled = false;
+  if (leadBadge) {
+    leadBadge.textContent = `將自動附帶本餐分析（${total.calories} kcal｜蛋白質 ${total.protein}g）`;
+    leadBadge.style.display = 'inline-flex';
+  }
 
   // 渲染總熱量（視覺突出）
   const caloriesEl = document.getElementById('total-calories');

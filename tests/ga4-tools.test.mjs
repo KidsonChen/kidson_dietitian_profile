@@ -129,4 +129,12 @@ test("verifies all active site pages and tool pages include GA4 G-0JX194EGE5 and
   assert.match(tdeeHtml, /trackComplete/);
   assert.match(tdeeHtml, /trackShare\('copy_text'/);
   assert.match(tdeeHtml, /data-ga-cta="line"/);
+
+  const mealHtml = await readFile(path.join(ROOT, "meal-analysis.html"), "utf8");
+  assert.match(mealHtml, /property="og:url"\s+content="https:\/\/profile\.kidsondietitian\.com\/meal-analysis"/);
+  assert.equal((mealHtml.match(/class="preset-meal-btn"/g) ?? []).length, 3);
+  assert.match(mealHtml, /id="btn-copy-summary"/);
+  assert.match(mealHtml, /id="meal-lead-form"/);
+  assert.match(mealHtml, /data-ga-cta="facebook"/);
+  assert.match(mealHtml, /data-ga-cta="line"/);
 });

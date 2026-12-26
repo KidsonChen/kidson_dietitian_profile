@@ -21,7 +21,9 @@ const article = {
 };
 
 function createEnvironment(articles = [article]) {
+  const insertedLeads = [];
   return {
+    insertedLeads,
     ASSETS: {
       async fetch(request) {
         const path = new URL(request.url).pathname;
@@ -39,10 +41,15 @@ function createEnvironment(articles = [article]) {
     ARTICLES_DB: {
       prepare(query) {
         return {
-          bind(slug) {
+          bind(...params) {
             return {
               async first() {
+                const slug = params[0];
                 return articles.find((item) => item.slug === slug && item.is_published) ?? null;
+              },
+              async run() {
+                insertedLeads.push({ query, params });
+                return { success: true };
               },
             };
           },
@@ -155,4 +162,89 @@ test("allows HEAD for blog pages and rejects other write methods", async () => {
   assert.equal(head.status, 200);
   assert.equal(await head.text(), "");
   assert.equal(post.status, 405);
+});
+
+test("POST /api/leads validates input, blocks GET and cross-origin, honors honeypot, and stores parameterized leads", async () => {
+  const env = createEnvironment();
+
+  // 1) Never expose stored leads via GET
+  const getRes = await worker.fetch(new Request("https://blog.example/api/leads", { method: "GET" }), env);
+  assert.equal(getRes.status, 405);
+
+  // 2) Reject cross-origin requests
+  const corsRes = await worker.fetch(
+    new Request("https://blog.example/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://evil.example" },
+      body: JSON.stringify({ email: "user@example.com", consent_marketing: true }),
+    }),
+    env
+  );
+  assert.equal(corsRes.status, 403);
+
+  // 3) Reject missing consent or invalid email
+  const noConsentRes = await worker.fetch(
+    new Request("https://blog.example/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://blog.example" },
+      body: JSON.stringify({ email: "user@example.com", consent_marketing: false }),
+    }),
+    env
+  );
+  assert.equal(noConsentRes.status, 400);
+
+  const badEmailRes = await worker.fetch(
+    new Request("https://blog.example/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://blog.example" },
+      body: JSON.stringify({ email: "not-an-email", consent_marketing: true }),
+    }),
+    env
+  );
+  assert.equal(badEmailRes.status, 400);
+
+  // 4) Honeypot silently returns 200 without writing to D1
+  const botRes = await worker.fetch(
+    new Request("https://blog.example/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://blog.example" },
+      body: JSON.stringify({
+        email: "bot@example.com",
+        consent_marketing: true,
+        website: "https://spam.example",
+      }),
+    }),
+    env
+  );
+  assert.equal(botRes.status, 200);
+  assert.equal(env.insertedLeads.length, 0);
+
+  // 5) Valid lead persists with normalized email and allowlisted goal_tag
+  const okRes = await worker.fetch(
+    new Request("https://blog.example/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://blog.example" },
+      body: JSON.stringify({
+        email: "  TestUser@Example.COM ",
+        display_name: "小明",
+        goal_tag: "外食減脂控糖",
+        source_page: "/meal-analysis",
+        utm_source: "fb",
+        utm_medium: "paid",
+        utm_campaign: "meal_analysis_v1",
+        utm_content: "ad_a",
+        meal_summary: "480kcal(P:38g)",
+        consent_marketing: true,
+      }),
+    }),
+    env
+  );
+  assert.equal(okRes.status, 201);
+  const okJson = await okRes.json();
+  assert.equal(okJson.ok, true);
+  assert.equal(env.insertedLeads.length, 1);
+  assert.equal(env.insertedLeads[0].params[0], "testuser@example.com");
+  assert.equal(env.insertedLeads[0].params[1], "小明");
+  assert.equal(env.insertedLeads[0].params[2], "外食減脂控糖");
+  assert.equal(env.insertedLeads[0].params[4], "fb");
 });

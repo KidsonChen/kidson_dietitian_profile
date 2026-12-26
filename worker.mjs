@@ -234,10 +234,166 @@ function errorResponse(request, status, message) {
   });
 }
 
+const MAX_LEAD_BODY_BYTES = 4096;
+const LEAD_EMAIL_REGEX = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/;
+const ALLOWED_LEAD_GOALS = new Set([
+  "外食減脂控糖",
+  "增肌算蛋白質",
+  "三高／腎臟控鈉",
+  "日常營養紀錄",
+  "其他",
+]);
+
+function jsonResponse(status, payload) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+    },
+  });
+}
+
+function sanitizeLeadText(value, maxLen) {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, maxLen);
+}
+
+function isAllowedLeadOrigin(request, url) {
+  const secFetchSite = request.headers.get("sec-fetch-site");
+  if (secFetchSite && secFetchSite === "cross-site") {
+    return false;
+  }
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  if (origin === url.origin) return true;
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+}
+
+async function handleLeadSubmission(request, env, url) {
+  if (request.method !== "POST") {
+    return jsonResponse(405, { ok: false, error: "Method Not Allowed" });
+  }
+  if (!isAllowedLeadOrigin(request, url)) {
+    return jsonResponse(403, { ok: false, error: "Forbidden origin" });
+  }
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return jsonResponse(415, { ok: false, error: "Unsupported Media Type" });
+  }
+  const declaredLen = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLen) && declaredLen > MAX_LEAD_BODY_BYTES) {
+    return jsonResponse(413, { ok: false, error: "請求內容過長" });
+  }
+
+  let rawBody;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return jsonResponse(400, { ok: false, error: "無法讀取送出資料" });
+  }
+  if (new TextEncoder().encode(rawBody).length > MAX_LEAD_BODY_BYTES) {
+    return jsonResponse(413, { ok: false, error: "請求內容過長" });
+  }
+
+  let body;
+  try {
+    body = JSON.parse(rawBody);
+  } catch {
+    return jsonResponse(400, { ok: false, error: "資料格式錯誤" });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return jsonResponse(400, { ok: false, error: "資料格式錯誤" });
+  }
+
+  // 蜜罐欄位：機器人填寫時靜默回應成功，不寫入資料庫
+  if (typeof body.website === "string" && body.website.trim().length > 0) {
+    return jsonResponse(200, { ok: true, message: "已收到您的訂閱申請！" });
+  }
+
+  if (body.consent_marketing !== true) {
+    return jsonResponse(400, { ok: false, error: "請先勾選同意接收免費攻略與營養衛教資訊。" });
+  }
+
+  const email = sanitizeLeadText(body.email, 120).toLowerCase();
+  if (!email || !LEAD_EMAIL_REGEX.test(email)) {
+    return jsonResponse(400, { ok: false, error: "請輸入有效的電子信箱格式。" });
+  }
+
+  const displayName = sanitizeLeadText(body.display_name, 40);
+  const rawGoal = sanitizeLeadText(body.goal_tag, 40);
+  const goalTag = ALLOWED_LEAD_GOALS.has(rawGoal) ? rawGoal : "";
+  const rawSourcePage = sanitizeLeadText(body.source_page, 64);
+  const sourcePage = /^\/[a-z0-9/_-]{0,60}$/i.test(rawSourcePage)
+    ? rawSourcePage
+    : "/meal-analysis";
+  const utmSource = sanitizeLeadText(body.utm_source, 80);
+  const utmMedium = sanitizeLeadText(body.utm_medium, 80);
+  const utmCampaign = sanitizeLeadText(body.utm_campaign, 80);
+  const utmContent = sanitizeLeadText(body.utm_content, 80);
+  const mealSummary = sanitizeLeadText(body.meal_summary, 350);
+
+  if (!env.ARTICLES_DB) {
+    console.error("ARTICLES_DB binding is not configured for lead capture");
+    return jsonResponse(500, { ok: false, error: "目前系統忙碌中，請稍後再試。" });
+  }
+
+  try {
+    await env.ARTICLES_DB.prepare(
+      `INSERT INTO marketing_leads (
+        email, display_name, goal_tag, source_page,
+        utm_source, utm_medium, utm_campaign, utm_content,
+        meal_summary, consent_marketing, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, datetime('now'), datetime('now'))
+      ON CONFLICT(email) DO UPDATE SET
+        display_name = CASE WHEN excluded.display_name != '' THEN excluded.display_name ELSE marketing_leads.display_name END,
+        goal_tag = CASE WHEN excluded.goal_tag != '' THEN excluded.goal_tag ELSE marketing_leads.goal_tag END,
+        source_page = excluded.source_page,
+        utm_source = CASE WHEN excluded.utm_source != '' THEN excluded.utm_source ELSE marketing_leads.utm_source END,
+        utm_medium = CASE WHEN excluded.utm_medium != '' THEN excluded.utm_medium ELSE marketing_leads.utm_medium END,
+        utm_campaign = CASE WHEN excluded.utm_campaign != '' THEN excluded.utm_campaign ELSE marketing_leads.utm_campaign END,
+        utm_content = CASE WHEN excluded.utm_content != '' THEN excluded.utm_content ELSE marketing_leads.utm_content END,
+        meal_summary = CASE WHEN excluded.meal_summary != '' THEN excluded.meal_summary ELSE marketing_leads.meal_summary END,
+        consent_marketing = 1,
+        updated_at = datetime('now')`
+    )
+      .bind(
+        email,
+        displayName,
+        goalTag,
+        sourcePage,
+        utmSource,
+        utmMedium,
+        utmCampaign,
+        utmContent,
+        mealSummary
+      )
+      .run();
+
+    return jsonResponse(201, {
+      ok: true,
+      message: "訂閱成功！免費《台灣外食挑菜攻略》已為您解鎖。",
+    });
+  } catch {
+    console.error("Failed to persist marketing lead");
+    return jsonResponse(500, {
+      ok: false,
+      error: "目前系統忙碌中，請稍後再試，或直接追蹤 FB／LINE 取得攻略。",
+    });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const pathname = url.pathname;
+
+    if (pathname === "/api/leads") {
+      return handleLeadSubmission(request, env, url);
+    }
+
     const isIndex = pathname === "/articles.html" || pathname === "/articles/";
     const isSitemap = pathname === "/sitemap.xml";
     const isRobots = pathname === "/robots.txt";
