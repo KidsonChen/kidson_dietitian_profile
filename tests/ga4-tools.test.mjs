@@ -115,6 +115,10 @@ test("verifies all active site pages and tool pages include GA4 G-0JX194EGE5 and
   for (const rel of pages) {
     const html = await readFile(path.join(ROOT, rel), "utf8");
     assert.match(html, /G-0JX194EGE5/, `${rel} missing GA4 measurement ID`);
+    assert.equal((html.match(/gtag\('config', 'G-PT5XRLG9SY'\)/g) ?? []).length, 1, `${rel} must config G-PT5XRLG9SY exactly once`);
+    assert.equal((html.match(/googletagmanager\.com\/gtag\/js/g) ?? []).length, 1, `${rel} must load gtag.js exactly once`);
+    const headEnd = html.indexOf("</head>");
+    assert.ok(html.indexOf("G-PT5XRLG9SY") > -1 && html.indexOf("G-PT5XRLG9SY") < headEnd, `${rel} G-PT5XRLG9SY must be inside <head>`);
     assert.match(html, /ga4-tools\.js/, `${rel} missing ga4-tools.js`);
     assert.doesNotMatch(html, /kidson7911@gmail\.com/i, `${rel} still exposes personal gmail address`);
     assert.match(html, /contact@kidsondietitian\.com/i, `${rel} missing contact@kidsondietitian.com`);

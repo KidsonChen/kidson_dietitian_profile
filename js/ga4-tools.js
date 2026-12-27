@@ -1,6 +1,7 @@
 /* ============================================================
  * Kidson 營養師網站 — 共用 GA4 / GTM 事件追蹤模組
- * Measurement ID: G-0JX194EGE5
+ * Measurement IDs: G-0JX194EGE5（主資源）、G-PT5XRLG9SY（第二資源）
+ *   兩個 ID 共用同一次 gtag.js 載入；gtag('event') 會自動送往所有已 config 的資源。
  * 支援四大工具關鍵事件（Key Events）：
  *   1. tool_start     — 開始輸入數值或勾選項目（每次測驗僅觸發 1 次）
  *   2. tool_complete  — 按下計算／產出排程看到結果（用於計算完測率）
@@ -12,6 +13,7 @@
   'use strict';
 
   var MEASUREMENT_ID = 'G-0JX194EGE5';
+  var MEASUREMENT_IDS = ['G-0JX194EGE5', 'G-PT5XRLG9SY'];
   var UTM_STORAGE_KEY = 'kidson_utm_v1';
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
@@ -231,6 +233,7 @@
 
   var api = {
     MEASUREMENT_ID: MEASUREMENT_ID,
+    MEASUREMENT_IDS: MEASUREMENT_IDS,
     PAGE_TOOL_MAP: PAGE_TOOL_MAP,
     getPageFilename: getPageFilename,
     detectCurrentTool: detectCurrentTool,
