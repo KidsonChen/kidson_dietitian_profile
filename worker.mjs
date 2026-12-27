@@ -235,6 +235,12 @@ function errorResponse(request, status, message) {
 }
 
 const MAX_LEAD_BODY_BYTES = 4096;
+const LEAD_EMAIL_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+const LEAD_SENDER = {
+  email: "contact@kidsondietitian.com",
+  name: "Kidson 營養師",
+};
+const OWNER_NOTIFY_EMAIL = "kidson7911@gmail.com";
 const LEAD_EMAIL_REGEX = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[^\s@<>()[\]\\,;:"']{2,}$/;
 const ALLOWED_LEAD_GOALS = new Set([
   "外食減脂控糖",
@@ -243,6 +249,176 @@ const ALLOWED_LEAD_GOALS = new Set([
   "日常營養紀錄",
   "其他",
 ]);
+
+function parseSqliteUtcMs(timestamp) {
+  if (typeof timestamp !== "string" || !timestamp.trim()) return 0;
+  const iso = timestamp.includes("T") ? timestamp : `${timestamp.replace(" ", "T")}Z`;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+function buildLeadWelcomeEmail({ email, displayName, goalTag, sourcePage, mealSummary, origin }) {
+  const safeOrigin = origin || "https://profile.kidsondietitian.com";
+  const greetingName = displayName ? `${displayName} 您好` : "您好";
+  const guideUrl = `${safeOrigin}/article-2-eating-out.html`;
+  const tdeeUrl = `${safeOrigin}/tdee`;
+  const mealUrl = `${safeOrigin}/meal-analysis`;
+  const contactUrl = `${safeOrigin}/contact`;
+  const fbUrl = "https://www.facebook.com/kidson1128";
+  const sourceLabel = sourcePage === "/tdee" ? "台灣「我的餐盤」TDEE 計算機" : "台灣餐點營養分析工具";
+
+  const summaryHtml = mealSummary
+    ? `<div style="margin:18px 0;padding:14px 16px;background:#F2F6F1;border-left:4px solid #1E4A38;border-radius:6px;">
+         <div style="font-size:12px;font-weight:700;color:#1E4A38;letter-spacing:0.06em;margin-bottom:4px;">您剛剛的營養試算摘要</div>
+         <div style="font-size:14px;color:#10261D;line-height:1.6;">${escapeHtml(mealSummary)}</div>
+       </div>`
+    : "";
+
+  const goalHtml = goalTag
+    ? `<p style="margin:0 0 12px;font-size:14px;color:#4A5B52;">您選擇的重點方向：<strong style="color:#1E4A38;">${escapeHtml(goalTag)}</strong></p>`
+    : "";
+
+  const html = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head><meta charset="UTF-8"></head>
+<body style="margin:0;padding:0;background:#F4F6F3;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Microsoft JhengHei',sans-serif;color:#1C2B23;">
+  <div style="max-width:600px;margin:24px auto;background:#FFFFFF;border:1px solid #DCE4DC;border-radius:12px;overflow:hidden;">
+    <div style="background:#1E4A38;padding:26px 28px;color:#FFFFFF;">
+      <div style="font-size:12px;letter-spacing:0.12em;color:#D6BE8A;font-weight:700;">KIDSON 營養師 · 免費外食資源</div>
+      <h1 style="margin:8px 0 0;font-size:21px;line-height:1.4;font-weight:700;">您的《台灣外食挑菜攻略》已送達</h1>
+    </div>
+    <div style="padding:26px 28px;font-size:15px;line-height:1.75;color:#1C2B23;">
+      <p style="margin:0 0 12px;">${escapeHtml(greetingName)}，</p>
+      <p style="margin:0 0 14px;">感謝您使用「${escapeHtml(sourceLabel)}」並訂閱 Kidson 營養師的實證飲食資源！以下為您整理好外食族最實用的挑菜重點與免費工具連結，建議存起來隨時對照：</p>
+      ${goalHtml}
+      ${summaryHtml}
+      <div style="margin:20px 0;padding:18px 20px;background:#FAFBF9;border:1px solid #DCE4DC;border-radius:10px;">
+        <div style="font-weight:700;color:#1E4A38;margin-bottom:8px;">外食 3 步驟不踩雷口訣</div>
+        <ol style="margin:0;padding-left:20px;font-size:14px;color:#2E3F36;line-height:1.8;">
+          <li><strong>先看蛋白質</strong>：便當主菜優先挑去皮雞腿、清蒸魚、滷雞腿，避開裹粉油炸與絞肉（排骨、控肉、獅子頭）。</li>
+          <li><strong>蔬菜補到 2 拳頭</strong>：便當配菜常含大量炒菜油與澱粉（玉米、冬粉、南瓜、馬鈴薯），可額外加點一份燙青菜不淋肉燥。</li>
+          <li><strong>把醬料與湯汁分開</strong>：減少淋滷汁與濃稠勾芡，往往一餐就能直接少掉 200–300 大卡與超過 600 mg 鈉。</li>
+        </ol>
+      </div>
+      <p style="margin:18px 0;">
+        <a href="${escapeHtml(guideUrl)}" style="display:inline-block;padding:12px 22px;background:#1E4A38;color:#FFFFFF;text-decoration:none;border-radius:8px;font-weight:700;font-size:15px;">立即閱讀完整《外食族減脂挑菜指南》</a>
+      </p>
+      <p style="margin:16px 0 8px;font-size:14px;color:#4A5B52;">其他免費營養工具：</p>
+      <ul style="margin:0 0 18px;padding-left:20px;font-size:14px;line-height:1.8;">
+        <li><a href="${escapeHtml(mealUrl)}" style="color:#1E4A38;font-weight:600;">台灣餐點營養分析工具</a>（查單餐熱量、蛋白質與鈉含量）</li>
+        <li><a href="${escapeHtml(tdeeUrl)}" style="color:#1E4A38;font-weight:600;">我的餐盤 TDEE 與六大類份量計算機</a>（換算碗、掌心、拳頭份數）</li>
+        <li><a href="${escapeHtml(fbUrl)}" style="color:#1E4A38;font-weight:600;">追蹤 Kidson 營養師 Facebook 粉專</a>（每週外食實測圖文）</li>
+      </ul>
+      <p style="margin:0;font-size:14px;color:#4A5B52;">如果您對剛剛算出的數據有疑問，<strong>直接回覆這封信</strong>，或是前往 <a href="${escapeHtml(contactUrl)}" style="color:#1E4A38;">預約一對一線上營養諮詢</a>，我們一起幫您調整成做得到的日常飲食！</p>
+    </div>
+    <div style="padding:16px 28px;background:#F4F6F3;border-top:1px solid #E2E8E2;font-size:12px;color:#62736A;line-height:1.6;">
+      本信件由 Kidson 營養師網站（profile.kidsondietitian.com）自動寄出。<br>
+      若未來不希望再收到營養衛教資訊，直接回覆本信並註明「退訂」，我們將立即為您移除。
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const textLines = [
+    `${greetingName}，`,
+    "",
+    `感謝您使用「${sourceLabel}」並訂閱 Kidson 營養師的實證飲食資源！`,
+    goalTag ? `您選擇的重點方向：${goalTag}` : "",
+    mealSummary ? `您剛剛的營養試算摘要：${mealSummary}` : "",
+    "",
+    "【外食 3 步驟不踩雷口訣】",
+    "1. 先看蛋白質：優先挑去皮雞腿、清蒸魚、滷雞腿，避開裹粉油炸與絞肉。",
+    "2. 蔬菜補到 2 拳頭：留意玉米、冬粉、南瓜、馬鈴薯屬澱粉，可加點燙青菜不淋肉燥。",
+    "3. 醬料與湯汁分開：少淋滷汁與勾芡，一餐可少掉 200-300 大卡與 600mg 以上鈉。",
+    "",
+    `完整《外食族減脂挑菜指南》：${guideUrl}`,
+    `台灣餐點營養分析工具：${mealUrl}`,
+    `我的餐盤 TDEE 份量計算機：${tdeeUrl}`,
+    `追蹤 Facebook 粉專：${fbUrl}`,
+    `預約一對一營養諮詢：${contactUrl}`,
+    "",
+    "若對試算結果有疑問，可直接回覆本信。",
+    "若未來不希望再收到營養衛教資訊，直接回覆本信註明「退訂」即可移除。",
+  ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""));
+
+  return {
+    from: LEAD_SENDER,
+    to: displayName ? { email, name: displayName } : email,
+    replyTo: LEAD_SENDER,
+    subject: "您的《台灣外食挑菜攻略》與營養試算摘要｜Kidson 營養師",
+    html,
+    text: textLines.join("\n"),
+  };
+}
+
+function buildOwnerLeadNotifyEmail({
+  email,
+  displayName,
+  goalTag,
+  sourcePage,
+  utmSource,
+  utmMedium,
+  utmCampaign,
+  utmContent,
+  mealSummary,
+}) {
+  const sourceLabel = sourcePage === "/tdee" ? "/tdee (TDEE 餐盤)" : sourcePage;
+  const cleanGoal = (goalTag || "未指定").replace(/[\r\n]+/g, " ");
+  const utmSummary = [utmSource, utmMedium, utmCampaign, utmContent].filter(Boolean).join(" / ") || "自然流量（無 UTM）";
+
+  const html = `<!DOCTYPE html>
+<html lang="zh-TW">
+<head><meta charset="UTF-8"></head>
+<body style="margin:0;padding:16px;background:#F4F6F3;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans TC','Microsoft JhengHei',sans-serif;color:#1C2B23;">
+  <div style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #DCE4DC;border-radius:10px;padding:22px 24px;">
+    <h2 style="margin:0 0 12px;font-size:18px;color:#1E4A38;">網站收到新 Email 訂閱名單</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:14px;">
+      <tr><td style="padding:6px 8px;color:#5A6B62;width:100px;">電子信箱</td><td style="padding:6px 8px;font-weight:700;">${escapeHtml(email)}</td></tr>
+      <tr><td style="padding:6px 8px;color:#5A6B62;">稱呼</td><td style="padding:6px 8px;">${escapeHtml(displayName || "（未填寫）")}</td></tr>
+      <tr><td style="padding:6px 8px;color:#5A6B62;">分眾目標</td><td style="padding:6px 8px;">${escapeHtml(cleanGoal)}</td></tr>
+      <tr><td style="padding:6px 8px;color:#5A6B62;">來源頁面</td><td style="padding:6px 8px;">${escapeHtml(sourceLabel)}</td></tr>
+      <tr><td style="padding:6px 8px;color:#5A6B62;">廣告 UTM</td><td style="padding:6px 8px;">${escapeHtml(utmSummary)}</td></tr>
+      <tr><td style="padding:6px 8px;color:#5A6B62;vertical-align:top;">試算摘要</td><td style="padding:6px 8px;">${escapeHtml(mealSummary || "（尚無試算內容）")}</td></tr>
+    </table>
+    <p style="margin:14px 0 0;font-size:12px;color:#62736A;">已同步寫入 Cloudflare D1 資料表 marketing_leads，並已自動寄出歡迎攻略信給對方。</p>
+  </div>
+</body>
+</html>`;
+
+  const text = [
+    "網站收到新 Email 訂閱名單",
+    `電子信箱：${email}`,
+    `稱呼：${displayName || "（未填寫）"}`,
+    `分眾目標：${cleanGoal}`,
+    `來源頁面：${sourceLabel}`,
+    `廣告 UTM：${utmSummary}`,
+    `試算摘要：${mealSummary || "（尚無試算內容）"}`,
+  ].join("\n");
+
+  return {
+    from: LEAD_SENDER,
+    to: OWNER_NOTIFY_EMAIL,
+    replyTo: displayName ? { email, name: displayName } : email,
+    subject: `[新名單通知] ${sourceLabel}｜${cleanGoal}`,
+    html,
+    text,
+  };
+}
+
+async function sendLeadEmails(env, lead, origin) {
+  if (!env.EMAIL || typeof env.EMAIL.send !== "function") return;
+  const welcomeMsg = buildLeadWelcomeEmail({ ...lead, origin });
+  const ownerMsg = buildOwnerLeadNotifyEmail(lead);
+  const results = await Promise.allSettled([
+    env.EMAIL.send(welcomeMsg),
+    env.EMAIL.send(ownerMsg),
+  ]);
+  for (const r of results) {
+    if (r.status === "rejected") {
+      console.error("Failed to dispatch lead email via Cloudflare Email Service");
+    }
+  }
+}
 
 function jsonResponse(status, payload) {
   return new Response(JSON.stringify(payload), {
@@ -272,7 +448,7 @@ function isAllowedLeadOrigin(request, url) {
   return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
 
-async function handleLeadSubmission(request, env, url) {
+async function handleLeadSubmission(request, env, url, ctx) {
   if (request.method !== "POST") {
     return jsonResponse(405, { ok: false, error: "Method Not Allowed" });
   }
@@ -341,6 +517,15 @@ async function handleLeadSubmission(request, env, url) {
   }
 
   try {
+    const existing = await env.ARTICLES_DB.prepare(
+      `SELECT updated_at FROM marketing_leads WHERE email = ?`
+    )
+      .bind(email)
+      .first();
+
+    const lastUpdatedMs = existing ? parseSqliteUtcMs(existing.updated_at) : 0;
+    const shouldSendEmail = !existing || (Date.now() - lastUpdatedMs >= LEAD_EMAIL_COOLDOWN_MS);
+
     await env.ARTICLES_DB.prepare(
       `INSERT INTO marketing_leads (
         email, display_name, goal_tag, source_page,
@@ -372,9 +557,29 @@ async function handleLeadSubmission(request, env, url) {
       )
       .run();
 
+    if (shouldSendEmail && env.EMAIL && typeof env.EMAIL.send === "function") {
+      const leadData = {
+        email,
+        displayName,
+        goalTag,
+        sourcePage,
+        utmSource,
+        utmMedium,
+        utmCampaign,
+        utmContent,
+        mealSummary,
+      };
+      const sendTask = sendLeadEmails(env, leadData, url.origin);
+      if (ctx && typeof ctx.waitUntil === "function") {
+        ctx.waitUntil(sendTask);
+      } else {
+        await sendTask;
+      }
+    }
+
     return jsonResponse(201, {
       ok: true,
-      message: "訂閱成功！免費《台灣外食挑菜攻略》已為您解鎖。",
+      message: "訂閱成功！免費《台灣外食挑菜攻略》已寄至您的信箱並立即解鎖。",
     });
   } catch {
     console.error("Failed to persist marketing lead");
@@ -386,12 +591,12 @@ async function handleLeadSubmission(request, env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
     if (pathname === "/api/leads") {
-      return handleLeadSubmission(request, env, url);
+      return handleLeadSubmission(request, env, url, ctx);
     }
 
     const isIndex = pathname === "/articles.html" || pathname === "/articles/";

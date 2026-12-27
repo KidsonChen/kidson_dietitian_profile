@@ -116,6 +116,8 @@ test("verifies all active site pages and tool pages include GA4 G-0JX194EGE5 and
     const html = await readFile(path.join(ROOT, rel), "utf8");
     assert.match(html, /G-0JX194EGE5/, `${rel} missing GA4 measurement ID`);
     assert.match(html, /ga4-tools\.js/, `${rel} missing ga4-tools.js`);
+    assert.doesNotMatch(html, /kidson7911@gmail\.com/i, `${rel} still exposes personal gmail address`);
+    assert.match(html, /contact@kidsondietitian\.com/i, `${rel} missing contact@kidsondietitian.com`);
   }
 
   const spHtml = await readFile(path.join(ROOT, "supplement-planner.html"), "utf8");

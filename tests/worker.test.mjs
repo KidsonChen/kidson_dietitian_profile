@@ -22,8 +22,17 @@ const article = {
 
 function createEnvironment(articles = [article]) {
   const insertedLeads = [];
+  const leadsByEmail = new Map();
+  const sentEmails = [];
   return {
     insertedLeads,
+    sentEmails,
+    EMAIL: {
+      async send(message) {
+        sentEmails.push(message);
+        return { messageId: `msg_${sentEmails.length}` };
+      },
+    },
     ASSETS: {
       async fetch(request) {
         const path = new URL(request.url).pathname;
@@ -44,11 +53,20 @@ function createEnvironment(articles = [article]) {
           bind(...params) {
             return {
               async first() {
+                if (/FROM marketing_leads/i.test(query)) {
+                  const existing = leadsByEmail.get(params[0]);
+                  return existing ? { updated_at: existing.updated_at } : null;
+                }
                 const slug = params[0];
                 return articles.find((item) => item.slug === slug && item.is_published) ?? null;
               },
               async run() {
                 insertedLeads.push({ query, params });
+                if (/INTO marketing_leads/i.test(query)) {
+                  leadsByEmail.set(params[0], {
+                    updated_at: new Date().toISOString().replace("T", " ").slice(0, 19),
+                  });
+                }
                 return { success: true };
               },
             };
@@ -219,14 +237,14 @@ test("POST /api/leads validates input, blocks GET and cross-origin, honors honey
   assert.equal(botRes.status, 200);
   assert.equal(env.insertedLeads.length, 0);
 
-  // 5) Valid lead persists with normalized email and allowlisted goal_tag
+  // 5) Valid lead persists with normalized email, escapes HTML in welcome email, sends welcome + owner notify
   const okRes = await worker.fetch(
     new Request("https://blog.example/api/leads", {
       method: "POST",
       headers: { "content-type": "application/json", origin: "https://blog.example" },
       body: JSON.stringify({
         email: "  TestUser@Example.COM ",
-        display_name: "小明",
+        display_name: "小明<script>",
         goal_tag: "外食減脂控糖",
         source_page: "/meal-analysis",
         utm_source: "fb",
@@ -244,7 +262,36 @@ test("POST /api/leads validates input, blocks GET and cross-origin, honors honey
   assert.equal(okJson.ok, true);
   assert.equal(env.insertedLeads.length, 1);
   assert.equal(env.insertedLeads[0].params[0], "testuser@example.com");
-  assert.equal(env.insertedLeads[0].params[1], "小明");
+  assert.equal(env.insertedLeads[0].params[1], "小明<script>");
   assert.equal(env.insertedLeads[0].params[2], "外食減脂控糖");
   assert.equal(env.insertedLeads[0].params[4], "fb");
+
+  // Sent both welcome email to subscriber and owner notification to kidson7911@gmail.com
+  assert.equal(env.sentEmails.length, 2);
+  const welcomeEmail = env.sentEmails[0];
+  const ownerEmail = env.sentEmails[1];
+  assert.equal(welcomeEmail.from.email, "contact@kidsondietitian.com");
+  assert.equal(welcomeEmail.to.email, "testuser@example.com");
+  assert.match(welcomeEmail.html, /&lt;script&gt;/);
+  assert.doesNotMatch(welcomeEmail.html, /<script>/);
+  assert.match(welcomeEmail.text, /480kcal\(P:38g\)/);
+  assert.equal(ownerEmail.to, "kidson7911@gmail.com");
+  assert.equal(ownerEmail.from.email, "contact@kidsondietitian.com");
+
+  // 6) Immediate re-submission updates D1 but suppresses duplicate emails within 24h cooldown
+  const dupRes = await worker.fetch(
+    new Request("https://blog.example/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "https://blog.example" },
+      body: JSON.stringify({
+        email: "testuser@example.com",
+        goal_tag: "增肌算蛋白質",
+        source_page: "/tdee",
+        consent_marketing: true,
+      }),
+    }),
+    env
+  );
+  assert.equal(dupRes.status, 201);
+  assert.equal(env.sentEmails.length, 2);
 });
