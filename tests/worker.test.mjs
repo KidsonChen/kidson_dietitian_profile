@@ -158,9 +158,13 @@ test("publishes a D1-backed sitemap and matching robots directive", async () => 
   const xml = await sitemap.text();
 
   assert.equal(sitemap.headers.get("content-type"), "application/xml; charset=utf-8");
-  assert.equal((xml.match(/<loc>/g) ?? []).length, 21);
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 25);
   assert.match(xml, /https:\/\/blog\.example\/tdee<\/loc>/);
   assert.match(xml, /https:\/\/blog\.example\/fodmap<\/loc>/);
+  assert.match(xml, /https:\/\/blog\.example\/nahsit-taiwan<\/loc>/);
+  assert.match(xml, /https:\/\/blog\.example\/nahsit-nutrients<\/loc>/);
+  assert.match(xml, /https:\/\/blog\.example\/nahsit-story<\/loc>/);
+  assert.match(xml, /https:\/\/blog\.example\/nahsit-faq<\/loc>/);
   assert.match(xml, /https:\/\/blog\.example\/article-1-control-sugar\.html/);
   assert.match(xml, /https:\/\/blog\.example\/article-2-eating-out\.html/);
   assert.match(await robots.text(), /Sitemap: https:\/\/blog\.example\/sitemap\.xml/);

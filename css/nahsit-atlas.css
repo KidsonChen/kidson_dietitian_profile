@@ -1,0 +1,1285 @@
+/* ============================================================
+ * 台灣歷次國民營養調查互動圖鑑（NAHSIT 1993–2020）
+ * Clinical Botanical 設計系統：深松綠 #1E4A38 / 暖霧白 #F2F4EF / 霧金 #C8A96E
+ * 手機優先 RWD，零水平溢位
+ * ============================================================ */
+
+:root {
+  --na-pine: #1E4A38;
+  --na-pine-2: #2B6150;
+  --na-mist: #F2F4EF;
+  --na-paper: #FAFBF8;
+  --na-brass: #C8A96E;
+  --na-brass-soft: #FBF6EC;
+  --na-ink: #1B2A23;
+  --na-muted: #586A61;
+  --na-line: #DCE3DB;
+  --na-ok: #1E6B4B;
+  --na-ok-bg: #E8F5EE;
+  --na-caution: #9E6816;
+  --na-caution-bg: #FEF5E6;
+  --na-alert: #B53B30;
+  --na-alert-bg: #FDECEB;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+/* ---- 首屏數據亮點條 ---- */
+.na-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.na-hero-stat {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  backdrop-filter: blur(4px);
+}
+
+.na-hero-stat-label {
+  font-size: 0.78rem;
+  color: rgba(242, 244, 239, 0.84);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+
+.na-hero-stat-val {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.na-hero-stat-sub {
+  font-size: 0.74rem;
+  color: #E7D5AE;
+  margin-top: 0.2rem;
+}
+
+/* ---- 快捷導覽條 ---- */
+.na-subnav {
+  position: sticky;
+  top: var(--nav-h, 70px);
+  z-index: 25;
+  background: rgba(250, 251, 248, 0.96);
+  border-bottom: 1px solid var(--na-line);
+  backdrop-filter: blur(8px);
+}
+
+.na-subnav-inner {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.65rem 0;
+  scrollbar-width: none;
+}
+.na-subnav-inner::-webkit-scrollbar { display: none; }
+
+.na-tab-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--na-pine);
+  background: var(--na-mist);
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.na-tab-link:hover,
+.na-tab-link:focus-visible {
+  background: var(--na-pine);
+  color: #FFFFFF;
+  border-color: var(--na-pine);
+}
+
+/* ---- 區塊外框 ---- */
+.na-section {
+  padding: 3.2rem 0;
+  background: #FFFFFF;
+}
+
+.na-section--alt {
+  background: var(--na-mist);
+}
+
+.na-sec-head {
+  margin-bottom: 1.65rem;
+}
+
+.na-sec-head h2 {
+  font-family: var(--font-serif-tc, serif);
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  color: var(--na-ink);
+  margin: 0.35rem 0 0.5rem;
+  line-height: 1.35;
+}
+
+.na-sec-head p {
+  color: var(--na-muted);
+  max-width: 760px;
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+/* ---- 通用卡片 ---- */
+.na-card {
+  background: #FFFFFF;
+  border: 1px solid var(--na-line);
+  border-radius: 18px;
+  padding: 1.35rem;
+  box-shadow: 0 8px 26px rgba(30, 74, 56, 0.05);
+}
+
+/* ---- 功能 A：指標切換列與縣市查詢 ---- */
+.na-map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.na-metric-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.na-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--na-line);
+  background: #FFFFFF;
+  color: var(--na-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.na-pill-btn:hover {
+  border-color: var(--na-pine-2);
+  background: var(--na-mist);
+}
+
+.na-pill-btn.is-active {
+  background: var(--na-pine);
+  border-color: var(--na-pine);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(30, 74, 56, 0.18);
+}
+
+.na-county-jump {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 230px;
+}
+
+.na-county-jump label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--na-pine);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.na-county-jump select {
+  border-radius: 10px;
+  border-color: var(--na-line);
+  font-size: 0.88rem;
+  min-height: 40px;
+  color: var(--na-ink);
+}
+
+/* ---- 功能 A：地圖＋解讀兩欄 ---- */
+.na-atlas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.na-map-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #F8FAF7 0%, #EEF4EE 100%);
+  border: 1px solid var(--na-line);
+  border-radius: 18px;
+  padding: 1.2rem;
+  position: relative;
+}
+
+.na-map-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.na-period-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--na-pine);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+.na-ref-tag {
+  font-size: 0.78rem;
+  color: var(--na-muted);
+  background: #FFFFFF;
+  border: 1px solid var(--na-line);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+
+.na-svg-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.na-taiwan-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.na-region-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.na-region-shape {
+  stroke: #FFFFFF;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  transition: fill 0.45s ease, transform 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+}
+
+.na-region-group:hover .na-region-shape,
+.na-region-group:focus-visible .na-region-shape {
+  stroke: var(--na-ink);
+  stroke-width: 2.8;
+  filter: brightness(0.96);
+}
+
+.na-region-group.is-selected .na-region-shape {
+  stroke: var(--na-ink);
+  stroke-width: 3.4;
+  filter: drop-shadow(0 6px 12px rgba(27, 42, 35, 0.24));
+}
+
+.na-map-pill-bg {
+  fill: rgba(255, 255, 255, 0.94);
+  stroke: rgba(30, 74, 56, 0.25);
+  stroke-width: 1.2;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.na-region-group.is-selected .na-map-pill-bg {
+  fill: var(--na-pine);
+  stroke: var(--na-pine);
+}
+
+.na-map-pill-name {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--na-ink);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.na-map-pill-val {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--na-pine);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.na-region-group.is-selected .na-map-pill-name,
+.na-region-group.is-selected .na-map-pill-val {
+  fill: #FFFFFF;
+}
+
+.na-island-box {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke: #B8C7BD;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.na-island-box-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--na-muted);
+}
+
+/* 色階圖例 */
+.na-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(30, 74, 56, 0.12);
+  font-size: 0.78rem;
+  color: var(--na-muted);
+}
+
+.na-legend-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.na-legend-bar {
+  width: 120px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ---- 底部自動播放控制列 ---- */
+.na-timeline-bar {
+  margin-top: 1.25rem;
+  background: #FFFFFF;
+  border: 1px solid var(--na-line);
+  border-radius: 18px;
+  padding: 1.15rem 1.35rem;
+  box-shadow: 0 8px 24px rgba(30, 74, 56, 0.06);
+}
+
+.na-timeline-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.na-player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.na-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--na-pine);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 0.58rem 1.2rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.na-play-btn:hover {
+  background: var(--na-pine-2);
+}
+
+.na-play-btn.is-playing {
+  background: #A94432;
+}
+
+.na-step-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--na-line);
+  background: var(--na-paper);
+  color: var(--na-pine);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.na-step-btn:hover {
+  background: var(--na-pine);
+  color: #FFFFFF;
+  border-color: var(--na-pine);
+}
+
+.na-speed-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--na-mist);
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+
+.na-speed-label {
+  font-size: 0.76rem;
+  color: var(--na-muted);
+  font-weight: 700;
+  padding: 0 0.45rem;
+}
+
+.na-speed-btn {
+  border: none;
+  background: transparent;
+  color: var(--na-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.na-speed-btn.is-active {
+  background: #FFFFFF;
+  color: var(--na-pine);
+  box-shadow: 0 2px 6px rgba(30, 74, 56, 0.12);
+}
+
+/* 4 期互動時間軸 */
+.na-timeline-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.na-timeline-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  background: var(--na-paper);
+  border: 1px solid var(--na-line);
+  border-radius: 12px;
+  padding: 0.7rem 0.5rem;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.na-timeline-node:hover {
+  border-color: var(--na-pine-2);
+  background: var(--na-mist);
+}
+
+.na-timeline-node.is-active {
+  background: var(--na-pine);
+  border-color: var(--na-pine);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(30, 74, 56, 0.2);
+}
+
+.na-timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--na-brass);
+}
+
+.na-timeline-node.is-active .na-timeline-dot {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.26);
+}
+
+.na-timeline-year {
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.na-timeline-sub {
+  font-size: 0.73rem;
+  color: var(--na-muted);
+  line-height: 1.3;
+}
+
+.na-timeline-node.is-active .na-timeline-sub {
+  color: rgba(242, 244, 239, 0.88);
+}
+
+/* ---- 右側分區解讀面板 ---- */
+.na-detail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.na-detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--na-line);
+}
+
+.na-detail-header h3 {
+  font-family: var(--font-serif-tc, serif);
+  font-size: 1.32rem;
+  color: var(--na-ink);
+  margin: 0.2rem 0 0;
+}
+
+.na-region-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.na-region-chip {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--na-line);
+  background: var(--na-paper);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--na-muted);
+  cursor: pointer;
+}
+
+.na-region-chip.is-active {
+  background: var(--na-pine);
+  border-color: var(--na-pine);
+  color: #FFFFFF;
+}
+
+.na-county-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.na-county-tag {
+  font-size: 0.76rem;
+  background: var(--na-mist);
+  color: var(--na-pine);
+  padding: 0.22rem 0.58rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.na-county-tag.is-hit {
+  background: var(--na-brass);
+  color: #1B2A23;
+}
+
+.na-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.na-kpi-card {
+  border: 1px solid var(--na-line);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem;
+  background: var(--na-paper);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.na-kpi-card.is-focus {
+  border-color: var(--na-pine);
+  background: #F4F9F6;
+  box-shadow: 0 4px 12px rgba(30, 74, 56, 0.08);
+}
+
+.na-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.na-kpi-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--na-muted);
+}
+
+.na-status-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.na-status-badge--ok {
+  background: var(--na-ok-bg);
+  color: var(--na-ok);
+}
+
+.na-status-badge--caution {
+  background: var(--na-caution-bg);
+  color: var(--na-caution);
+}
+
+.na-status-badge--alert {
+  background: var(--na-alert-bg);
+  color: var(--na-alert);
+}
+
+.na-kpi-value {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--na-ink);
+  line-height: 1.2;
+}
+
+.na-kpi-unit {
+  font-size: 0.8rem;
+  font-family: inherit;
+  color: var(--na-muted);
+  margin-left: 0.2rem;
+}
+
+.na-period-story-box {
+  background: var(--na-brass-soft);
+  border-left: 4px solid var(--na-brass);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.na-period-story-box h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--na-ink);
+  margin: 0 0 0.35rem;
+}
+
+.na-period-story-box p {
+  font-size: 0.84rem;
+  color: #3D4A43;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.na-region-insight {
+  font-size: 0.86rem;
+  color: var(--na-ink);
+  line-height: 1.68;
+  margin: 0;
+}
+
+.na-method-note {
+  background: #F7F9F7;
+  border: 1px dashed #B9C8BE;
+  border-radius: 10px;
+  padding: 0.72rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--na-muted);
+  line-height: 1.6;
+}
+
+/* ---- 功能 B：9 種營養素對比儀表板 ---- */
+.na-nutrient-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.na-group-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: #FFFFFF;
+  border: 1px solid var(--na-line);
+  border-radius: 14px;
+}
+
+.na-group-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.na-group-btn {
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--na-line);
+  background: var(--na-paper);
+  color: var(--na-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.na-group-btn.is-active {
+  background: var(--na-pine-2);
+  border-color: var(--na-pine-2);
+  color: #FFFFFF;
+}
+
+.na-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.na-chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.na-chart-header h3 {
+  font-family: var(--font-serif-tc, serif);
+  font-size: 1.35rem;
+  color: var(--na-ink);
+  margin: 0;
+}
+
+.na-delta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--na-mist);
+  color: var(--na-pine);
+}
+
+.na-dri-note {
+  font-size: 0.82rem;
+  color: var(--na-muted);
+  margin-bottom: 0.85rem;
+}
+
+.na-chart-svg-wrap {
+  width: 100%;
+  position: relative;
+}
+
+.na-trend-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.na-chart-tooltip {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: var(--na-paper);
+  border: 1px solid var(--na-line);
+  font-size: 0.82rem;
+  color: var(--na-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.na-chart-method {
+  margin-top: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--na-muted);
+  line-height: 1.55;
+}
+
+/* 營養師實證解讀與台灣外食補強卡 */
+.na-insight-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.na-status-pill-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--na-caution-bg);
+  color: var(--na-caution);
+  width: fit-content;
+}
+
+.na-insight-text {
+  font-size: 0.92rem;
+  color: var(--na-ink);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.na-tips-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.na-tips-list li {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  background: var(--na-paper);
+  border: 1px solid var(--na-line);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--na-ink);
+}
+
+.na-tips-list li i {
+  color: var(--na-pine-2);
+  margin-top: 0.25rem;
+  flex: 0 0 auto;
+}
+
+.na-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.na-crosslinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--na-line);
+}
+
+.na-crosslink-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.72rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--na-line);
+  background: var(--na-paper);
+  text-decoration: none;
+  color: var(--na-ink);
+  transition: all 0.2s ease;
+}
+
+.na-crosslink-item:hover {
+  border-color: var(--na-pine);
+  background: var(--na-mist);
+  transform: translateY(-2px);
+}
+
+.na-crosslink-item strong {
+  font-size: 0.84rem;
+  color: var(--na-pine);
+}
+
+.na-crosslink-item span {
+  font-size: 0.74rem;
+  color: var(--na-muted);
+  line-height: 1.4;
+}
+
+/* ---- 30 年飲食變遷故事四卡 ---- */
+.na-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.na-story-card {
+  background: #FFFFFF;
+  border: 1px solid var(--na-line);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.na-story-era {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--na-pine);
+  background: var(--na-mist);
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.na-story-card h3 {
+  font-family: var(--font-serif-tc, serif);
+  font-size: 1.12rem;
+  color: var(--na-ink);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.na-story-card p {
+  font-size: 0.88rem;
+  color: var(--na-muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.na-story-highlights {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.83rem;
+  color: var(--na-ink);
+  line-height: 1.65;
+}
+
+/* ---- 方法論與文獻 ---- */
+.na-method-details {
+  background: #FFFFFF;
+  border: 1px solid var(--na-line);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+}
+
+.na-method-details summary {
+  font-weight: 700;
+  color: var(--na-pine);
+  cursor: pointer;
+  font-size: 0.96rem;
+}
+
+.na-method-details[open] summary {
+  margin-bottom: 0.85rem;
+}
+
+.na-source-list {
+  font-size: 0.84rem;
+  color: var(--na-muted);
+  line-height: 1.75;
+  padding-left: 1.2rem;
+  margin: 0.5rem 0 0;
+}
+
+/* ---- RWD ---- */
+@media (max-width: 991.98px) {
+  .na-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .na-atlas-grid,
+  .na-dashboard-grid,
+  .na-story-grid {
+    grid-template-columns: 1fr;
+  }
+  .na-crosslinks {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .na-section {
+    padding: 2.2rem 0;
+  }
+  .na-card,
+  .na-map-stage,
+  .na-timeline-bar {
+    padding: 1rem;
+    border-radius: 14px;
+  }
+  .na-timeline-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .na-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .na-county-jump {
+    width: 100%;
+  }
+  .na-county-jump select {
+    flex: 1;
+  }
+  .na-hero-stat-val {
+    font-size: 1.3rem;
+  }
+}
+
+/* ---- 多分頁子導覽列啟用態與頁尾上下章切換卡 ---- */
+.na-tab-link.is-active {
+  background: var(--na-pine);
+  border-color: var(--na-pine);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(30, 74, 56, 0.16);
+}
+
+.na-page-bridge {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.na-bridge-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.2rem;
+  background: var(--na-paper);
+  border: 1.5px solid var(--na-line);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+}
+
+.na-bridge-card:hover {
+  border-color: var(--na-pine);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30, 74, 56, 0.08);
+}
+
+.na-bridge-card--next {
+  text-align: right;
+  background: #F4F8F4;
+  border-color: #C7D9C9;
+}
+
+.na-bridge-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--na-pine-2);
+  letter-spacing: 0.06em;
+}
+
+.na-bridge-card strong {
+  font-family: var(--font-serif-tc, serif);
+  font-size: 1.02rem;
+  color: var(--na-ink);
+}
+
+.na-bridge-card span:last-child {
+  font-size: 0.8rem;
+  color: var(--na-muted);
+}
+
+@media (max-width: 640px) {
+  .na-page-bridge {
+    grid-template-columns: 1fr;
+  }
+  .na-bridge-card--next {
+    text-align: left;
+  }
+}
+
+/* ---- Leaflet 開放底圖與 22 縣市互動圖層樣式 ---- */
+.na-basemap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.65rem;
+}
+
+.na-basemap-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--na-muted);
+}
+
+.na-basemap-btn,
+.na-basemap-reset {
+  border: 1px solid var(--na-line);
+  background: #FFFFFF;
+  color: var(--na-ink);
+  border-radius: 999px;
+  padding: 0.24rem 0.68rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.na-basemap-btn:hover,
+.na-basemap-reset:hover {
+  border-color: var(--na-pine);
+  color: var(--na-pine);
+}
+
+.na-basemap-btn.is-active {
+  background: var(--na-pine);
+  border-color: var(--na-pine);
+  color: #FFFFFF;
+}
+
+.na-basemap-reset {
+  margin-left: auto;
+  color: var(--na-pine);
+}
+
+.na-leaflet-map {
+  width: 100%;
+  height: 495px;
+  border-radius: 14px;
+  border: 1px solid var(--na-line);
+  background: #E9EFEA;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.na-leaflet-map .leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.na-region-pin {
+  background: transparent;
+  border: none;
+}
+
+.na-region-pin-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #1E4A38;
+  box-shadow: 0 3px 10px rgba(16, 38, 29, 0.18);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.na-region-pin-pill.is-active {
+  background: #10261D;
+  border-color: #FFFFFF;
+}
+
+.na-region-pin-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: #10261D;
+  line-height: 1.15;
+}
+
+.na-region-pin-val {
+  font-size: 11px;
+  font-weight: 800;
+  color: #1E4A38;
+  line-height: 1.15;
+}
+
+.na-region-pin-pill.is-active .na-region-pin-name,
+.na-region-pin-pill.is-active .na-region-pin-val {
+  color: #FFFFFF;
+}
+
+.na-leaflet-tooltip {
+  background: rgba(16, 38, 29, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-family: var(--font-body, sans-serif);
+  font-size: 12px;
+  padding: 6px 10px;
+  box-shadow: 0 6px 16px rgba(16, 38, 29, 0.25);
+}
+
+.na-leaflet-tooltip::before {
+  border-top-color: rgba(16, 38, 29, 0.94);
+}
+
+@media (max-width: 767px) {
+  .na-leaflet-map {
+    height: 410px;
+  }
+}
+
+/* ---- 置於地圖上方之時間軸控制列間距 ---- */
+.na-timeline-bar--top {
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+}
+
+/* ---- 五區統一底色＋點擊亮起圖例與標籤互動 ---- */
+.na-region-pin-pill {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.na-legend-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.na-swatch-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--na-ink);
+}
+
+.na-swatch {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+}
+
+.na-swatch--active {
+  background: #1E4A38;
+  border: 1px solid #10261D;
+}
+
+.na-swatch--base {
+  background: rgba(140, 168, 151, 0.55);
+  border: 1px solid #8CA897;
+}

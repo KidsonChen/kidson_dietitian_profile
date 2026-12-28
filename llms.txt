@@ -22,6 +22,10 @@
 - [TDEE 與台灣「我的餐盤」六大類份量計算機](https://profile.kidsondietitian.com/tdee): 採用 Mifflin-St Jeor 公式計算 BMR/TDEE，支援 211 餐盤、我的餐盤、低碳飲食等模式，並直接換算成台灣碗、掌心、拳頭、茶匙六大類份量與減脂/增肌/控糖/銀髮抗肌少蛋白質係數。
 - [產孕婦飲食建議與妊娠糖尿病（GDM）計算機](https://profile.kidsondietitian.com/maternal): 依懷孕週數自動判別第 1/2/3 孕期或哺乳期，依台灣 DRIs 第八版與 IOM 孕期增重指引計算每日熱量、三大營養素、六大類食物份量、每週建議增重速度，支援妊娠糖尿病（GDM）3 正餐＋3 點心控糖醣份表與高齡產婦（≥34 歲）照護提醒。
 - [台灣低 FODMAP 食物檢查互動清單 × 三階段追蹤表](https://profile.kidsondietitian.com/fodmap): 針對大腸激躁症（IBS）與飯後脹氣外食族，收錄 108 種台灣食材與超商外食紅黃綠燈份量切點（蔥白 vs 蔥綠、板豆腐 vs 嫩豆腐、烤地瓜、無糖豆漿、益生菌菊苣纖維陷阱），即時偵測本餐 FODMAP 疊加效應與一鍵替代，並內建 Rome IV 5 項消化道警訊快篩與 Monash 三階段個人護照。
+- [台灣歷次國民營養調查互動地圖（NAHSIT 1993–2020）](https://profile.kidsondietitian.com/nahsit-taiwan): 彙整衛福部國民健康署 1993–2020 四次國民營養健康狀況變遷調查（NAHSIT），提供台灣 5 大分層互動地圖與 30 年時期自動播放時間軸。
+- [台灣人缺什麼營養素？9 種營養素 30 年趨勢對比](https://profile.kidsondietitian.com/nahsit-nutrients): 互動對照熱量、脂肪比、蛋白質、鈉、鈣、膳食纖維、維生素 D、鎂、鐵於 6 種性別年齡層的 30 年變化與 DRIs 第八版基準線。
+- [台灣飲食 30 年四大轉折與 NAHSIT 方法論](https://profile.kidsondietitian.com/nahsit-story): 回顧 1993–2020 台灣餐桌飲食變遷、文獻出處與分層抽樣方法論揭露。
+- [台灣國民營養調查 FAQ 與外食攻略](https://profile.kidsondietitian.com/nahsit-faq): 解答豆漿補鈣、外食減鈉、維生素 D 不足等 5 大常見問答並提供免費外食攻略。
 - [保健品防護與規劃員（用藥衝突與 TFDA 上限檢查）](https://profile.kidsondietitian.com/supplement-planner): 輸入慢性病處方藥（Warfarin、Statin、甲狀腺藥、PPI、降血糖藥等）與手邊保健食品，即時產出紅燈禁忌、黃燈錯開提醒、台灣 TFDA 每日上限重疊檢查與早/中/晚/睡前不打架吃法時間表。
 - [台灣食品資料庫餐點熱量與營養素分析](https://profile.kidsondietitian.com/meal-analysis): 整合衛福部食藥署（TFDA）食品營養成分資料庫，即時計算整餐總熱量、三大營養素、礦物質、維生素與胺基酸組成，並支援 CSV 匯出。
 - [保健食品個人化推薦測驗](https://profile.kidsondietitian.com/quiz): 依生活型態與健康目標篩選適合的營養補充建議。

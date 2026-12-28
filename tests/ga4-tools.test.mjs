@@ -102,6 +102,10 @@ test("verifies all active site pages and tool pages include GA4 G-0JX194EGE5 and
     "tdee.html",
     "maternal.html",
     "fodmap.html",
+    "nahsit-taiwan.html",
+    "nahsit-nutrients.html",
+    "nahsit-story.html",
+    "nahsit-faq.html",
     "meal-analysis.html",
     "growth.html",
     "quiz.html",
@@ -147,4 +151,28 @@ test("verifies all active site pages and tool pages include GA4 G-0JX194EGE5 and
   assert.match(mealHtml, /id="meal-lead-form"/);
   assert.match(mealHtml, /data-ga-cta="facebook"/);
   assert.match(mealHtml, /data-ga-cta="line"/);
+
+  const nahsitMapHtml = await readFile(path.join(ROOT, "nahsit-taiwan.html"), "utf8");
+  assert.match(nahsitMapHtml, /property="og:url"\s+content="https:\/\/profile\.kidsondietitian\.com\/nahsit-taiwan"/);
+  assert.match(nahsitMapHtml, /id="na-leaflet-map"/);
+  assert.match(nahsitMapHtml, /id="na-btn-play"/);
+  assert.match(nahsitMapHtml, /id="nahsitDropdown"/);
+  assert.match(nahsitMapHtml, /tw-counties-geo\.js/);
+  assert.match(nahsitMapHtml, /nahsit-data\.js/);
+  assert.match(nahsitMapHtml, /nahsit-atlas\.js/);
+
+  const nahsitNutrientsHtml = await readFile(path.join(ROOT, "nahsit-nutrients.html"), "utf8");
+  assert.match(nahsitNutrientsHtml, /property="og:url"\s+content="https:\/\/profile\.kidsondietitian\.com\/nahsit-nutrients"/);
+  assert.match(nahsitNutrientsHtml, /id="na-trend-svg"/);
+
+  const nahsitStoryHtml = await readFile(path.join(ROOT, "nahsit-story.html"), "utf8");
+  assert.match(nahsitStoryHtml, /property="og:url"\s+content="https:\/\/profile\.kidsondietitian\.com\/nahsit-story"/);
+  assert.match(nahsitStoryHtml, /id="na-story-grid"/);
+
+  const nahsitFaqHtml = await readFile(path.join(ROOT, "nahsit-faq.html"), "utf8");
+  assert.match(nahsitFaqHtml, /property="og:url"\s+content="https:\/\/profile\.kidsondietitian\.com\/nahsit-faq"/);
+  assert.match(nahsitFaqHtml, /id="nahsit-lead-form"/);
+  assert.match(nahsitFaqHtml, /data-ga-cta="facebook"/);
+  assert.match(nahsitFaqHtml, /data-ga-cta="line"/);
+  assert.match(nahsitFaqHtml, /lead-capture\.js/);
 });

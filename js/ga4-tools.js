@@ -28,6 +28,10 @@
     'maternal.html': { toolId: 't08_maternal_nutrition', toolName: '產孕婦飲食建議' },
     'meal-analysis.html': { toolId: 't09_meal_analysis', toolName: '餐點營養分析' },
     'fodmap.html': { toolId: 't10_fodmap_checker', toolName: '台灣低 FODMAP 食物清單與三階段追蹤' },
+    'nahsit-taiwan.html': { toolId: 't11_nahsit_atlas', toolName: '台灣歷次營養調查互動地圖' },
+    'nahsit-nutrients.html': { toolId: 't11_nahsit_atlas', toolName: '台灣歷次營養調查9種營養素趨勢' },
+    'nahsit-story.html': { toolId: 't11_nahsit_atlas', toolName: '台灣飲食30年四大轉折與方法論' },
+    'nahsit-faq.html': { toolId: 't11_nahsit_atlas', toolName: '台灣國民營養調查攻略與FAQ' },
     'contact.html': { toolId: 'booking_contact', toolName: '營養諮詢預約頁' }
   };
 
