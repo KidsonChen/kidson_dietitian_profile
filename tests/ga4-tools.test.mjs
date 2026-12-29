@@ -57,7 +57,7 @@ test("tracks tool_start once per session, resets cleanly, and preserves UTM para
 
   tracker.trackComplete({ sup_count: 3, red_alert_count: 1 });
   tracker.trackShare("copy_text", { sup_count: 3 });
-  tracker.trackLineCta("result_banner", "https://lin.ee/ZDUOvpG");
+  tracker.trackLineCta("result_banner", "https://lin.ee/VdOuJGgK");
 
   assert.deepEqual(
     calls.map((c) => c[1]),
