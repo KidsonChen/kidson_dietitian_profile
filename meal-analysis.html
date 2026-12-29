@@ -27,9 +27,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>餐點分析（食物營養成分與胺基酸計算） | Kidson營養師</title>
-  <meta name="description" content="串接台灣食品營養成分資料庫與食物代換表，搜尋餐點食材並選擇「碗、掌心、拳頭、一份代換」或克數，即時分析熱量、三大營養素、鈉鉀磷鈣鐵與 17 種胺基酸，支援匯出 CSV。">
-  <meta name="keywords" content="餐點分析,食物營養計算器,熱量計算,台灣食品營養成分資料庫,食物代換表,蛋白質計算,胺基酸,鈉鉀磷查詢">
+  <title>台灣外食餐點熱量分析｜便當／超商蛋白質、鈉鉀磷與胺基酸免費計算 | Kidson營養師</title>
+  <meta name="description" content="免費免下載台灣餐點熱量與營養素計算器！串接食藥署 TFDA 台灣食品營養成分資料庫，支援雞腿便當、超商減脂餐、健身餐一鍵試算，用碗、掌心、拳頭查熱量、蛋白質、鈉鉀磷鈣鐵與 17 種胺基酸並匯出 CSV。">
+  <meta name="keywords" content="餐點分析,台灣外食熱量計算,雞腿便當熱量與鈉含量,超商減脂餐蛋白質計算,台灣食品營養成分資料庫查詢,食物熱量計算器免費免下載,白飯一碗熱量,雞胸肉蛋白質幾克,食物鈉鉀磷查詢,17種胺基酸查詢,食物代換表">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://profile.kidsondietitian.com/meal-analysis">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4A38'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23F2F4EF'%3EK%3C/text%3E%3C/svg%3E">
@@ -52,30 +52,36 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.min.css?v=20260421">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E3%80%8A%E3%80%8B%E3%80%8C%E3%80%8D%E4%B8%80%E4%B8%8D%E4%BA%9B%E4%BB%80%E4%BC%B0%E4%BD%8E%E4%BE%86%E4%BE%8B%E4%BE%BF%E5%80%8B%E5%85%8B%E5%85%8D%E5%85%A5%E5%85%B7%E5%88%86%E5%8F%96%E5%8F%B0%E5%90%83%E5%92%8C%E5%93%AA%E5%95%8F%E5%96%AE%E5%9F%BA%E5%A1%AB%E5%A4%96%E5%A4%A0%E5%A4%A9%E5%A6%82%E5%AE%8C%E5%AE%9A%E5%B0%8B%E5%B7%A5%E5%B7%B1%E5%B8%AB%E5%B8%B8%E5%BE%8C%E6%80%8E%E6%87%89%E6%88%90%E6%88%96%E6%89%8D%E6%8C%91%E6%90%9C%E6%93%9A%E6%94%BB%E6%95%B4%E6%95%B8%E6%96%99%E6%98%AF%E6%99%82%E6%9C%83%E6%9C%AC%E6%9E%90%E6%9F%90%E6%B2%B9%E6%B8%85%E6%BA%90%E7%81%A3%E7%82%BA%E7%83%B9%E7%86%9F%E7%86%B1%E7%87%9F%E7%89%A9%E7%89%B9%E7%94%9F%E7%94%A8%E7%95%A5%E7%95%B6%E7%9A%84%E7%9F%A5%E7%A4%BA%E7%AE%97%E7%B4%A0%E7%B6%AD%E7%B8%BD%E8%83%BA%E8%87%AA%E8%8F%9C%E8%A3%A1%E8%A6%8B%E8%A8%88%E8%A9%B2%E8%AA%BF%E8%B2%BB%E8%B3%87%E8%B6%B3%E8%BC%B8%E9%80%99%E9%81%93%E9%82%84%E9%85%B8%E9%86%AC%E9%87%8D%E9%87%8F%E9%A0%98%E9%A1%8C%E9%A1%AF%E9%A3%9F%E9%A4%8A%E9%A4%90%E9%BA%BC%E9%BB%9E%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9F" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E2%80%93%E3%80%81%E3%80%8A%E3%80%8B%E3%80%8C%E3%80%8D%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%BA%9B%E4%BB%80%E4%BB%A5%E4%BC%B0%E4%BD%8E%E4%BE%86%E4%BE%8B%E4%BE%BF%E5%80%8B%E5%81%A5%E5%85%8B%E5%85%8D%E5%85%A5%E5%85%A8%E5%85%B7%E5%87%BA%E5%88%86%E5%88%B0%E5%8F%83%E5%8F%96%E5%8F%B0%E5%90%83%E5%90%84%E5%90%AB%E5%92%8C%E5%93%81%E5%93%AA%E5%95%86%E5%95%8F%E5%96%AE%E5%9F%BA%E5%A1%AB%E5%A4%96%E5%A4%9A%E5%A4%A0%E5%A4%A7%E5%A4%A9%E5%A6%82%E5%AE%8C%E5%AE%9A%E5%AE%B6%E5%B0%8B%E5%B0%91%E5%B7%A5%E5%B7%B1%E5%B8%AB%E5%B8%B8%E5%BA%AB%E5%BE%8C%E5%BF%83%E6%80%8E%E6%80%A7%E6%83%B3%E6%84%8F%E6%85%A2%E6%87%89%E6%88%90%E6%88%96%E6%89%8B%E6%89%8D%E6%8C%91%E6%8E%8C%E6%8F%AA%E6%8F%B4%E6%90%9C%E6%91%98%E6%93%9A%E6%94%AF%E6%94%BB%E6%95%B4%E6%95%B8%E6%96%99%E6%97%8F%E6%98%AF%E6%99%82%E6%9C%80%E6%9C%83%E6%9C%89%E6%9C%AC%E6%9D%90%E6%9E%90%E6%9F%90%E6%9F%A5%E6%A6%82%E6%A9%9F%E6%B2%B9%E6%B8%85%E6%B8%9B%E6%BA%90%E7%81%A3%E7%82%BA%E7%83%B9%E7%86%9F%E7%86%B1%E7%87%9F%E7%89%A9%E7%89%B9%E7%94%9F%E7%94%A8%E7%95%99%E7%95%A5%E7%95%B6%E7%97%85%E7%99%BD%E7%9A%84%E7%9C%81%E7%9F%A5%E7%A2%97%E7%A3%B7%E7%A4%BA%E7%AE%97%E7%B2%BE%E7%B4%80%E7%B4%A0%E7%B5%A6%E7%B6%AD%E7%B8%BD%E8%80%83%E8%82%89%E8%83%BA%E8%83%BD%E8%84%82%E8%85%8E%E8%85%BF%E8%87%9F%E8%87%AA%E8%88%87%E8%8F%9C%E8%97%8F%E8%9B%8B%E8%A1%A8%E8%A3%A1%E8%A3%BD%E8%A4%87%E8%A6%81%E8%A6%8B%E8%A8%88%E8%A9%A2%E8%A9%B2%E8%AA%BF%E8%B2%BB%E8%B3%87%E8%B3%AA%E8%B6%85%E8%B6%B3%E8%BA%AB%E8%BC%89%E8%BC%A9%E8%BC%B8%E9%80%99%E9%81%93%E9%82%84%E9%85%8D%E9%85%B8%E9%86%AC%E9%87%8D%E9%87%8F%E9%88%89%E9%89%80%E9%8C%84%E9%8D%B5%E9%95%B7%E9%9A%B1%E9%9B%9E%E9%9C%80%E9%A0%98%E9%A1%86%E9%A1%8C%E9%A1%AF%E9%A3%9F%E9%A3%AF%E9%A3%B2%E9%A4%8A%E9%A4%90%E9%BA%BC%E9%BB%9E%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%8F%EF%BC%9F" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E3%80%8A%E3%80%8B%E3%80%8C%E3%80%8D%E4%B8%80%E4%B8%8D%E4%BA%9B%E4%BB%80%E4%BC%B0%E4%BD%8E%E4%BE%86%E4%BE%8B%E4%BE%BF%E5%80%8B%E5%85%8B%E5%85%8D%E5%85%A5%E5%85%B7%E5%88%86%E5%8F%96%E5%8F%B0%E5%90%83%E5%92%8C%E5%93%AA%E5%95%8F%E5%96%AE%E5%9F%BA%E5%A1%AB%E5%A4%96%E5%A4%A0%E5%A4%A9%E5%A6%82%E5%AE%8C%E5%AE%9A%E5%B0%8B%E5%B7%A5%E5%B7%B1%E5%B8%AB%E5%B8%B8%E5%BE%8C%E6%80%8E%E6%87%89%E6%88%90%E6%88%96%E6%89%8D%E6%8C%91%E6%90%9C%E6%93%9A%E6%94%BB%E6%95%B4%E6%95%B8%E6%96%99%E6%98%AF%E6%99%82%E6%9C%83%E6%9C%AC%E6%9E%90%E6%9F%90%E6%B2%B9%E6%B8%85%E6%BA%90%E7%81%A3%E7%82%BA%E7%83%B9%E7%86%9F%E7%86%B1%E7%87%9F%E7%89%A9%E7%89%B9%E7%94%9F%E7%94%A8%E7%95%A5%E7%95%B6%E7%9A%84%E7%9F%A5%E7%A4%BA%E7%AE%97%E7%B4%A0%E7%B6%AD%E7%B8%BD%E8%83%BA%E8%87%AA%E8%8F%9C%E8%A3%A1%E8%A6%8B%E8%A8%88%E8%A9%B2%E8%AA%BF%E8%B2%BB%E8%B3%87%E8%B6%B3%E8%BC%B8%E9%80%99%E9%81%93%E9%82%84%E9%85%B8%E9%86%AC%E9%87%8D%E9%87%8F%E9%A0%98%E9%A1%8C%E9%A1%AF%E9%A3%9F%E9%A4%8A%E9%A4%90%E9%BA%BC%E9%BB%9E%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9F">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=%E2%80%93%E3%80%81%E3%80%8A%E3%80%8B%E3%80%8C%E3%80%8D%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%BA%9B%E4%BB%80%E4%BB%A5%E4%BC%B0%E4%BD%8E%E4%BE%86%E4%BE%8B%E4%BE%BF%E5%80%8B%E5%81%A5%E5%85%8B%E5%85%8D%E5%85%A5%E5%85%A8%E5%85%B7%E5%87%BA%E5%88%86%E5%88%B0%E5%8F%83%E5%8F%96%E5%8F%B0%E5%90%83%E5%90%84%E5%90%AB%E5%92%8C%E5%93%81%E5%93%AA%E5%95%86%E5%95%8F%E5%96%AE%E5%9F%BA%E5%A1%AB%E5%A4%96%E5%A4%9A%E5%A4%A0%E5%A4%A7%E5%A4%A9%E5%A6%82%E5%AE%8C%E5%AE%9A%E5%AE%B6%E5%B0%8B%E5%B0%91%E5%B7%A5%E5%B7%B1%E5%B8%AB%E5%B8%B8%E5%BA%AB%E5%BE%8C%E5%BF%83%E6%80%8E%E6%80%A7%E6%83%B3%E6%84%8F%E6%85%A2%E6%87%89%E6%88%90%E6%88%96%E6%89%8B%E6%89%8D%E6%8C%91%E6%8E%8C%E6%8F%AA%E6%8F%B4%E6%90%9C%E6%91%98%E6%93%9A%E6%94%AF%E6%94%BB%E6%95%B4%E6%95%B8%E6%96%99%E6%97%8F%E6%98%AF%E6%99%82%E6%9C%80%E6%9C%83%E6%9C%89%E6%9C%AC%E6%9D%90%E6%9E%90%E6%9F%90%E6%9F%A5%E6%A6%82%E6%A9%9F%E6%B2%B9%E6%B8%85%E6%B8%9B%E6%BA%90%E7%81%A3%E7%82%BA%E7%83%B9%E7%86%9F%E7%86%B1%E7%87%9F%E7%89%A9%E7%89%B9%E7%94%9F%E7%94%A8%E7%95%99%E7%95%A5%E7%95%B6%E7%97%85%E7%99%BD%E7%9A%84%E7%9C%81%E7%9F%A5%E7%A2%97%E7%A3%B7%E7%A4%BA%E7%AE%97%E7%B2%BE%E7%B4%80%E7%B4%A0%E7%B5%A6%E7%B6%AD%E7%B8%BD%E8%80%83%E8%82%89%E8%83%BA%E8%83%BD%E8%84%82%E8%85%8E%E8%85%BF%E8%87%9F%E8%87%AA%E8%88%87%E8%8F%9C%E8%97%8F%E8%9B%8B%E8%A1%A8%E8%A3%A1%E8%A3%BD%E8%A4%87%E8%A6%81%E8%A6%8B%E8%A8%88%E8%A9%A2%E8%A9%B2%E8%AA%BF%E8%B2%BB%E8%B3%87%E8%B3%AA%E8%B6%85%E8%B6%B3%E8%BA%AB%E8%BC%89%E8%BC%A9%E8%BC%B8%E9%80%99%E9%81%93%E9%82%84%E9%85%8D%E9%85%B8%E9%86%AC%E9%87%8D%E9%87%8F%E9%88%89%E9%89%80%E9%8C%84%E9%8D%B5%E9%95%B7%E9%9A%B1%E9%9B%9E%E9%9C%80%E9%A0%98%E9%A1%86%E9%A1%8C%E9%A1%AF%E9%A3%9F%E9%A3%AF%E9%A3%B2%E9%A4%8A%E9%A4%90%E9%BA%BC%E9%BB%9E%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%8F%EF%BC%9F">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400&display=swap&text=0123456789%2B%3A%24%3A-.%26%2FABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     </noscript>
-  <link rel="stylesheet" href="css/assessment.css">
+  <link rel="stylesheet" href="css/assessment.css?v=20261229">
   <link rel="stylesheet" href="css/meal-analyzer.css?v=20260426">
 
   <!-- Supabase CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <!-- Structured Data: WebApplication + FAQPage (SEO) -->
+  <!-- Structured Data: WebApplication + BreadcrumbList + FAQPage (SEO) -->
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "台灣食品資料庫餐點熱量與營養素分析工具",
-  "description": "串接台灣衛福部食藥署（TFDA）食品營養成分資料庫，快速搜尋台灣常見食材與外食，即時加總整餐熱量、三大營養素、膳食纖維、礦物質、維生素與胺基酸並支援 CSV 匯出。",
+  "description": "串接台灣衛福部食藥署（TFDA）食品營養成分資料庫，快速搜尋台灣常見食材、便當與超商外食，即時加總整餐熱量、三大營養素、膳食纖維、鈉鉀磷鈣鐵、維生素與 17 種胺基酸並支援一鍵複製摘要與 CSV 匯出。",
   "url": "https://profile.kidsondietitian.com/meal-analysis",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Web",
   "inLanguage": "zh-TW",
+  "featureList": [
+    "串接衛福部食藥署 TFDA 台灣食品營養成分資料庫與食物代換表",
+    "內建雞腿便當（含烹調油鹽）、超商減脂餐、健身增肌餐一鍵試算",
+    "支援碗、掌心、拳頭、一份代換與克數換算，即時計算熱量、三大營養素、鈉鉀磷與 17 種胺基酸",
+    "免費免登入，支援一鍵複製本餐摘要與匯出 CSV 表格"
+  ],
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -87,6 +93,16 @@
     "jobTitle": "國家認證營養師・糖尿病衛教師",
     "url": "https://profile.kidsondietitian.com/about"
   }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://profile.kidsondietitian.com/" },
+    { "@type": "ListItem", "position": 2, "name": "台灣外食餐點熱量與營養素分析", "item": "https://profile.kidsondietitian.com/meal-analysis" }
+  ]
 }
   </script>
   <script type="application/ld+json">
@@ -132,6 +148,38 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "建議搭配本站的「TDEE 與我的餐盤份量計算機」先算出您的個人每日目標熱量、蛋白質克數與六大類份量，再將三餐記錄匯出成 CSV 對照檢視；若有血糖、血脂、減脂停滯或腎臟病飲食限制，也歡迎帶著分析紀錄預約一對一營養諮詢。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一個台灣雞腿便當的熱量與鈉含量大概多少？怎麼點最省熱量？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "以常見「1 碗白飯＋帶皮雞腿＋3 樣配菜＋烹調用油 1 湯匙與鹽分」估算，一個雞腿便當熱量約 950–1,050 大卡、脂肪佔比高達 40%、鈉含量常逾 1,500 毫克（已達每日上限 2,400 毫克的六成以上）。建議改挑滷雞腿或去皮、飯減半碗、不淋滷汁並避開炒冬粉與玉米等澱粉配菜。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "超商（7-11／全家）減脂餐怎麼配，蛋白質才能吃到 35–40 克以上？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "經典高 CP 值組合為「烤地瓜 150g＋舒肥雞胸肉 100g＋茶葉蛋 1 顆＋無糖豆漿 300 mL」，總熱量僅約 473 大卡，就能輕鬆吃到約 42.5 克優質蛋白質且鈉含量遠低於一般便當。您可直接點選上方「超商減脂餐」一鍵試算並自由替換品項。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "想查詢食物的鈉、鉀、磷含量給長輩或慢性腎臟病飲食參考，這個工具怎麼用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "加入本餐所有食材與估算份量後，右側「礦物質」分組會自動加總整餐的鈉、鉀、磷、鈣、鐵、鋅（單位 mg），並可匯出 CSV 表格帶去回診。慢性腎臟病不同分期對蛋白質與鈉鉀磷限制差異極大，本數值僅供飲食紀錄參考，請務必依主治醫師與腎臟專科營養師建議執行。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一碗白飯（200g）、一掌心肉、一顆雞蛋大概各有多少熱量與蛋白質？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "依台灣食品營養成分資料庫估算：1 碗標準熟白飯（200g）約 366 大卡、碳水 82g、蛋白質 6.2g；1 掌心去皮雞胸肉（約 100g）約 117 大卡、蛋白質 23.3g；1 顆雞蛋（約 55g）約 74 大卡、蛋白質 6.9g。在本工具清單中可直接透過「視覺份量下拉選單」快速切換估算。"
       }
     }
   ]
@@ -437,14 +485,106 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
 
-  <!-- SEO 常見問題與營養師專業審閱（E-E-A-T） -->
-  <section class="tool-seo-band no-print" aria-label="常見問題與專業審閱資訊">
+  <!-- SEO 長尾實務速查表、常見問題與營養師專業審閱（E-E-A-T） -->
+  <section class="tool-seo-band no-print" aria-label="台灣外食熱量與鈉含量速查表、常見問題與專業審閱資訊">
     <div class="container">
       <div class="tool-seo-wrap">
+        <div class="seo-longtail-block">
+          <div class="seo-longtail-head">
+            <span class="section-label">Taiwan Food Lookup · 外食與超商熱量蛋白質速查</span>
+            <h2>台灣常見便當、超商減脂餐與基本食材熱量、蛋白質、鈉含量參考表</h2>
+            <p>以下數值依據台灣衛福部食藥署（TFDA）《台灣食品營養成分資料庫》整理，方便外食族與健身族快速比對。點選上方「一鍵試算台灣常見套餐」即可帶入完整清單並依您實際吃下的份量微調：</p>
+          </div>
+
+          <div class="seo-ref-table-wrap">
+            <table class="seo-ref-table">
+              <thead>
+                <tr>
+                  <th>台灣常見餐點／單品</th>
+                  <th>參考份量</th>
+                  <th>總熱量</th>
+                  <th>蛋白質</th>
+                  <th>碳水／脂肪</th>
+                  <th>鈉含量參考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>台灣雞腿便當（含烹調油鹽）</strong></td>
+                  <td>白飯 1 碗＋雞腿＋3 配菜＋油 15g＋鹽 2g</td>
+                  <td>約 971 kcal</td>
+                  <td>53.3 g</td>
+                  <td>碳水 91g／脂肪 42.9g</td>
+                  <td>約 1,579 mg（偏高）</td>
+                </tr>
+                <tr>
+                  <td><strong>超商減脂高蛋白組合</strong></td>
+                  <td>烤地瓜 150g＋雞胸 100g＋茶葉蛋＋無糖豆漿 300mL</td>
+                  <td>約 473 kcal</td>
+                  <td>42.5 g</td>
+                  <td>碳水 48.6g／脂肪 11.9g</td>
+                  <td>約 255 mg（低鈉）</td>
+                </tr>
+                <tr>
+                  <td><strong>健身增肌鮭魚餐</strong></td>
+                  <td>糙米飯 200g＋鮭魚 120g＋青花菜 120g＋毛豆 80g</td>
+                  <td>約 711 kcal</td>
+                  <td>46.9 g</td>
+                  <td>碳水 84.6g／脂肪 22.1g</td>
+                  <td>約 112 mg（未加鹽）</td>
+                </tr>
+                <tr>
+                  <td><strong>白飯（熟重 1 標準碗）</strong></td>
+                  <td>200 g</td>
+                  <td>約 366 kcal</td>
+                  <td>6.2 g</td>
+                  <td>碳水 82g／脂肪 0.6g</td>
+                  <td>約 4 mg</td>
+                </tr>
+                <tr>
+                  <td><strong>去皮雞胸肉（1 掌心）</strong></td>
+                  <td>100 g</td>
+                  <td>約 117 kcal</td>
+                  <td>23.3 g</td>
+                  <td>碳水 0g／脂肪 1.9g</td>
+                  <td>約 58 mg</td>
+                </tr>
+                <tr>
+                  <td><strong>高麗菜（未加油鹽）</strong></td>
+                  <td>100 g（約半碗熟菜）</td>
+                  <td>約 23 kcal</td>
+                  <td>1.3 g</td>
+                  <td>碳水 4.8g／脂肪 0.1g</td>
+                  <td>約 14 mg</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="seo-usecase-grid">
+            <article class="seo-usecase-card">
+              <h3>揪出台灣外食便當的隱藏油脂與鈉</h3>
+              <p>多數人算熱量只算主菜與白飯，卻忽略炒菜用油 1 湯匙（約 133 大卡）與滷汁鹽分。本工具內建含油鹽的「雞腿便當組合」，讓您一眼看見外食鈉含量為何容易直逼每日 2,400 mg 上限（可對照 <a href="/nahsit-taiwan">台灣歷次國民營養調查地圖</a>）。</p>
+            </article>
+            <article class="seo-usecase-card">
+              <h3>超商與健身族精算單餐蛋白質與胺基酸</h3>
+              <p>不只計算總蛋白質克數，點選「顯示胺基酸資料」還能檢視白胺酸（Leucine）等 17 種水解胺基酸組成；搭配 <a href="/tdee">TDEE 與我的餐盤份量計算機</a> 就能核對今日是否達成增肌或減脂保肌目標。</p>
+            </article>
+            <article class="seo-usecase-card">
+              <h3>需要留意鈉、鉀、磷的飲食紀錄參考</h3>
+              <p>右側「礦物質」分組同步加總整餐鈉、鉀、磷、鈣、鐵、鋅，支援一鍵匯出 CSV 表格方便回診給醫師與營養師評估。若家中有慢性腎臟病照護需求，亦可延伸閱讀 <a href="/article-8-ckd-diet.html">護腎飲食紅黃綠燈指南</a>。</p>
+            </article>
+            <article class="seo-usecase-card">
+              <h3>免費免下載、支援手機一鍵複製摘要</h3>
+              <p>免註冊帳號、不佔手機容量，輸入餐點後點「複製本餐摘要」即可貼進備忘錄或官方 LINE 留存；若長期遇到體重卡關或健檢紅字，歡迎帶著分析紀錄透過 <a href="/contact">一對一線上營養諮詢</a> 討論調整方向。</p>
+            </article>
+          </div>
+        </div>
+
         <div class="tool-faq-head">
           <span class="section-label">FAQ</span>
-          <h2>常見問題</h2>
-          <p>說明台灣食品營養成分資料庫的計算方式、生熟重輸入技巧與外食熱量估算注意事項。</p>
+          <h2>餐點熱量與台灣食品資料庫常見問題</h2>
+          <p>整理台灣外食族在查雞腿便當熱量、超商蛋白質、生熟重換算與鈉鉀磷查詢時最常搜尋的 9 個問題。</p>
         </div>
         <div class="accordion tool-faq-accordion" id="toolFaq_meal_analysis">
           <div class="accordion-item">
@@ -485,6 +625,38 @@
             </h3>
             <div id="toolFaq_meal_analysis_c5" class="accordion-collapse collapse" aria-labelledby="toolFaq_meal_analysis_h5" data-bs-parent="#toolFaq_meal_analysis">
               <div class="accordion-body">建議搭配本站的「TDEE 與我的餐盤份量計算機」先算出您的個人每日目標熱量、蛋白質克數與六大類份量，再將三餐記錄匯出成 CSV 對照檢視；若有血糖、血脂、減脂停滯或腎臟病飲食限制，也歡迎帶著分析紀錄預約一對一營養諮詢。</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="toolFaq_meal_analysis_h6">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq_meal_analysis_c6" aria-expanded="false" aria-controls="toolFaq_meal_analysis_c6">一個台灣雞腿便當的熱量與鈉含量大概多少？怎麼點最省熱量？</button>
+            </h3>
+            <div id="toolFaq_meal_analysis_c6" class="accordion-collapse collapse" aria-labelledby="toolFaq_meal_analysis_h6" data-bs-parent="#toolFaq_meal_analysis">
+              <div class="accordion-body">以常見「1 碗白飯＋帶皮雞腿＋3 樣配菜＋烹調用油 1 湯匙與鹽分」估算，一個雞腿便當熱量約 950–1,050 大卡、脂肪佔比高達 40%、鈉含量常逾 1,500 毫克（已達每日上限 2,400 毫克的六成以上）。建議改挑滷雞腿或去皮、飯減半碗、不淋滷汁並避開炒冬粉與玉米等澱粉配菜。</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="toolFaq_meal_analysis_h7">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq_meal_analysis_c7" aria-expanded="false" aria-controls="toolFaq_meal_analysis_c7">超商（7-11／全家）減脂餐怎麼配，蛋白質才能吃到 35–40 克以上？</button>
+            </h3>
+            <div id="toolFaq_meal_analysis_c7" class="accordion-collapse collapse" aria-labelledby="toolFaq_meal_analysis_h7" data-bs-parent="#toolFaq_meal_analysis">
+              <div class="accordion-body">經典高 CP 值組合為「烤地瓜 150g＋舒肥雞胸肉 100g＋茶葉蛋 1 顆＋無糖豆漿 300 mL」，總熱量僅約 473 大卡，就能輕鬆吃到約 42.5 克優質蛋白質且鈉含量遠低於一般便當。您可直接點選上方「超商減脂餐」一鍵試算並自由替換品項。</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="toolFaq_meal_analysis_h8">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq_meal_analysis_c8" aria-expanded="false" aria-controls="toolFaq_meal_analysis_c8">想查詢食物的鈉、鉀、磷含量給長輩或慢性腎臟病飲食參考，這個工具怎麼用？</button>
+            </h3>
+            <div id="toolFaq_meal_analysis_c8" class="accordion-collapse collapse" aria-labelledby="toolFaq_meal_analysis_h8" data-bs-parent="#toolFaq_meal_analysis">
+              <div class="accordion-body">加入本餐所有食材與估算份量後，右側「礦物質」分組會自動加總整餐的鈉、鉀、磷、鈣、鐵、鋅（單位 mg），並可匯出 CSV 表格帶去回診。慢性腎臟病不同分期對蛋白質與鈉鉀磷限制差異極大，本數值僅供飲食紀錄參考，請務必依主治醫師與腎臟專科營養師建議執行。</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="toolFaq_meal_analysis_h9">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#toolFaq_meal_analysis_c9" aria-expanded="false" aria-controls="toolFaq_meal_analysis_c9">一碗白飯（200g）、一掌心肉、一顆雞蛋大概各有多少熱量與蛋白質？</button>
+            </h3>
+            <div id="toolFaq_meal_analysis_c9" class="accordion-collapse collapse" aria-labelledby="toolFaq_meal_analysis_h9" data-bs-parent="#toolFaq_meal_analysis">
+              <div class="accordion-body">依台灣食品營養成分資料庫估算：1 碗標準熟白飯（200g）約 366 大卡、碳水 82g、蛋白質 6.2g；1 掌心去皮雞胸肉（約 100g）約 117 大卡、蛋白質 23.3g；1 顆雞蛋（約 55g）約 74 大卡、蛋白質 6.9g。在本工具清單中可直接透過「視覺份量下拉選單」快速切換估算。</div>
             </div>
           </div>
         </div>

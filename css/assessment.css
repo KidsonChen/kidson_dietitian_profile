@@ -651,3 +651,113 @@
         border: 1px solid #ccc !important;
     }
 }
+
+/* ============================================================
+   長尾 SEO 實務速查表與情境導讀區塊（共用於 /tdee、/meal-analysis 等）
+   ============================================================ */
+.seo-longtail-block {
+    margin-bottom: 2.5rem;
+    padding: clamp(1.35rem, 2.8vw, 2rem);
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.seo-longtail-head {
+    margin-bottom: 1.2rem;
+}
+
+.seo-longtail-head h2 {
+    font-family: var(--font-serif-tc);
+    font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0.35rem 0 0.45rem;
+}
+
+.seo-longtail-head p {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.65;
+}
+
+.seo-ref-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 1.35rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+.seo-ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 560px;
+}
+
+.seo-ref-table thead th {
+    background: var(--pine);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 0.72rem 0.85rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.seo-ref-table tbody td {
+    padding: 0.68rem 0.85rem;
+    border-top: 1px solid var(--line);
+    color: var(--color-text);
+    vertical-align: top;
+}
+
+.seo-ref-table tbody tr:nth-child(even) {
+    background: #FAFBF9;
+}
+
+.seo-ref-table tbody td strong {
+    color: var(--ink);
+}
+
+.seo-usecase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.seo-usecase-card {
+    background: var(--mist);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+}
+
+.seo-usecase-card h3 {
+    font-family: var(--font-serif-tc);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--pine);
+    margin: 0 0 0.4rem;
+}
+
+.seo-usecase-card p {
+    font-size: 0.86rem;
+    color: var(--color-text);
+    line-height: 1.65;
+    margin: 0;
+}
+
+.seo-usecase-card a {
+    color: var(--pine);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+    .seo-usecase-grid {
+        grid-template-columns: 1fr;
+    }
+}
