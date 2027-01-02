@@ -274,7 +274,7 @@
           lines.push('- ' + p.name + '：' + p.exchanges + '（' + p.visual + '）');
         });
       }
-      lines.push('工具連結：https://profile.kidsondietitian.com/growth.html');
+      lines.push('工具連結：https://profile.kidsondietitian.com/growth');
       var text = lines.join('\n');
 
       var done = function () {

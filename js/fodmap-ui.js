@@ -496,7 +496,7 @@
     if (a.overloadedGroups.length > 0) {
       lines.push('超標次族群：' + a.overloadedGroups.map(function (o) { return o.group.name + '(' + Math.round(o.total * 100) + '%)'; }).join('、'));
     }
-    lines.push('工具連結：https://profile.kidsondietitian.com/fodmap.html');
+    lines.push('工具連結：https://profile.kidsondietitian.com/fodmap');
     copyText(lines.join('\n'), this, '<i class="fas fa-check me-1"></i>已複製本餐分析', 'copy_meal');
   });
 
@@ -570,7 +570,7 @@
       var rec = state.reintro[rg.id] || { status: 'untested', note: '' };
       lines.push('- ' + rg.name + '：' + mapTxt[rec.status] + (rec.note ? '（' + rec.note + '）' : ''));
     });
-    lines.push('工具連結：https://profile.kidsondietitian.com/fodmap.html');
+    lines.push('工具連結：https://profile.kidsondietitian.com/fodmap');
     copyText(lines.join('\n'), this, '<i class="fas fa-check me-1"></i>已複製個人護照', 'copy_passport');
   });
 
